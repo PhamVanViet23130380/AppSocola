@@ -36,6 +36,10 @@ function Login() {
                     Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
                 </p>
 
+                <p className="auth-switch">
+                    <Link to="/forgot-password">Quên mật khẩu?</Link>
+                </p>
+
             </form>
 
 
