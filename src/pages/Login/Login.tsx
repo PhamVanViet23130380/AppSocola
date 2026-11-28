@@ -1,16 +1,12 @@
 import {useState} from "react";
 import "./Login.css"
+import {Link} from "react-router";
 
 function Login() {
     const [showPassword, setShowPassword] = useState(false);
 
     return (
-        <section className="login-page">
-            <div className="login-img">
-                <img src="/images/login-chocolate.png" alt="" />
-            </div>
-
-            <form className="login-form" onSubmit={(e) => e.preventDefault()}>
+        <form className="login-form" onSubmit={(e) => e.preventDefault()}>
                 <h1 className="login-title">Đăng nhập</h1>
 
                 <div className="login-input">
@@ -36,8 +32,13 @@ function Login() {
                     Đăng nhập
                 </button>
 
+                <p className="auth-switch">
+                    Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
+                </p>
+
             </form>
-        </section>
+
+
     )
 }
 export default Login;

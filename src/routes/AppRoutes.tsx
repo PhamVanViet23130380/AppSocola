@@ -15,6 +15,7 @@ import Checkout from "../pages/Checkout/Checkout";
 import OrderSuccess from "../pages/Checkout/Success";
 import News from "../pages/News/News";
 import NewsDetail from "../pages/NewsDetail/NewsDetail";
+import AuthLayout from "../layouts/AuthLayout";
 
 function AppRoutes() {
     return (
@@ -31,8 +32,10 @@ function AppRoutes() {
                 <Route path="/tin-tuc" element={<News />} />
                 <Route path="/tin-tuc/:slug" element={<NewsDetail />} />
                 <Route path="/san-pham/:slug" element={<ProductDetail />}/>
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
+                <Route element={<AuthLayout />}>
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                </Route>
                 <Route path="/order" element={<Checkout />} />
                 <Route path="/order/success" element={<OrderSuccess />} />
 

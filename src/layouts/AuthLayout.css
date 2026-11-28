@@ -1,0 +1,76 @@
+.auth-layout{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.auth-layout .auth-visual{
+    grid-area: 1 / 1;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateX(0);
+    transition: transform 350ms ease;
+}
+
+.auth-layout--register .auth-visual{
+    transform: translateX(100%);
+}
+
+.auth-visual img{
+    grid-area: 1 / 1;
+    transition: opacity 250ms ease;
+}
+
+.auth-image-register,
+.auth-layout--register .auth-image-login{
+    opacity: 0;
+}
+
+.auth-layout--register .auth-image-register{
+    opacity: 1;
+}
+
+.auth-form-panel{
+    grid-area: 1 / 2;
+    align-self: center;
+    min-width: 0;
+    animation: auth-form-enter 220ms ease 150ms both;
+}
+
+.auth-layout--register .auth-form-panel{
+    grid-column: 1;
+}
+
+@keyframes auth-form-enter{
+    from{
+        opacity: 0;
+    }
+
+    to{
+        opacity: 1;
+    }
+}
+
+@media (max-width: 700px){
+    .auth-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-layout .auth-visual{
+        display: none;
+    }
+
+    .auth-layout .auth-form-panel{
+        grid-area: 1 / 1;
+        animation-delay: 0ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .auth-layout .auth-visual,
+    .auth-visual img {
+        transition: none;
+    }
+
+    .auth-layout .auth-form-panel{
+        animation: none;
+    }
+}
