@@ -17,8 +17,7 @@ function Register() {
     }
 
     return (
-        <section className="login-page" aria-labelledby="register-title">
-            <form className="login-form" onSubmit={handleSubmit}>
+        <form className="login-form" onSubmit={handleSubmit}>
                 <h1 className="login-title">Đăng ký</h1>
 
                 <div className="login-input">
@@ -65,10 +64,6 @@ function Register() {
                 </p>
             </form>
 
-            <div className="login-img">
-                <img src="/images/register-chocolate.png" alt="" />
-            </div>
-        </section>
     );
 }
 
