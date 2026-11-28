@@ -16,6 +16,7 @@ import OrderSuccess from "../pages/Checkout/Success";
 import News from "../pages/News/News";
 import NewsDetail from "../pages/NewsDetail/NewsDetail";
 import AuthLayout from "../layouts/AuthLayout";
+import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
 
 function AppRoutes() {
     return (
@@ -35,6 +36,7 @@ function AppRoutes() {
                 <Route element={<AuthLayout />}>
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
+                    <Route path="/forgot-password" element={<ForgotPassword />} />
                 </Route>
                 <Route path="/order" element={<Checkout />} />
                 <Route path="/order/success" element={<OrderSuccess />} />
