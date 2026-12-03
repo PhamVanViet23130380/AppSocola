@@ -37,6 +37,10 @@ function Profile() {
                         <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
                         <span>Địa chỉ của tôi</span>
                     </Link>
+                    <Link to="/profile/orders" className="profileMenuLink">
+                        <i className="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <span>Đơn hàng của tôi</span>
+                    </Link>
                     <Link to="/profile/password" className="profileMenuLink">
                         <i className="fa-solid fa-lock" aria-hidden="true"></i>
                         <span>Đổi mật khẩu</span>
