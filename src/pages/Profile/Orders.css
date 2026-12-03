@@ -86,3 +86,36 @@
     padding-top: 12px;
     border-top: 1px solid #ded8d3;
 }
+.orderFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.orderFilterButton {
+    padding: 8px 12px;
+    border: 1px solid #ded8d3;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #4e4038;
+    font-size: 14px;
+}
+
+.orderFilterButton:hover {
+    border-color: #713b28;
+}
+
+.orderFilterActive {
+    border-color: #713b28;
+    background-color: #713b28;
+    color: #ffffff;
+}
+
+.ordersEmpty {
+    margin: 0;
+    padding: 20px;
+    border: 1px solid #ded8d3;
+    border-radius: 8px;
+    color: #61534b;
+}

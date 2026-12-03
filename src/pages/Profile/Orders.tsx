@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link } from "react-router"
 import { products } from "../../data/products"
 import "./Profile.css"
@@ -22,7 +23,14 @@ const orders = [
     }
 ]
 
+const statuses = ["Tất cả", "Chờ xác nhận", "Đang giao", "Đã giao"]
+
 function Orders() {
+    const [selectedStatus, setSelectedStatus] = useState("Tất cả")
+    const locOrders = selectedStatus === "Tất cả"
+        ? orders
+        : orders.filter((order) => order.status === selectedStatus)
+
     return (
         <main className="profilePage">
             <div className="profileLayout ordersLayout">
@@ -53,12 +61,28 @@ function Orders() {
                 <section className="profileContent ordersContent">
                     <h1>Đơn hàng của tôi</h1>
 
-                    {orders.length === 0 ? (
-                        <p>Bạn chưa có đơn hàng nào.</p>
+                    <div className="orderFilters" role="group" aria-label="Lọc đơn hàng theo trạng thái">
+                        {statuses.map((status) => (
+                            <button
+                                key={status}
+                                className={selectedStatus === status ? "orderFilterButton orderFilterActive" : "orderFilterButton"}
+                                type="button"
+                                aria-pressed={selectedStatus === status}
+                                onClick={() => setSelectedStatus(status)}
+                            >
+                                {status}
+                            </button>
+                        ))}
+                    </div>
+
+                    {locOrders.length === 0 ? (
+                        <p className="ordersEmpty">
+                            {selectedStatus === "Tất cả" ? "Bạn chưa có đơn hàng nào." : "Không có đơn hàng ở trạng thái này."}
+                        </p>
                     ) : (
                         <>
                             <p className="ordersNote">Đơn hàng mẫu</p>
-                            {orders.map((order) => {
+                            {locOrders.map((order) => {
                                 const product = products.find((item) => item.slug === order.productSlug)
                                 const total = product ? product.price * order.quantity + order.shippingFee : null
 
