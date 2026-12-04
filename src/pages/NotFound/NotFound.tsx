@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import "./NotFound.css"
 
-export default function NotFound() {
+function NotFound() {
     return (
         <main className="not-found">
             <h1>404</h1>
@@ -11,3 +11,5 @@ export default function NotFound() {
         </main>
     );
 }
+
+export default NotFound;

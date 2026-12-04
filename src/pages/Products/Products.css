@@ -117,3 +117,7 @@
 .products-pagination button.is-active { background: #603e2f; border-color: #603e2f; color: #fff; }
 .products-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 .products-pagination button:focus-visible { outline: 2px solid #a76542; outline-offset: 2px; }
+
+.products-count-search{
+  margin-bottom: 20px;
+}
