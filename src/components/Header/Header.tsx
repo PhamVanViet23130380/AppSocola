@@ -1,7 +1,7 @@
 import "@fortawesome/fontawesome-free/css/all.min.css"
 import "./Header.css"
 import { useEffect, useState } from "react"
-import { Link } from "react-router"
+import {Link, useNavigate} from "react-router"
 import type { Product } from "../../data/products"
 import useAPI from "../../hooks/useAPI"
 import { getProductPrice } from "../../utils/productPrice"
@@ -38,6 +38,8 @@ function Header() {
         0
     )
     const popularProducts = products.filter((product) => product.category === "gift")
+
+    const navigate = useNavigate()
 
     useEffect(() => {
         if (!searchOpen && !cartOpen) return
@@ -156,7 +158,16 @@ function Header() {
                         </button>
                     </div>
 
-                    <form className="searchForm" onSubmit={(event) => event.preventDefault()}>
+                    <form className="searchForm" onSubmit={(event) => {event.preventDefault();
+                            const keyword = searchText.trim();
+                            if (!keyword) return;
+
+                            const params = new URLSearchParams({ search: keyword });
+
+                            setSearchOpen(false);
+                            navigate(`/tim-kiem?${params.toString()}`);
+                        }}
+                    >
                         <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         <input className="searchInput" type="text" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Tìm kiếm..." aria-label="Nhập nội dung cần tìm" />
                     </form>

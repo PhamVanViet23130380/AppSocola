@@ -121,3 +121,18 @@
 .products-count-search{
   margin-bottom: 20px;
 }
+
+.search-empty-link {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #5b3b2b;
+  color: #fff;
+  text-decoration: none;
+}
+
+.search-empty-link:hover {
+  background-color: #472d21;
+}

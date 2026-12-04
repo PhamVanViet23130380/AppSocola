@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import {Link, useSearchParams} from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
@@ -8,11 +8,15 @@ import "../Products/Products.css";
 const PAGE_SIZE = 8;
 
 function SearchResults() {
-    const keyword = "socola";
+    const [searchParams] = useSearchParams();
+    const keyword = searchParams.get("search")?.trim() ?? "";
     const [page, setPage] = useState(1);
     const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
 
-    const products = data ?? [];
+    const searchTerm = keyword.toLowerCase();
+    const products = (data ?? []).filter((product) =>
+        product.name.toLowerCase().includes(searchTerm)
+    );
     const totalPages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
     const currentPage = Math.min(page, totalPages);
     const startIndex = (currentPage - 1) * PAGE_SIZE;
@@ -38,11 +42,20 @@ function SearchResults() {
                             Tìm thấy {products.length} sản phẩm
                         </p>
 
-                        <div className="products-grid">
-                            {visibleProducts.map((product) => (
-                                <ProductCard key={product.id} product={product} />
-                            ))}
-                        </div>
+                        {products.length === 0 ? (
+                            <div className="search-empty">
+                                <h3>Rất tiếc, không có sản phẩm phù hợp</h3>
+                                <Link to="/san-pham" className="search-empty-link">
+                                    Khám phá tất cả sản phẩm
+                                </Link>
+                            </div>
+                        ) : (
+                            <div className="products-grid">
+                                {visibleProducts.map((product) => (
+                                    <ProductCard key={product.id} product={product} />
+                                ))}
+                            </div>
+                        )}
 
                         {totalPages > 1 && (
                             <nav className="products-pagination" aria-label="Phân trang kết quả">
