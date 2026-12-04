@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { news, newsCategories, getNewsCategoryName } from "../../data/news";
+import { newsCategories, getNewsCategoryName, type NewsArticle } from "../../data/news";
+import useAPI from "../../hooks/useAPI";
 import "./News.css";
 
 function News() {
+    const { data, loading, error } = useAPI<NewsArticle[]>("http://localhost:3000/news");
+    const news = data || [];
     const [category, setCategory] = useState("all");
     const filteredNews = category === "all"
         ? news
@@ -37,29 +40,35 @@ function News() {
                     ))}
                 </div>
 
-                <p className="news-count">Có {filteredNews.length} bài viết</p>
+                <p className="news-count">
+                    {loading ? "Đang tải bài viết..." : error ? "Không thể tải bài viết" : `Có ${filteredNews.length} bài viết`}
+                </p>
 
-                <div className="news-grid">
-                    {filteredNews.map((article) => (
-                        <article className="news-card" key={article.id}>
-                            <Link to={`/tin-tuc/${article.slug}`} className="news-card-image">
-                                <img src={article.image} alt={article.title} />
-                            </Link>
-                            <div className="news-card-body">
-                                <p className="news-card-meta">
-                                    {getNewsCategoryName(article.category)} · {article.date}
-                                </p>
-                                <h2>
-                                    <Link to={`/tin-tuc/${article.slug}`}>{article.title}</Link>
-                                </h2>
-                                <p className="news-card-summary">{article.summary}</p>
-                                <Link className="news-card-link" to={`/tin-tuc/${article.slug}`}>
-                                    Đọc bài viết →
+                {error && <p className="news-count">{error}. Hãy kiểm tra JSON Server.</p>}
+
+                {!loading && !error && (
+                    <div className="news-grid">
+                        {filteredNews.map((article) => (
+                            <article className="news-card" key={article.id}>
+                                <Link to={`/tin-tuc/${article.slug}`} className="news-card-image">
+                                    <img src={article.image} alt={article.title} />
                                 </Link>
-                            </div>
-                        </article>
-                    ))}
-                </div>
+                                <div className="news-card-body">
+                                    <p className="news-card-meta">
+                                        {getNewsCategoryName(article.category)} · {article.date}
+                                    </p>
+                                    <h2>
+                                        <Link to={`/tin-tuc/${article.slug}`}>{article.title}</Link>
+                                    </h2>
+                                    <p className="news-card-summary">{article.summary}</p>
+                                    <Link className="news-card-link" to={`/tin-tuc/${article.slug}`}>
+                                        Đọc bài viết →
+                                    </Link>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
             </div>
         </main>
     );
