@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { products, productCategories } from "../../data/products";
+import { productCategories, type Product } from "../../data/products";
+import useAPI from "../../hooks/useAPI";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import "./Products.css";
 
 function Products() {
+  const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
+  const products = data || [];
   const [category, setCategory] = useState("all");
   const [priceRange, setPriceRange] = useState("all");
   const [sortBy, setSortBy] = useState("default");
@@ -87,12 +90,20 @@ function Products() {
           <div className="products-list-top">
             <h2>Danh sách sản phẩm</h2>
           <p className="products-count">
-            {sortedProducts.length === 0
-              ? "Không có sản phẩm phù hợp"
-              : `Hiển thị ${firstIndex + visibleProducts.length} / ${sortedProducts.length} sản phẩm`}
+            {loading
+              ? "Đang tải sản phẩm..."
+              : error
+                ? "Không thể tải sản phẩm"
+                : sortedProducts.length === 0
+                  ? "Không có sản phẩm phù hợp"
+                  : `Hiển thị ${firstIndex + visibleProducts.length} / ${sortedProducts.length} sản phẩm`}
           </p>
           </div>
-          {visibleProducts.length > 0 ? (
+          {loading ? (
+            <p className="products-empty">Đang tải sản phẩm...</p>
+          ) : error ? (
+            <p className="products-empty">{error}. Hãy kiểm tra JSON Server.</p>
+          ) : visibleProducts.length > 0 ? (
             <div className="products-grid">
               {visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}
             </div>
