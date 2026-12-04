@@ -1,5 +1,3 @@
-// FE-012: Du lieu mau de hien thi frontend; KHONG phai san pham/ton kho that.
-// Hinh SVG trong public/images/products/ chi la anh minh hoa, co the thay anh chup sau.
 type ProductCategory = "dark" | "milk" | "nuts" | "gift"
 
 export const productCategories: { id: ProductCategory | "all"; name: string }[] = [
@@ -15,6 +13,7 @@ export interface Product {
   slug: string
   name: string
   price: number
+  discountPercent?: number
   category: ProductCategory
   cocoaPercent: number | null
   weightGrams: number
@@ -28,6 +27,7 @@ export const products: Product[] = [
     slug: "socola-den-70",
     name: "Socola đen 70%",
     price: 145000,
+    discountPercent: 20,
     category: "dark",
     cocoaPercent: 70,
     weightGrams: 80,
@@ -49,6 +49,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn
     slug: "socola-den-85",
     name: "Socola đen 85%",
     price: 165000,
+    discountPercent: 20,
     category: "dark",
     cocoaPercent: 85,
     weightGrams: 80,
@@ -70,6 +71,7 @@ BẢO QUẢN
     slug: "socola-den-cam",
     name: "Socola đen vị cam",
     price: 155000,
+    discountPercent: 20,
     category: "dark",
     cocoaPercent: 68,
     weightGrams: 80,
@@ -91,6 +93,7 @@ Giữ sản phẩm trong bao bì kín ở nơi khô ráo, thoáng mát. Tránh �
     slug: "socola-sua-truyen-thong",
     name: "Socola sữa truyền thống",
     price: 125000,
+    discountPercent: 20,
     category: "milk",
     cocoaPercent: 40,
     weightGrams: 80,
@@ -112,6 +115,7 @@ BẢO QUẢN
     slug: "socola-sua-vanilla",
     name: "Socola sữa vanilla",
     price: 135000,
+    discountPercent: 20,
     category: "milk",
     cocoaPercent: 38,
     weightGrams: 80,

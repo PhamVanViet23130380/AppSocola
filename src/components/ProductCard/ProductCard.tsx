@@ -2,6 +2,7 @@ import { useState } from "react";
 import {Link, useNavigate} from "react-router";
 import "./ProductCard.css";
 import type {Product} from "../../data/products";
+import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 
 export type ProductCardVariant = "default" | "sale" | "new" | "hot" | "recommend";
 
@@ -27,9 +28,10 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
 
   if (!product) return null;
 
-  const isSale = variant === "sale";
-  const price = isSale ? Math.round(product.price * 0.8) : product.price;
-  const badge = isSale ? "-20%" : variant === "new" ? "NEW" : variant === "hot" ? "HOT" : "";
+  const discountPercent = getDiscountPercent(product);
+  const isSale = discountPercent > 0;
+  const price = getProductPrice(product);
+  const badge = isSale ? `-${discountPercent}%` : variant === "new" ? "NEW" : variant === "hot" ? "HOT" : "";
   const detailUrl = `/san-pham/${product.slug}`;
 
   const handleAddToCart = () => {
@@ -38,8 +40,6 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
       setMessage("Đã thêm vào giỏ hàng");
       return;
     }
-
-    // Dùng tạm localStorage đến khi nhóm hoàn thiện CartContext ở FE-021.
     try {
       const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
       const cart: CartItem[] = Array.isArray(saved) ? saved : [];

@@ -135,7 +135,6 @@
 }
 
 
-/* Danh sách sản phẩm đã thêm vào giỏ; giữ nguyên giao diện giỏ trống ở trên. */
 .cartItems {
     flex: 1;
     min-height: 0;

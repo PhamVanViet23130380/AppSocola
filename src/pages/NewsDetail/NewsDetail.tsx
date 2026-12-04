@@ -1,10 +1,41 @@
 import { Link, useParams } from "react-router";
-import { news, getNewsCategoryName } from "../../data/news";
+import { getNewsCategoryName, type NewsArticle } from "../../data/news";
+import useAPI from "../../hooks/useAPI";
 import "./NewsDetail.css";
 
 function NewsDetail() {
     const { slug } = useParams();
-    const article = news.find((item) => item.slug === slug);
+    return <NewsDetailContent key={slug} slug={slug || ""} />;
+}
+
+function NewsDetailContent({ slug }: { slug: string }) {
+    const { data, loading, error } = useAPI<NewsArticle[]>(
+        `http://localhost:3000/news?slug=${encodeURIComponent(slug)}`
+    );
+    const { data: newsData } = useAPI<NewsArticle[]>("http://localhost:3000/news");
+    const article = data?.[0];
+
+    if (loading) {
+        return (
+            <main className="news-detail-page">
+                <div className="news-detail-container">
+                    <p>Đang tải bài viết...</p>
+                </div>
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="news-detail-page">
+                <div className="news-detail-container">
+                    <h1>Không thể tải bài viết</h1>
+                    <p>{error}. Hãy kiểm tra JSON Server.</p>
+                    <Link to="/tin-tuc">Quay lại Tin tức</Link>
+                </div>
+            </main>
+        );
+    }
 
     if (!article) {
         return (
@@ -17,7 +48,7 @@ function NewsDetail() {
         );
     }
 
-    const relatedNews = news
+    const relatedNews = (newsData || [])
         .filter((item) => item.category === article.category && item.id !== article.id)
         .slice(0, 2);
 

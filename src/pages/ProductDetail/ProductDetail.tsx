@@ -1,6 +1,8 @@
 import {Link, useParams} from "react-router";
 import { useState } from "react";
-import products from "../../data/products";
+import type { Product } from "../../data/products";
+import useAPI from "../../hooks/useAPI";
+import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import ProductReviews from "../../components/ProductReview/ProductReviews";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import "./ProductDetail.css"
@@ -9,14 +11,41 @@ type CartItem = { id: number; quantity: number; sale?: boolean };
 
 function ProductDetail() {
     const { slug } = useParams<"slug">();
+    return <ProductDetailContent key={slug} slug={slug || ""} />;
+}
+
+function ProductDetailContent({ slug }: { slug: string }) {
+    const { data, loading, error } = useAPI<Product[]>(
+        `http://localhost:3000/products?slug=${encodeURIComponent(slug)}`
+    );
+    const { data: productsData, loading: recommendationsLoading, error: recommendationsError } = useAPI<Product[]>(
+        "http://localhost:3000/products"
+    );
     const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
     const [selectedQuantity, setSelectedQuantity] = useState<{ slug: string; value: number } | null>(null);
     const [cartNotice, setCartNotice] = useState<{ slug: string; message: string } | null>(null);
     const isDescriptionExpanded = expandedSlug === slug;
-    const product = products.find((item) => item.slug === slug);
-    // Khi chuyển sang slug khác, số lượng hiển thị mặc định về 1.
+    const product = data?.[0];
     const quantity = selectedQuantity && selectedQuantity.slug === slug ? selectedQuantity.value : 1;
     const cartMessage = cartNotice && cartNotice.slug === slug ? cartNotice.message : "";
+
+    if (loading) {
+        return (
+            <main className="product-detail product-detail-empty">
+                <p>Đang tải sản phẩm...</p>
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="product-detail product-detail-empty">
+                <h1>Không thể tải sản phẩm</h1>
+                <p>{error}. Hãy kiểm tra JSON Server.</p>
+                <Link to="/san-pham">Quay lại Sản phẩm</Link>
+            </main>
+        );
+    }
 
     if (!product) {
         return (
@@ -28,6 +57,8 @@ function ProductDetail() {
         );
     }
 
+    const isSale = getDiscountPercent(product) > 0;
+
     const changeQuantity = (amount: number) => {
         setSelectedQuantity((current) => ({
             slug: product.slug,
@@ -38,15 +69,14 @@ function ProductDetail() {
 
     const handleAddToCart = () => {
         try {
-            // Dùng cùng khóa và cấu trúc dữ liệu với ProductCard.tsx.
             const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
             const cart: CartItem[] = Array.isArray(saved) ? saved : [];
-            const existing = cart.find((item) => item.id === product.id && !item.sale);
+            const existing = cart.find((item) => item.id === product.id && Boolean(item.sale) === isSale);
 
             if (existing) {
                 existing.quantity += quantity;
             } else {
-                cart.push({ id: product.id, quantity });
+                cart.push(isSale ? { id: product.id, quantity, sale: true } : { id: product.id, quantity });
             }
 
             localStorage.setItem("chocoluxe-cart", JSON.stringify(cart));
@@ -60,11 +90,11 @@ function ProductDetail() {
         }
     };
 
-    const sameCategoryProducts = products.filter(
+    const sameCategoryProducts = (productsData || []).filter(
         (item) => item.category === product.category && item.id !== product.id
     );
 
-    const otherCategoryProducts = products.filter(
+    const otherCategoryProducts = (productsData || []).filter(
         (item) => item.category !== product.category && item.id !== product.id
     );
 
@@ -103,7 +133,10 @@ function ProductDetail() {
                     </div>
 
                     <p className="product-detail-price">
-                        {product.price.toLocaleString("vi-VN")} đ
+                        {getProductPrice(product).toLocaleString("vi-VN")} đ
+                        {isSale && (
+                            <del className="product-detail-original-price">{product.price.toLocaleString("vi-VN")} đ</del>
+                        )}
                     </p>
 
 
@@ -245,11 +278,17 @@ function ProductDetail() {
                     <span>Khám phá thêm những hương vị socola dành riêng cho bạn.</span>
                 </div>
 
-                <ProductCarousel
-                    products={recommendedProducts}
-                    variant="recommend"
-                    showAddButton={false}
-                />
+                {recommendationsLoading ? (
+                    <p>Đang tải sản phẩm đề xuất...</p>
+                ) : recommendationsError ? (
+                    <p>Không thể tải sản phẩm đề xuất.</p>
+                ) : (
+                    <ProductCarousel
+                        products={recommendedProducts}
+                        variant="recommend"
+                        showAddButton={false}
+                    />
+                )}
             </section>
         </main>
     );

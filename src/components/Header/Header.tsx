@@ -2,35 +2,42 @@ import "@fortawesome/fontawesome-free/css/all.min.css"
 import "./Header.css"
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
-import { products } from "../../data/products"
+import type { Product } from "../../data/products"
+import useAPI from "../../hooks/useAPI"
+import { getProductPrice } from "../../utils/productPrice"
 import Cart from "../Cart/Cart"
 
-// Đếm tổng số lượng, bao gồm cả sản phẩm Flash Sale và sản phẩm giá thường.
-// Chỉ tính những dòng giỏ hàng hợp lệ có sản phẩm trong dữ liệu mẫu.
-function getCartQuantity(): number {
+type CartItem = { id: number; quantity: number; sale?: boolean }
+
+function readCart(): CartItem[] {
     try {
         const saved: unknown = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]")
-        if (!Array.isArray(saved)) return 0
-        const validIds = new Set(products.map((product) => product.id))
-
-        return saved.reduce((total: number, item: unknown) => {
-            if (typeof item !== "object" || item === null || !("id" in item) || !("quantity" in item)) return total
-            const { id, quantity } = item
-            return typeof id === "number" && validIds.has(id) &&
-                typeof quantity === "number" && Number.isSafeInteger(quantity) && quantity > 0
-                ? total + quantity
-                : total
-        }, 0)
+        if (!Array.isArray(saved)) return []
+        return saved.filter((item): item is CartItem =>
+            typeof item === "object" && item !== null &&
+            typeof item.id === "number" && Number.isInteger(item.id) &&
+            typeof item.quantity === "number" && Number.isInteger(item.quantity) &&
+            item.quantity > 0 && (item.sale === undefined || typeof item.sale === "boolean")
+        )
     } catch {
-        return 0
+        return []
     }
 }
 
 function Header() {
     const [searchOpen, setSearchOpen] = useState(false)
     const [cartOpen, setCartOpen] = useState(false)
-    const [cartQuantity, setCartQuantity] = useState(getCartQuantity)
+    const [cartItems, setCartItems] = useState<CartItem[]>(readCart)
     const [isHeaderHidden, setIsHeaderHidden] = useState(false)
+    const [searchText, setSearchText] = useState("")
+    const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products")
+    const products = data ?? []
+    const validIds = new Set(products.map((product) => product.id))
+    const cartQuantity = cartItems.reduce(
+        (total, item) => total + (validIds.has(item.id) ? item.quantity : 0),
+        0
+    )
+    const popularProducts = products.filter((product) => product.category === "gift")
 
     useEffect(() => {
         if (!searchOpen && !cartOpen) return
@@ -66,12 +73,11 @@ function Header() {
     }, [])
 
     useEffect(() => {
-        const updateCartQuantity = () => setCartQuantity(getCartQuantity())
+        const updateCartQuantity = () => setCartItems(readCart())
         const onStorageChange = (event: StorageEvent) => {
             if (event.key === "chocoluxe-cart" || event.key === null) updateCartQuantity()
         }
 
-        // storage chỉ chạy giữa các tab; sự kiện tùy chỉnh giúp cập nhật ngay cùng tab.
         window.addEventListener("chocoluxe-cart-updated", updateCartQuantity)
         window.addEventListener("storage", onStorageChange)
         return () => {
@@ -79,8 +85,6 @@ function Header() {
             window.removeEventListener("storage", onStorageChange)
         }
     }, [])
-    const [searchText, setSearchText] = useState("")
-    const popularProducts = products.filter((product) => product.category === "gift")
 
     return (
         <header className={isHeaderHidden && !searchOpen && !cartOpen ? "header header--hidden" : "header"} onFocus={() => setIsHeaderHidden(false)}>
@@ -98,7 +102,7 @@ function Header() {
                 <a href="/bo-suu-tap">
                     Sô cô la quà tặng <span className="arrowMenu" aria-hidden="true"></span>
                 </a>
-                <a href="/#valentine">Quà tặng Valentine</a>
+                <Link to="/uu-dai">Ưu đãi</Link>
                 <Link to="/tin-tuc">Tin tức</Link>
             </nav>
 
@@ -123,7 +127,8 @@ function Header() {
                     aria-label={cartQuantity > 0 ? `Giỏ hàng, ${cartQuantity} sản phẩm` : "Giỏ hàng"}
                     onClick={() => {
                         setSearchOpen(false)
-                        setCartOpen(true)}}>
+                        setCartOpen(true)
+                    }}>
                     <i className="fa-solid fa-cart-shopping" aria-hidden="true"></i>
                     {cartQuantity > 0 && (
                         <span className="header-cart-count" aria-hidden="true">
@@ -139,7 +144,8 @@ function Header() {
                     type="button"
                     aria-label="Đóng tìm kiếm"
                     onClick={() => setSearchOpen(false)}
-                />)}
+                />
+            )}
 
             {searchOpen && (
                 <div className="searchPanel" id="searchPanel" role="search">
@@ -152,11 +158,16 @@ function Header() {
 
                     <form className="searchForm" onSubmit={(event) => event.preventDefault()}>
                         <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <input className="searchInput" type="text" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Tìm kiếm..." aria-label="Nhập nội dung cần tìm"/>
+                        <input className="searchInput" type="text" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Tìm kiếm..." aria-label="Nhập nội dung cần tìm" />
                     </form>
 
-                    {searchText.trim() ? (
-                        <p className="searchEmpty" aria-live="polite">Không tìm thấy sản phẩm</p>) : (
+                    {loading ? (
+                        <p className="searchEmpty">Đang tải sản phẩm...</p>
+                    ) : error ? (
+                        <p className="searchEmpty">Không thể kết nối API. Hãy kiểm tra JSON Server.</p>
+                    ) : searchText.trim() ? (
+                        <p className="searchEmpty" aria-live="polite">Không tìm thấy sản phẩm</p>
+                    ) : (
                         <>
                             <div className="popularSearches">
                                 <h3>PHỔ BIẾN</h3>
@@ -174,7 +185,7 @@ function Header() {
                                             <img src={product.image} alt={product.name} />
                                         </div>
                                         <h3>{product.name}</h3>
-                                        <p>{product.price.toLocaleString("vi-VN")} Đ</p>
+                                        <p>{getProductPrice(product).toLocaleString("vi-VN")} Đ</p>
                                     </article>
                                 ))}
                             </div>

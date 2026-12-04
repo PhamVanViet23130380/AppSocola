@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { Link } from "react-router"
-import { products } from "../../data/products"
+import type { Product } from "../../data/products"
+import { getDiscountPercent, getProductPrice } from "../../utils/productPrice"
+import useAPI from "../../hooks/useAPI"
 import "./Cart.css"
 
 type CartProps = {
@@ -25,9 +27,10 @@ function readCart(): CartItem[] {
 }
 
 function Cart({ onClose }: CartProps) {
-    // Cart được mở lại bằng nút Header nên luôn đọc dữ liệu đã lưu mới nhất.
     const [cartItems, setCartItems] = useState<CartItem[]>(readCart);
     const [error, setError] = useState("");
+    const { data, loading, error: apiError } = useAPI<Product[]>("http://localhost:3000/products");
+    const products = data ?? [];
 
     const saveCart = (next: CartItem[]) => {
         try {
@@ -57,7 +60,8 @@ function Cart({ onClose }: CartProps) {
             product,
             quantity: item.quantity,
             sale: Boolean(item.sale),
-            unitPrice: item.sale ? Math.round(product.price * 0.8) : product.price,
+            discounted: getDiscountPercent(product) > 0,
+            unitPrice: getProductPrice(product),
         }] : [];
     });
     const subtotal = displayedItems.reduce(
@@ -83,7 +87,15 @@ function Cart({ onClose }: CartProps) {
                     </button>
                 </div>
 
-                {displayedItems.length === 0 ? (
+                {loading ? (
+                    <div className="cartEmptyState">
+                        <p>Đang tải giỏ hàng...</p>
+                    </div>
+                ) : apiError ? (
+                    <div className="cartEmptyState">
+                        <p>Không thể kết nối API. Hãy kiểm tra JSON Server.</p>
+                    </div>
+                ) : displayedItems.length === 0 ? (
                     <div className="cartEmptyState">
                         <div className="cartEmptyIcon" aria-hidden="true">
                             <i className="fa-solid fa-cart-shopping"></i>
@@ -95,7 +107,7 @@ function Cart({ onClose }: CartProps) {
                 ) : (
                     <>
                         <div className="cartItems">
-                            {displayedItems.map(({ product, quantity, sale, unitPrice }) => (
+                            {displayedItems.map(({ product, quantity, sale, discounted, unitPrice }) => (
                                 <article className="cartItem" key={`${product.id}-${sale ? "sale" : "regular"}`}>
                                     <Link className="cartItemImage" to={`/san-pham/${product.slug}`} onClick={onClose}>
                                         <img src={product.image} alt={product.name} />
@@ -104,7 +116,7 @@ function Cart({ onClose }: CartProps) {
                                         <Link className="cartItemName" to={`/san-pham/${product.slug}`} onClick={onClose}>
                                             {product.name}
                                         </Link>
-                                        <p className="cartItemPrice">{sale ? "Flash Sale: " : ""}{unitPrice.toLocaleString("vi-VN")} đ</p>
+                                        <p className="cartItemPrice">{discounted ? "Ưu đãi: " : ""}{unitPrice.toLocaleString("vi-VN")} đ</p>
                                         <div className="cartItemControls">
                                             <div className="cartItemQuantity" aria-label={`Số lượng ${product.name}`}>
                                                 <button type="button" onClick={() => updateQuantity(product.id, -1, sale)} disabled={quantity <= 1} aria-label={`Giảm số lượng ${product.name}`}>−</button>

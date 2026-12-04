@@ -468,3 +468,9 @@
         width: 100%;
     }
 }
+.product-detail-original-price {
+    margin-left: 14px;
+    color: #8b8078;
+    font-size: 17px;
+    font-weight: 400;
+}
