@@ -1,18 +1,39 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { collectionCategories, collections } from "./collectionsData";
+import { Link, useSearchParams } from "react-router";
+import { collectionCategories } from "./collectionsData";
+import useAPI from "../../hooks/useAPI";
 import "./Collections.css";
 
+type Collection = {
+  id: string;
+  category: string;
+  eyebrow: string;
+  name: string;
+  tagline: string;
+  description: string;
+  fromPrice: number;
+  image: string;
+  imageAlt: string;
+  tags: string[];
+  details: string[];
+};
+
 function Collections() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
   const [expandedCollection, setExpandedCollection] = useState<string | null>(null);
+  const { data, loading, error } = useAPI<Collection[]>("http://localhost:3000/collections");
+  const collections = data ?? [];
+  const categoryParam = searchParams.get("category") || "all";
+  const selectedCategory = collectionCategories.some((item) => item.id === categoryParam)
+    ? categoryParam
+    : "all";
 
   const filteredCollections = selectedCategory === "all"
     ? collections
     : collections.filter((collection) => collection.category === selectedCategory);
 
-  const handleFilter = (category: string) =>{
-    setSelectedCategory(category);
+  const handleFilter = (category: string) => {
+    setSearchParams(category === "all" ? {} : { category });
     setExpandedCollection(null);
   };
 
@@ -72,7 +93,11 @@ function Collections() {
           </div>
 
           <p className="collections-results" aria-live="polite">
-            Đang hiển thị {filteredCollections.length} bộ sưu tập
+            {loading
+              ? "Đang tải bộ sưu tập..."
+              : error
+                ? "Không thể kết nối API. Hãy kiểm tra JSON Server."
+                : `Đang hiển thị ${filteredCollections.length} bộ sưu tập`}
           </p>
           <div className="collections-list">
             {filteredCollections.map((collection, index) => (

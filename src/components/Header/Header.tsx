@@ -5,8 +5,6 @@ import { Link } from "react-router"
 import { products } from "../../data/products"
 import Cart from "../Cart/Cart"
 
-// Đếm tổng số lượng, bao gồm cả sản phẩm Flash Sale và sản phẩm giá thường.
-// Chỉ tính những dòng giỏ hàng hợp lệ có sản phẩm trong dữ liệu mẫu.
 function getCartQuantity(): number {
     try {
         const saved: unknown = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]")
@@ -98,7 +96,9 @@ function Header() {
                 <a href="/bo-suu-tap">
                     Sô cô la quà tặng <span className="arrowMenu" aria-hidden="true"></span>
                 </a>
-                <a href="/#valentine">Quà tặng Valentine</a>
+                <Link to="/bo-suu-tap?category=valentine">
+                    Quà tặng Valentine
+                </Link>
                 <Link to="/tin-tuc">Tin tức</Link>
             </nav>
 
