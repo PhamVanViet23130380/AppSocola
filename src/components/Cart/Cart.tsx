@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router"
-import { products } from "../../data/products"
+import type { Product } from "../../data/products"
+import useAPI from "../../hooks/useAPI"
 import "./Cart.css"
 
 type CartProps = {
@@ -25,9 +26,10 @@ function readCart(): CartItem[] {
 }
 
 function Cart({ onClose }: CartProps) {
-    // Cart được mở lại bằng nút Header nên luôn đọc dữ liệu đã lưu mới nhất.
     const [cartItems, setCartItems] = useState<CartItem[]>(readCart);
     const [error, setError] = useState("");
+    const { data, loading, error: apiError } = useAPI<Product[]>("http://localhost:3000/products");
+    const products = data ?? [];
 
     const saveCart = (next: CartItem[]) => {
         try {
@@ -83,7 +85,15 @@ function Cart({ onClose }: CartProps) {
                     </button>
                 </div>
 
-                {displayedItems.length === 0 ? (
+                {loading ? (
+                    <div className="cartEmptyState">
+                        <p>Đang tải giỏ hàng...</p>
+                    </div>
+                ) : apiError ? (
+                    <div className="cartEmptyState">
+                        <p>Không thể kết nối API. Hãy kiểm tra JSON Server.</p>
+                    </div>
+                ) : displayedItems.length === 0 ? (
                     <div className="cartEmptyState">
                         <div className="cartEmptyIcon" aria-hidden="true">
                             <i className="fa-solid fa-cart-shopping"></i>
