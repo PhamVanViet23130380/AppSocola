@@ -117,3 +117,22 @@
 .products-pagination button.is-active { background: #603e2f; border-color: #603e2f; color: #fff; }
 .products-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 .products-pagination button:focus-visible { outline: 2px solid #a76542; outline-offset: 2px; }
+
+.products-count-search{
+  margin-bottom: 20px;
+}
+
+.search-empty-link {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #5b3b2b;
+  color: #fff;
+  text-decoration: none;
+}
+
+.search-empty-link:hover {
+  background-color: #472d21;
+}
