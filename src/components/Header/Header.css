@@ -271,7 +271,6 @@
     font-size: 18px;
     text-align: center;
 }
-/* Hiển thị số lượng trên biểu tượng giỏ hàng, chỉ xuất hiện khi có sản phẩm. */
 .iconsHeader .header-cart-trigger {
     position: relative;
     overflow: visible;

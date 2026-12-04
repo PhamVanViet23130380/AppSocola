@@ -1,4 +1,3 @@
-/* Font chữ thống nhất toàn website, dùng font có sẵn trên máy. */
 :root {
   --font-site: "Segoe UI", Arial, sans-serif;
 }
@@ -18,7 +17,6 @@ body {
   color: #333;
 }
 
-/* Đảm bảo ô nhập liệu và nút bấm không dùng font mặc định riêng của trình duyệt. */
 button,
 input,
 select,

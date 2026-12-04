@@ -10,6 +10,7 @@ export const collectionCategories = [
 export const collections = [
   {
     id: "valentine",
+    productId: 11,
     category: "Valentine",
     eyebrow: "TÌNH YÊU NGỌT NGÀO",
     name: "Bộ sưu tập Valentine",
@@ -23,6 +24,7 @@ export const collections = [
   },
   {
     id: "birthday",
+    productId: 10,
     category: "Sinh nhật",
     eyebrow: "MỪNG TUỔI MỚI",
     name: "Bộ sưu tập Sinh nhật",
@@ -36,6 +38,7 @@ export const collections = [
   },
   {
     id: "anniversary",
+    productId: 12,
     category: "Kỷ niệm",
     eyebrow: "DẤU ẤN THỜI GIAN",
     name: "Bộ sưu tập Kỷ niệm",
@@ -49,6 +52,7 @@ export const collections = [
   },
   {
     id: "holiday",
+    productId: 11,
     category: "Lễ hội",
     eyebrow: "MÙA LỄ ẤM ÁP",
     name: "Bộ sưu tập Lễ hội",
@@ -62,6 +66,7 @@ export const collections = [
   },
   {
     id: "corporate",
+    productId: 12,
     category: "Doanh nghiệp",
     eyebrow: "QUÀ TẶNG TRI ÂN",
     name: "Bộ sưu tập Doanh nghiệp",

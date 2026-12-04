@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import type { Product } from "../../data/products"
 import useAPI from "../../hooks/useAPI"
+import { getProductPrice } from "../../utils/productPrice"
 import Cart from "../Cart/Cart"
 
 type CartItem = { id: number; quantity: number; sale?: boolean }
@@ -101,7 +102,7 @@ function Header() {
                 <a href="/bo-suu-tap">
                     Sô cô la quà tặng <span className="arrowMenu" aria-hidden="true"></span>
                 </a>
-                <Link to="/bo-suu-tap?category=valentine">Quà tặng Valentine</Link>
+                <Link to="/uu-dai">Ưu đãi</Link>
                 <Link to="/tin-tuc">Tin tức</Link>
             </nav>
 
@@ -184,7 +185,7 @@ function Header() {
                                             <img src={product.image} alt={product.name} />
                                         </div>
                                         <h3>{product.name}</h3>
-                                        <p>{product.price.toLocaleString("vi-VN")} Đ</p>
+                                        <p>{getProductPrice(product).toLocaleString("vi-VN")} Đ</p>
                                     </article>
                                 ))}
                             </div>

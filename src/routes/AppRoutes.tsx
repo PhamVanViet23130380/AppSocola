@@ -4,6 +4,7 @@ import Home from "../pages/Home/Home";
 import About from "../pages/About/About";
 import Contact from "../pages/Contact/Contact";
 import Collections from "../pages/Collections/Collections";
+import Offers from "../pages/Offers/Offers";
 import Profile from "../pages/Profile/Profile";
 import Address from "../pages/Profile/Address";
 import ProductDetail from "../pages/ProductDetail/ProductDetail";
@@ -28,6 +29,7 @@ function AppRoutes() {
                 <Route path="/gioi-thieu" element={<About />} />
                 <Route path="/lien-he" element={<Contact />} />
                 <Route path="/bo-suu-tap" element={<Collections />} />
+                <Route path="/uu-dai" element={<Offers />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/profile/address" element={<Address/>}/>
                 <Route path="/profile/orders" element={<Orders />} />

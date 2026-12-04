@@ -630,3 +630,55 @@
     width: 100%;
   }
 }
+
+.collections-price {
+  flex: 1;
+  min-width: 0;
+}
+
+.collections-price strong {
+  white-space: normal;
+  font-size: 16px;
+}
+
+.collections-price .collections-product-price {
+  margin-top: 7px;
+  color: #a04b34;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.collections-purchase {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.collections-purchase .collections-detail-button {
+  text-decoration: none;
+}
+
+.collections-add-button {
+  min-height: 43px;
+  padding: 10px 14px;
+  border: 1px solid #38231d;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #38231d;
+  font-family: var(--font-site);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.collections-add-button:hover {
+  background-color: #f4ebe5;
+}
+
+.collections-feedback {
+  margin: 10px 0 0;
+  color: #80513a;
+  font-size: 12px;
+  min-height: 18px;
+}

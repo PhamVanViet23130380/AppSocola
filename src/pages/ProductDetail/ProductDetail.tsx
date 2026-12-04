@@ -2,6 +2,7 @@ import {Link, useParams} from "react-router";
 import { useState } from "react";
 import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
+import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import ProductReviews from "../../components/ProductReview/ProductReviews";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import "./ProductDetail.css"
@@ -56,6 +57,8 @@ function ProductDetailContent({ slug }: { slug: string }) {
         );
     }
 
+    const isSale = getDiscountPercent(product) > 0;
+
     const changeQuantity = (amount: number) => {
         setSelectedQuantity((current) => ({
             slug: product.slug,
@@ -68,12 +71,12 @@ function ProductDetailContent({ slug }: { slug: string }) {
         try {
             const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
             const cart: CartItem[] = Array.isArray(saved) ? saved : [];
-            const existing = cart.find((item) => item.id === product.id && !item.sale);
+            const existing = cart.find((item) => item.id === product.id && Boolean(item.sale) === isSale);
 
             if (existing) {
                 existing.quantity += quantity;
             } else {
-                cart.push({ id: product.id, quantity });
+                cart.push(isSale ? { id: product.id, quantity, sale: true } : { id: product.id, quantity });
             }
 
             localStorage.setItem("chocoluxe-cart", JSON.stringify(cart));
@@ -130,7 +133,10 @@ function ProductDetailContent({ slug }: { slug: string }) {
                     </div>
 
                     <p className="product-detail-price">
-                        {product.price.toLocaleString("vi-VN")} đ
+                        {getProductPrice(product).toLocaleString("vi-VN")} đ
+                        {isSale && (
+                            <del className="product-detail-original-price">{product.price.toLocaleString("vi-VN")} đ</del>
+                        )}
                     </p>
 
 

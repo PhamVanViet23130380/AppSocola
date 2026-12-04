@@ -2,6 +2,7 @@ import {Link} from "react-router";
 import "./Home.css";
 import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
+import { getDiscountPercent } from "../../utils/productPrice";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 
 const bestSellerIds = [4, 1, 7, 10, 12];
@@ -33,7 +34,7 @@ const categories = [
 function Home() {
     const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
     const products = data || [];
-    const flashSaleProducts = products.slice(0, 5);
+    const flashSaleProducts = products.filter((product) => getDiscountPercent(product) > 0).slice(0, 5);
     const newProducts = products.slice(5, 10);
     const bestSellerProducts = bestSellerIds
         .map((id) => products.find((product) => product.id === id))

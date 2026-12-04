@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { collectionCategories } from "./collectionsData";
+import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
+import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import "./Collections.css";
 
 type Collection = {
   id: string;
   category: string;
+  productId: number;
   eyebrow: string;
   name: string;
   tagline: string;
@@ -20,9 +23,11 @@ type Collection = {
 
 function Collections() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [expandedCollection, setExpandedCollection] = useState<string | null>(null);
+  const [cartNotice, setCartNotice] = useState<{ id: string; message: string } | null>(null);
   const { data, loading, error } = useAPI<Collection[]>("http://localhost:3000/collections");
   const collections = data ?? [];
+  const { data: productsData, loading: productsLoading, error: productsError } = useAPI<Product[]>("http://localhost:3000/products");
+  const products = productsData ?? [];
   const categoryParam = searchParams.get("category") || "all";
   const selectedCategory = collectionCategories.some((item) => item.id === categoryParam)
     ? categoryParam
@@ -34,11 +39,28 @@ function Collections() {
 
   const handleFilter = (category: string) => {
     setSearchParams(category === "all" ? {} : { category });
-    setExpandedCollection(null);
+    setCartNotice(null);
   };
 
-  const toggleDetails = (id: string) => {
-    setExpandedCollection((current) => current === id ? null : id);
+  const handleAddToCart = (product: Product, collectionId: string) => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
+      const cart: { id: number; quantity: number; sale?: boolean }[] = Array.isArray(saved) ? saved : [];
+      const isSale = getDiscountPercent(product) > 0;
+      const existing = cart.find((item) => item.id === product.id && Boolean(item.sale) === isSale);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push(isSale ? { id: product.id, quantity: 1, sale: true } : { id: product.id, quantity: 1 });
+      }
+
+      localStorage.setItem("chocoluxe-cart", JSON.stringify(cart));
+      window.dispatchEvent(new Event("chocoluxe-cart-updated"));
+      setCartNotice({ id: collectionId, message: "Đã thêm sản phẩm vào giỏ hàng" });
+    } catch {
+      setCartNotice({ id: collectionId, message: "Không thể thêm sản phẩm vào giỏ hàng" });
+    }
   };
 
   const formatPrice = (price: number) => `${new Intl.NumberFormat("vi-VN").format(price)} ₫`;
@@ -95,12 +117,14 @@ function Collections() {
           <p className="collections-results" aria-live="polite">
             {loading
               ? "Đang tải bộ sưu tập..."
-              : error
+              : error || productsError
                 ? "Không thể kết nối API. Hãy kiểm tra JSON Server."
                 : `Đang hiển thị ${filteredCollections.length} bộ sưu tập`}
           </p>
           <div className="collections-list">
-            {filteredCollections.map((collection, index) => (
+            {filteredCollections.map((collection, index) => {
+              const product = products.find((item) => item.id === collection.productId);
+              return (
               <article
                 className={`collections-card ${index % 2 === 1 ? "collections-card-reverse" : ""}`}
                 key={collection.id}
@@ -120,35 +144,41 @@ function Collections() {
                   </div>
                   <div className="collections-card-bottom">
                     <div className="collections-price">
-                      <span>Giá tham khảo từ</span>
-                      <strong>{formatPrice(collection.fromPrice)}</strong>
+                      <span>Sản phẩm gợi ý</span>
+                      {product ? (
+                        <>
+                          <strong>{product.name}</strong>
+                          <span className="collections-product-price">{formatPrice(getProductPrice(product))}</span>
+                        </>
+                      ) : (
+                        <span>{productsLoading ? "Đang tải sản phẩm..." : "Chưa có sản phẩm phù hợp"}</span>
+                      )}
                     </div>
-                    <button
-                      type="button"
-                      className="collections-detail-button"
-                      onClick={() => toggleDetails(collection.id)}
-                      aria-expanded={expandedCollection === collection.id}
-                      aria-controls={`chi-tiet-${collection.id}`}
-                    >
-                      {expandedCollection === collection.id ? "Thu gọn" : "Xem chi tiết"}
-                      <span aria-hidden="true">{expandedCollection === collection.id ? "↑" : "→"}</span>
-                    </button>
+                    {product && (
+                      <div className="collections-purchase">
+                        <Link className="collections-detail-button" to={`/san-pham/${product.slug}`}>
+                          Xem chi tiết <span aria-hidden="true">→</span>
+                        </Link>
+                        <button
+                          type="button"
+                          className="collections-add-button"
+                          onClick={() => handleAddToCart(product, collection.id)}
+                        >
+                          Thêm vào giỏ hàng
+                        </button>
+                      </div>
+                    )}
                   </div>
-                  {expandedCollection === collection.id && (
-                    <div className="collections-detail-panel" id={`chi-tiet-${collection.id}`}>
-                      <p>Điểm nổi bật</p>
-                      <ul>
-                        {collection.details.map((detail) => <li key={detail}>{detail}</li>)}
-                      </ul>
-                      <Link to="/lien-he">Liên hệ để được tư vấn <span aria-hidden="true">↗</span></Link>
-                    </div>
-                  )}
+                  <p className="collections-feedback" role="status" aria-live="polite">
+                    {cartNotice?.id === collection.id ? cartNotice.message : ""}
+                  </p>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
           <p className="collections-price-note">
-            Hình ảnh và giá đang là dữ liệu mẫu cho giao diện; thông tin sản phẩm thực tế sẽ được cập nhật sau.
+            Hình ảnh bộ sưu tập chỉ mang tính minh họa. Giá hiển thị là giá của sản phẩm gợi ý, lấy từ API.
           </p>
         </div>
       </section>

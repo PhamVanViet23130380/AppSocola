@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router"
 import type { Product } from "../../data/products"
+import { getDiscountPercent, getProductPrice } from "../../utils/productPrice"
 import useAPI from "../../hooks/useAPI"
 import "./Cart.css"
 
@@ -59,7 +60,8 @@ function Cart({ onClose }: CartProps) {
             product,
             quantity: item.quantity,
             sale: Boolean(item.sale),
-            unitPrice: item.sale ? Math.round(product.price * 0.8) : product.price,
+            discounted: getDiscountPercent(product) > 0,
+            unitPrice: getProductPrice(product),
         }] : [];
     });
     const subtotal = displayedItems.reduce(
@@ -105,7 +107,7 @@ function Cart({ onClose }: CartProps) {
                 ) : (
                     <>
                         <div className="cartItems">
-                            {displayedItems.map(({ product, quantity, sale, unitPrice }) => (
+                            {displayedItems.map(({ product, quantity, sale, discounted, unitPrice }) => (
                                 <article className="cartItem" key={`${product.id}-${sale ? "sale" : "regular"}`}>
                                     <Link className="cartItemImage" to={`/san-pham/${product.slug}`} onClick={onClose}>
                                         <img src={product.image} alt={product.name} />
@@ -114,7 +116,7 @@ function Cart({ onClose }: CartProps) {
                                         <Link className="cartItemName" to={`/san-pham/${product.slug}`} onClick={onClose}>
                                             {product.name}
                                         </Link>
-                                        <p className="cartItemPrice">{sale ? "Flash Sale: " : ""}{unitPrice.toLocaleString("vi-VN")} đ</p>
+                                        <p className="cartItemPrice">{discounted ? "Ưu đãi: " : ""}{unitPrice.toLocaleString("vi-VN")} đ</p>
                                         <div className="cartItemControls">
                                             <div className="cartItemQuantity" aria-label={`Số lượng ${product.name}`}>
                                                 <button type="button" onClick={() => updateQuantity(product.id, -1, sale)} disabled={quantity <= 1} aria-label={`Giảm số lượng ${product.name}`}>−</button>
