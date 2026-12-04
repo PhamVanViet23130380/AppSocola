@@ -20,6 +20,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
 import ResetPassword from "../pages/ResetPassword/ResetPassword";
 import Orders from "../pages/Profile/Orders";
+import NotFound from "../pages/NotFound/NotFound";
 
 function AppRoutes() {
     return (
@@ -46,15 +47,7 @@ function AppRoutes() {
                 </Route>
                 <Route path="/order" element={<Checkout />} />
                 <Route path="/order/success" element={<OrderSuccess />} />
-
-                <Route
-                    path="*"
-                    element={
-                        <div className="app">
-                            <h2>404 - Không tìm thấy trang</h2>
-                        </div>
-                    }
-                />
+                <Route path="*" element={<NotFound />} />
             </Route>
         </Routes>
     );
