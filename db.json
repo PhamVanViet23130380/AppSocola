@@ -1,5 +1,222 @@
 {
-  "products": [],
-  "news": [],
-  "testItems": []
+  "products": [
+    {
+      "id": 1,
+      "slug": "socola-den-70",
+      "name": "Socola đen 70%",
+      "price": 145000,
+      "category": "dark",
+      "cocoaPercent": 70,
+      "weightGrams": 80,
+      "image": "/images/products/socola-den-70.svg",
+      "description": "GIỚI THIỆU\nSocola đen 70% mang đến vị cacao đậm cùng độ ngọt nhẹ, phù hợp với người yêu thích socola đen nhưng vẫn muốn sự cân bằng giữa ngọt và đắng. Thanh socola 80g thuận tiện để thưởng thức từng chút hoặc chia sẻ cùng người thân.\n\nHƯƠNG VỊ\nVị đắng đặc trưng của cacao xuất hiện trước, tiếp nối bằng vị ngọt nhẹ. Hương vị tập trung vào cacao, phù hợp với người muốn thưởng thức vị socola đen nguyên bản.\n\nGỢI Ý THƯỞNG THỨC\nBẻ thành từng miếng nhỏ và để socola tan chậm trong miệng. Có thể dùng cùng cà phê hoặc trà tùy sở thích.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt. Sau khi mở, bọc kín phần còn lại và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 2,
+      "slug": "socola-den-85",
+      "name": "Socola đen 85%",
+      "price": 165000,
+      "category": "dark",
+      "cocoaPercent": 85,
+      "weightGrams": 80,
+      "image": "/images/products/socola-den-85.svg",
+      "description": "GIỚI THIỆU\nSocola đen 85% dành cho người yêu thích vị cacao đậm và độ đắng rõ nét. Với tỷ lệ cacao cao, sản phẩm mang đến trải nghiệm mạnh hơn so với dòng socola đen 70%, phù hợp để thưởng thức chậm từng miếng nhỏ.\n\nHƯƠNG VỊ\nVị cacao nổi bật, độ ngọt nhẹ và hậu vị đắng kéo dài. Đây là lựa chọn dành cho người đã quen với socola đen và muốn khám phá hương vị đậm hơn.\n\nGỢI Ý THƯỞNG THỨC\nBắt đầu bằng một miếng nhỏ để cảm nhận hương vị. Có thể dùng cùng trà hoặc cà phê, điều chỉnh cách kết hợp theo khẩu vị cá nhân.\n\nBẢO QUẢN\nĐể nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Bọc kín sau khi mở, tránh tiếp xúc với độ ẩm và thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 3,
+      "slug": "socola-den-cam",
+      "name": "Socola đen vị cam",
+      "price": 155000,
+      "category": "dark",
+      "cocoaPercent": 68,
+      "weightGrams": 80,
+      "image": "/images/products/socola-den-cam.svg",
+      "description": "GIỚI THIỆU\nSocola đen vị cam kết hợp vị cacao đậm với hương cam nhẹ, tạo nên lựa chọn mới mẻ bên cạnh socola đen truyền thống. Thanh socola 80g phù hợp để thưởng thức cá nhân hoặc làm một món quà nhỏ.\n\nHƯƠNG VỊ\nVị đắng nhẹ của socola đen hòa cùng hương cam thanh, mang đến cảm giác vừa đậm vừa tươi mới. Hương cam góp phần tạo điểm nhấn cho hậu vị cacao.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức từng miếng nhỏ để cảm nhận sự kết hợp giữa cacao và cam. Có thể dùng cùng trà trong những buổi nghỉ ngơi hoặc trò chuyện.\n\nBẢO QUẢN\nGiữ sản phẩm trong bao bì kín ở nơi khô ráo, thoáng mát. Tránh ánh nắng trực tiếp, nguồn nhiệt và thực phẩm có mùi mạnh để giữ hương vị. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 4,
+      "slug": "socola-sua-truyen-thong",
+      "name": "Socola sữa truyền thống",
+      "price": 125000,
+      "category": "milk",
+      "cocoaPercent": 40,
+      "weightGrams": 80,
+      "image": "/images/products/socola-sua-truyen-thong.svg",
+      "description": "GIỚI THIỆU\nSocola sữa truyền thống mang đến sự kết hợp quen thuộc giữa vị cacao và hương sữa. Sản phẩm phù hợp với người thích socola có vị ngọt dễ thưởng thức, nhẹ nhàng hơn so với các dòng socola đen.\n\nHƯƠNG VỊ\nHương sữa nổi bật đi cùng vị cacao nhẹ và độ ngọt vừa. Cảm giác mềm mịn tạo nên trải nghiệm gần gũi, phù hợp cho những lúc muốn thưởng thức một chút ngọt ngào.\n\nGỢI Ý THƯỞNG THỨC\nDùng trực tiếp từng miếng nhỏ hoặc kết hợp cùng bánh quy và đồ uống yêu thích. Thanh 80g cũng thuận tiện để chia sẻ.\n\nBẢO QUẢN\nĐể nơi khô ráo, thoáng mát, tránh nguồn nhiệt và ánh nắng trực tiếp. Sau khi mở, bọc kín phần chưa dùng và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 5,
+      "slug": "socola-sua-vanilla",
+      "name": "Socola sữa vanilla",
+      "price": 135000,
+      "category": "milk",
+      "cocoaPercent": 38,
+      "weightGrams": 80,
+      "image": "/images/products/socola-sua-vanilla.svg",
+      "description": "GIỚI THIỆU\nSocola sữa vanilla kết hợp vị socola sữa ngọt dịu với hương vanilla nhẹ nhàng. Đây là lựa chọn dành cho người thích hương vị mềm mại và muốn một chút khác biệt so với socola sữa truyền thống.\n\nHƯƠNG VỊ\nVị sữa hòa quyện cùng cacao nhẹ, điểm thêm hương vanilla dịu. Tổng thể thiên về sự ngọt ngào, dễ thưởng thức và không quá đậm vị cacao.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức trực tiếp hoặc dùng cùng bánh quy, trà và các món tráng miệng tùy sở thích. Bẻ từng miếng nhỏ để cảm nhận rõ hương vanilla.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Bọc kín sau khi mở để hạn chế tiếp xúc với độ ẩm và mùi từ thực phẩm khác. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 6,
+      "slug": "socola-trang",
+      "name": "Socola trắng",
+      "price": 130000,
+      "category": "milk",
+      "cocoaPercent": null,
+      "weightGrams": 80,
+      "image": "/images/products/socola-trang.svg",
+      "description": "GIỚI THIỆU\nSocola trắng mang đến hương sữa ngọt dịu và cảm giác mềm mịn khi thưởng thức. Sản phẩm phù hợp với người thích vị ngọt, muốn tìm một lựa chọn khác bên cạnh socola đen và socola sữa.\n\nHƯƠNG VỊ\nHương sữa nổi bật, vị ngọt rõ và không có vị đắng đặc trưng như socola đen. Hương vị nhẹ nhàng phù hợp để kết hợp cùng những món ăn có vị chua hoặc ít ngọt.\n\nGỢI Ý THƯỞNG THỨC\nDùng từng miếng nhỏ hoặc kết hợp với trái cây theo sở thích. Có thể dùng làm điểm nhấn cho các món tráng miệng.\n\nBẢO QUẢN\nĐể nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt. Sau khi mở, bọc kín và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 7,
+      "slug": "socola-hanh-nhan",
+      "name": "Socola hạnh nhân",
+      "price": 175000,
+      "category": "nuts",
+      "cocoaPercent": 55,
+      "weightGrams": 100,
+      "image": "/images/products/socola-hanh-nhan.svg",
+      "description": "GIỚI THIỆU\nSocola hạnh nhân kết hợp vị cacao với hạnh nhân giòn, mang đến trải nghiệm có cả độ mềm của socola và độ giòn của hạt. Sản phẩm phù hợp với người thích socola kết hợp các loại hạt.\n\nHƯƠNG VỊ\nVị cacao đậm vừa, độ ngọt cân bằng và hương hạnh nhân đặc trưng. Những miếng hạt giòn tạo điểm nhấn khi thưởng thức.\n\nGỢI Ý THƯỞNG THỨC\nDùng trực tiếp để cảm nhận kết cấu socola và hạt. Có thể chia thành phần nhỏ để thưởng thức cùng trà hoặc cà phê.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Đóng kín sau khi mở để hạn chế tiếp xúc với độ ẩm, giúp giữ chất lượng socola và độ giòn của hạt. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 8,
+      "slug": "socola-hat-dieu",
+      "name": "Socola hạt điều",
+      "price": 170000,
+      "category": "nuts",
+      "cocoaPercent": 50,
+      "weightGrams": 100,
+      "image": "/images/products/socola-hat-dieu.svg",
+      "description": "GIỚI THIỆU\nSocola hạt điều mang đến sự kết hợp giữa vị socola và hạt điều rang thơm. Sản phẩm phù hợp với người yêu thích vị bùi của hạt cùng chút ngọt ngào từ socola.\n\nHƯƠNG VỊ\nVị cacao vừa phải hòa cùng hương hạt điều rang. Độ bùi và giòn của hạt tạo sự khác biệt so với những thanh socola không có hạt.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức trực tiếp từng miếng nhỏ hoặc dùng trong những buổi trò chuyện cùng bạn bè. Có thể kết hợp với đồ uống ít ngọt tùy khẩu vị.\n\nBẢO QUẢN\nĐể nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt. Bọc kín phần còn lại sau khi mở để hạn chế độ ẩm và mùi từ thực phẩm khác. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 9,
+      "slug": "socola-hat-phu-de",
+      "name": "Socola hạt phỉ",
+      "price": 185000,
+      "category": "nuts",
+      "cocoaPercent": 52,
+      "weightGrams": 100,
+      "image": "/images/products/socola-hat-phu-de.svg",
+      "description": "GIỚI THIỆU\nSocola hạt phỉ kết hợp vị cacao với hương hạt phỉ đặc trưng. Đây là lựa chọn dành cho người yêu thích socola có hương hạt và muốn trải nghiệm khác với hạnh nhân hoặc hạt điều.\n\nHƯƠNG VỊ\nVị cacao đậm vừa hòa cùng vị bùi, béo của hạt phỉ. Hương hạt tạo điểm nhấn cho từng miếng socola và để lại hậu vị thơm nhẹ.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức chậm từng miếng để cảm nhận hương hạt phỉ. Có thể dùng cùng cà phê hoặc trà theo sở thích.\n\nBẢO QUẢN\nGiữ sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Sau khi mở, bọc kín phần chưa dùng và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 10,
+      "slug": "hop-qua-6-vien",
+      "name": "Hộp socola 6 viên",
+      "price": 220000,
+      "category": "gift",
+      "cocoaPercent": null,
+      "weightGrams": 120,
+      "image": "/images/products/hop-qua-6-vien.svg",
+      "description": "GIỚI THIỆU\nHộp socola 6 viên là lựa chọn quà tặng nhỏ gọn, phù hợp để gửi lời cảm ơn hoặc tạo một bất ngờ ngọt ngào. Với tổng khối lượng 120g, hộp quà cũng thích hợp để thưởng thức và chia sẻ.\n\nHƯƠNG VỊ\nHộp kết hợp nhiều hương vị socola, mang đến sự thay đổi khi thưởng thức từng viên. Thành phần và hương vị cụ thể cần được đối chiếu với thông tin của từng loại trong hộp.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức từng viên để cảm nhận sự khác nhau giữa các hương vị. Có thể kết hợp với trà trong những buổi gặp gỡ hoặc dùng làm quà tặng.\n\nBẢO QUẢN\nGiữ hộp ở nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Đóng kín sau khi mở, hạn chế tiếp xúc với độ ẩm và mùi từ thực phẩm khác. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 11,
+      "slug": "hop-qua-12-vien",
+      "name": "Hộp socola 12 viên",
+      "price": 350000,
+      "category": "gift",
+      "cocoaPercent": null,
+      "weightGrams": 240,
+      "image": "/images/products/hop-qua-12-vien.svg",
+      "description": "GIỚI THIỆU\nHộp socola 12 viên mang đến lựa chọn quà tặng để chia sẻ cùng người thân, bạn bè hoặc đồng nghiệp. Tổng khối lượng 240g phù hợp cho những buổi gặp gỡ và các dịp muốn gửi trao một món quà ngọt ngào.\n\nHƯƠNG VỊ\nNhiều hương vị socola được kết hợp trong cùng một hộp, tạo sự đa dạng khi thưởng thức. Thông tin cụ thể về từng viên cần được đối chiếu với danh sách sản phẩm trong hộp.\n\nGỢI Ý THƯỞNG THỨC\nChia sẻ cùng mọi người hoặc thưởng thức lần lượt từng loại theo sở thích. Dùng cùng trà hay cà phê để tạo thêm lựa chọn kết hợp.\n\nBẢO QUẢN\nĐể hộp ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt. Đóng kín phần chưa dùng, tránh độ ẩm và thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    },
+    {
+      "id": 12,
+      "slug": "hop-socola-mix",
+      "name": "Hộp socola tổng hợp",
+      "price": 295000,
+      "category": "gift",
+      "cocoaPercent": null,
+      "weightGrams": 180,
+      "image": "/images/products/hop-socola-mix.svg",
+      "description": "GIỚI THIỆU\nHộp socola tổng hợp dành cho người muốn khám phá nhiều hương vị trong cùng một lựa chọn. Hộp 180g phù hợp để thưởng thức chung hoặc làm quà cho người yêu thích sự đa dạng.\n\nHƯƠNG VỊ\nSự kết hợp nhiều loại socola mang đến trải nghiệm thay đổi theo từng phần thưởng thức. Thành phần, tỷ lệ cacao và hương vị cụ thể phụ thuộc vào từng loại được lựa chọn trong hộp.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức lần lượt từng loại để tìm ra hương vị yêu thích hoặc chia sẻ cùng bạn bè. Có thể dùng kèm trà, cà phê theo khẩu vị cá nhân.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh nguồn nhiệt và ánh nắng trực tiếp. Sau khi mở, đóng kín phần còn lại và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì."
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "slug": "socola-den-va-socola-sua",
+      "title": "Socola đen và socola sữa khác nhau ở đâu?",
+      "category": "kien-thuc",
+      "date": "28/11/2026",
+      "summary": "Tìm hiểu hai loại socola quen thuộc để chọn đúng vị mình thích.",
+      "image": "/images/products/socola-den-70.svg",
+      "content": [
+        "Socola đen thường có vị cacao rõ và hơi đắng, trong khi socola sữa mềm vị hơn nhờ có thêm thành phần sữa. Mỗi loại đều có nét riêng nên không có lựa chọn nào phù hợp với tất cả mọi người.",
+        "Nếu thích vị đậm, bạn có thể thử socola đen với tỷ lệ cacao từ 70%. Nếu mới bắt đầu ăn socola hoặc thích vị ngọt dịu, socola sữa sẽ dễ thưởng thức hơn.",
+        "Khi chọn mua, hãy xem tỷ lệ cacao và bảng thành phần trên bao bì. Bạn cũng có thể mua một thanh nhỏ của mỗi loại để thử trước khi chọn hộp quà lớn."
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "cach-bao-quan-socola",
+      "title": "Bảo quản socola thế nào để không bị chảy?",
+      "category": "meo-hay",
+      "date": "26/11/2026",
+      "summary": "Một vài cách đơn giản giúp socola giữ được mùi vị và hình dáng.",
+      "image": "/images/products/socola-sua-vanilla.svg",
+      "content": [
+        "Socola dễ mềm khi để gần cửa sổ, bếp nấu hoặc nơi có nắng trực tiếp. Tốt nhất bạn nên đặt socola ở nơi khô ráo, thoáng mát và tránh thay đổi nhiệt độ liên tục.",
+        "Nếu thời tiết quá nóng, hãy cho socola vào hộp kín trước khi đặt trong ngăn mát tủ lạnh. Cách này giúp hạn chế hơi ẩm và mùi từ thực phẩm khác bám vào socola.",
+        "Khi lấy socola ra khỏi tủ lạnh, bạn nên để hộp trở về gần nhiệt độ phòng rồi mới mở. Nhớ kiểm tra hướng dẫn bảo quản của từng sản phẩm để có cách sử dụng phù hợp."
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "chon-socola-lam-qua-sinh-nhat",
+      "title": "Chọn hộp socola làm quà sinh nhật",
+      "category": "qua-tang",
+      "date": "23/11/2026",
+      "summary": "Chọn socola theo khẩu vị người nhận để món quà gần gũi hơn.",
+      "image": "/images/products/hop-qua-12-vien.svg",
+      "content": [
+        "Một hộp socola nhỏ là lựa chọn dễ chuẩn bị cho sinh nhật bạn bè và người thân. Thay vì chỉ nhìn mẫu hộp, bạn nên nghĩ xem người nhận thích socola đắng, ngọt hay có hạt.",
+        "Nếu chưa biết rõ khẩu vị, hộp socola nhiều vị sẽ là lựa chọn an toàn. Người nhận có thể thử từng viên và tìm được hương vị mình yêu thích.",
+        "Bạn có thể thêm một tấm thiệp viết tay và chọn cách gói đơn giản. Sự quan tâm đến sở thích của người nhận thường quan trọng hơn việc chọn món quà quá cầu kỳ."
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "hieu-ty-le-cacao",
+      "title": "Hiểu tỷ lệ cacao trên thanh socola",
+      "category": "kien-thuc",
+      "date": "19/11/2026",
+      "summary": "Con số 70%, 85% trên bao bì có ý nghĩa gì?",
+      "image": "/images/products/socola-den-85.svg",
+      "content": [
+        "Trên nhiều thanh socola đen, tỷ lệ phần trăm cacao cho biết lượng thành phần có nguồn gốc từ cacao trong sản phẩm. Đây là thông tin hữu ích khi bạn muốn so sánh các thanh socola.",
+        "Tỷ lệ cacao cao thường đi kèm hương vị đậm và ít ngọt hơn, nhưng cảm nhận còn phụ thuộc công thức của từng nhà sản xuất. Hai thanh cùng ghi 70% vẫn có thể khác nhau về mùi và độ đắng.",
+        "Nếu chưa quen socola đen, bạn có thể bắt đầu từ tỷ lệ vừa phải rồi thử dần những loại đậm hơn. Đọc thêm bảng thành phần sẽ giúp bạn lựa chọn phù hợp."
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "ket-hop-socola-voi-do-uong",
+      "title": "Kết hợp socola với trà và cà phê",
+      "category": "meo-hay",
+      "date": "15/11/2026",
+      "summary": "Thử những cách thưởng thức socola đơn giản tại nhà.",
+      "image": "/images/products/socola-hanh-nhan.svg",
+      "content": [
+        "Một miếng socola nhỏ đi cùng trà hoặc cà phê có thể tạo nên bữa xế nhẹ nhàng. Bạn không cần chuẩn bị gì phức tạp, chỉ cần chọn thức uống quen thuộc và một loại socola mình thích.",
+        "Socola sữa có vị ngọt dịu có thể dùng với trà nóng. Với người thích hương vị mạnh hơn, socola đen cùng một tách cà phê không đường cũng là cách kết hợp đáng thử.",
+        "Hãy thử từng miếng nhỏ và uống một ngụm giữa các lần nếm. Bạn sẽ dễ cảm nhận sự thay đổi của hương vị hơn là ăn nhiều loại cùng lúc."
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "goi-y-qua-socola-cuoi-nam",
+      "title": "Gợi ý quà socola cho dịp cuối năm",
+      "category": "qua-tang",
+      "date": "10/11/2026",
+      "summary": "Một vài lựa chọn quà tặng dễ chuẩn bị cho bạn bè và đồng nghiệp.",
+      "image": "/images/products/hop-socola-mix.svg",
+      "content": [
+        "Cuối năm là dịp nhiều người muốn gửi một món quà nhỏ để cảm ơn bạn bè, đồng nghiệp hoặc người thân. Socola là lựa chọn tiện lợi vì có nhiều kiểu hộp và hương vị.",
+        "Với nhóm bạn cùng lớp hoặc đồng nghiệp, bạn có thể chọn các hộp nhỏ dễ chia. Với người thân, một hộp nhiều vị kèm lời nhắn sẽ tạo cảm giác gần gũi hơn.",
+        "Trước khi tặng, nên kiểm tra thành phần nếu người nhận có dị ứng với sữa hoặc các loại hạt. Đừng quên bảo quản hộp quà ở nơi thoáng mát trước ngày tặng."
+      ]
+    }
+  ]
 }
