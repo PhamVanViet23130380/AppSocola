@@ -1,20 +1,10 @@
 import {Link} from "react-router";
 import "./Home.css";
-import { products } from "../../data/products";
+import type { Product } from "../../data/products";
+import useAPI from "../../hooks/useAPI";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 
-const flashSaleProducts = products.slice(0, 5);
-
-const newProducts = products.slice(5, 10);
-
-
 const bestSellerIds = [4, 1, 7, 10, 12];
-
-const bestSellerProducts = bestSellerIds
-    .map((id) => products.find((product) => product.id === id))
-    .filter((product) => product !== undefined);
-
-
 
 const categories = [
     {
@@ -41,6 +31,14 @@ const categories = [
 
 
 function Home() {
+    const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
+    const products = data || [];
+    const flashSaleProducts = products.slice(0, 5);
+    const newProducts = products.slice(5, 10);
+    const bestSellerProducts = bestSellerIds
+        .map((id) => products.find((product) => product.id === id))
+        .filter((product) => product !== undefined);
+
     return (
         <main className="home-page">
             <section className="home-banner">
@@ -147,7 +145,15 @@ function Home() {
                 </div>
 
                 <div className="flashsale-products">
-                    <ProductCarousel products={flashSaleProducts}  variant="sale"/>
+                    {loading ? (
+                        <p>Đang tải sản phẩm...</p>
+                    ) : error ? (
+                        <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                    ) : flashSaleProducts.length === 0 ? (
+                        <p>Chưa có sản phẩm.</p>
+                    ) : (
+                        <ProductCarousel products={flashSaleProducts} variant="sale" />
+                    )}
                 </div>
 
             </section>
@@ -162,10 +168,15 @@ function Home() {
                     <p>Những hương vị mới, mang đến trải nghiệm ngọt ngào đầy cảm hứng.</p>
                 </div>
 
-                <ProductCarousel
-                    products={newProducts}
-                    variant="new"
-                />
+                {loading ? (
+                    <p>Đang tải sản phẩm...</p>
+                ) : error ? (
+                    <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                ) : newProducts.length === 0 ? (
+                    <p>Chưa có sản phẩm mới.</p>
+                ) : (
+                    <ProductCarousel products={newProducts} variant="new" />
+                )}
             </section>
 
 
@@ -177,10 +188,15 @@ function Home() {
                     <p>Những hương vị được yêu thích và lựa chọn nhiều nhất tại ChocoLuxe.</p>
                 </div>
 
-                <ProductCarousel
-                    products={bestSellerProducts}
-                    variant="hot"
-                />
+                {loading ? (
+                    <p>Đang tải sản phẩm...</p>
+                ) : error ? (
+                    <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                ) : bestSellerProducts.length === 0 ? (
+                    <p>Chưa có sản phẩm bán chạy.</p>
+                ) : (
+                    <ProductCarousel products={bestSellerProducts} variant="hot" />
+                )}
             </section>
 
         </main>
