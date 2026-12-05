@@ -103,6 +103,9 @@ function OrdersList() {
 
                                 <div className="orderCardActions">
                                     <Link to={`/profile/orders/${order.id}`} className="orderDetailsLink">Xem chi tiết</Link>
+                                    {(order.status === "Chờ xác nhận" || order.status === "Đang giao") && (
+                                        <button type="button" className="orderCancelButton" disabled>Hủy đơn</button>
+                                    )}
                                 </div>
                             </article>
                         )

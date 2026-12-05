@@ -121,8 +121,11 @@
 }
 
 .orderCardActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
     margin-top: 12px;
-    text-align: right;
 }
 
 .orderDetailsLink {
@@ -138,4 +141,21 @@
 
 .orderDetailsLink:hover {
     background-color: #eeded0;
+}
+
+.orderCancelButton {
+    padding: 8px 16px;
+    border: 1px solid #d6283c;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #d6283c;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: default;
+}
+
+.orderCancelButton:hover {
+    border-color: #d23f40;
+    background-color: #d23f40;
+    color: #ffffff;
 }
