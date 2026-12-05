@@ -31,7 +31,7 @@ export const products: Product[] = [
     category: "dark",
     cocoaPercent: 70,
     weightGrams: 80,
-    image: "/images/products/socola-den-70.svg",
+    image: "/images/products/socola-den-70.jpg",
     description: `GIỚI THIỆU
 Socola đen 70% mang đến vị cacao đậm cùng độ ngọt nhẹ, phù hợp với người yêu thích socola đen nhưng vẫn muốn sự cân bằng giữa ngọt và đắng. Thanh socola 80g thuận tiện để thưởng thức từng chút hoặc chia sẻ cùng người thân.
 
@@ -53,7 +53,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn
     category: "dark",
     cocoaPercent: 85,
     weightGrams: 80,
-    image: "/images/products/socola-den-85.svg",
+    image: "/images/products/socola-den-85.jpg",
     description: `GIỚI THIỆU
 Socola đen 85% dành cho người yêu thích vị cacao đậm và độ đắng rõ nét. Với tỷ lệ cacao cao, sản phẩm mang đến trải nghiệm mạnh hơn so với dòng socola đen 70%, phù hợp để thưởng thức chậm từng miếng nhỏ.
 
@@ -75,7 +75,7 @@ BẢO QUẢN
     category: "dark",
     cocoaPercent: 68,
     weightGrams: 80,
-    image: "/images/products/socola-den-cam.svg",
+    image: "/images/products/socola-den-cam.jpg",
     description: `GIỚI THIỆU
 Socola đen vị cam kết hợp vị cacao đậm với hương cam nhẹ, tạo nên lựa chọn mới mẻ bên cạnh socola đen truyền thống. Thanh socola 80g phù hợp để thưởng thức cá nhân hoặc làm một món quà nhỏ.
 
@@ -97,7 +97,7 @@ Giữ sản phẩm trong bao bì kín ở nơi khô ráo, thoáng mát. Tránh �
     category: "milk",
     cocoaPercent: 40,
     weightGrams: 80,
-    image: "/images/products/socola-sua-truyen-thong.svg",
+    image: "/images/products/socola-sua-truyen-thong.jpg",
     description: `GIỚI THIỆU
 Socola sữa truyền thống mang đến sự kết hợp quen thuộc giữa vị cacao và hương sữa. Sản phẩm phù hợp với người thích socola có vị ngọt dễ thưởng thức, nhẹ nhàng hơn so với các dòng socola đen.
 
@@ -119,7 +119,7 @@ BẢO QUẢN
     category: "milk",
     cocoaPercent: 38,
     weightGrams: 80,
-    image: "/images/products/socola-sua-vanilla.svg",
+    image: "/images/products/socola-sua-vanilla.jpg",
     description: `GIỚI THIỆU
 Socola sữa vanilla kết hợp vị socola sữa ngọt dịu với hương vanilla nhẹ nhàng. Đây là lựa chọn dành cho người thích hương vị mềm mại và muốn một chút khác biệt so với socola sữa truyền thống.
 
@@ -140,7 +140,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Bọ
     category: "milk",
     cocoaPercent: null,
     weightGrams: 80,
-    image: "/images/products/socola-trang.svg",
+    image: "/images/products/socola-trang.jpg",
     description: `GIỚI THIỆU
 Socola trắng mang đến hương sữa ngọt dịu và cảm giác mềm mịn khi thưởng thức. Sản phẩm phù hợp với người thích vị ngọt, muốn tìm một lựa chọn khác bên cạnh socola đen và socola sữa.
 
@@ -161,7 +161,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 55,
     weightGrams: 100,
-    image: "/images/products/socola-hanh-nhan.svg",
+    image: "/images/products/socola-hanh-nhan.jpg",
     description: `GIỚI THIỆU
 Socola hạnh nhân kết hợp vị cacao với hạnh nhân giòn, mang đến trải nghiệm có cả độ mềm của socola và độ giòn của hạt. Sản phẩm phù hợp với người thích socola kết hợp các loại hạt.
 
@@ -182,7 +182,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Đó
     category: "nuts",
     cocoaPercent: 50,
     weightGrams: 100,
-    image: "/images/products/socola-hat-dieu.svg",
+    image: "/images/products/socola-hat-dieu.jpg",
     description: `GIỚI THIỆU
 Socola hạt điều mang đến sự kết hợp giữa vị socola và hạt điều rang thơm. Sản phẩm phù hợp với người yêu thích vị bùi của hạt cùng chút ngọt ngào từ socola.
 
@@ -203,7 +203,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 52,
     weightGrams: 100,
-    image: "/images/products/socola-hat-phu-de.svg",
+    image: "/images/products/socola-hat-phu-de.jpg",
     description: `GIỚI THIỆU
 Socola hạt phỉ kết hợp vị cacao với hương hạt phỉ đặc trưng. Đây là lựa chọn dành cho người yêu thích socola có hương hạt và muốn trải nghiệm khác với hạnh nhân hoặc hạt điều.
 
@@ -224,7 +224,7 @@ Giữ sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng và ngu�
     category: "gift",
     cocoaPercent: null,
     weightGrams: 120,
-    image: "/images/products/hop-qua-6-vien.svg",
+    image: "/images/products/hop-qua-6-vien.jpg",
     description: `GIỚI THIỆU
 Hộp socola 6 viên là lựa chọn quà tặng nhỏ gọn, phù hợp để gửi lời cảm ơn hoặc tạo một bất ngờ ngọt ngào. Với tổng khối lượng 120g, hộp quà cũng thích hợp để thưởng thức và chia sẻ.
 
@@ -245,7 +245,7 @@ Giữ hộp ở nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhi
     category: "gift",
     cocoaPercent: null,
     weightGrams: 240,
-    image: "/images/products/hop-qua-12-vien.svg",
+    image: "/images/products/hop-qua-12-vien.jpg",
     description: `GIỚI THIỆU
 Hộp socola 12 viên mang đến lựa chọn quà tặng để chia sẻ cùng người thân, bạn bè hoặc đồng nghiệp. Tổng khối lượng 240g phù hợp cho những buổi gặp gỡ và các dịp muốn gửi trao một món quà ngọt ngào.
 
@@ -266,7 +266,7 @@ BẢO QUẢN
     category: "gift",
     cocoaPercent: null,
     weightGrams: 180,
-    image: "/images/products/hop-socola-mix.svg",
+    image: "/images/products/hop-socola-mix.jpg",
     description: `GIỚI THIỆU
 Hộp socola tổng hợp dành cho người muốn khám phá nhiều hương vị trong cùng một lựa chọn. Hộp 180g phù hợp để thưởng thức chung hoặc làm quà cho người yêu thích sự đa dạng.
 
@@ -278,6 +278,346 @@ Thưởng thức lần lượt từng loại để tìm ra hương vị yêu th�
 
 BẢO QUẢN
 Giữ nơi khô ráo, thoáng mát, tránh nguồn nhiệt và ánh nắng trực tiếp. Sau khi mở, đóng kín phần còn lại và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì.`
+  },
+  {
+    id: 13,
+    slug: "socola-den-60",
+    name: "Socola đen 60%",
+    price: 139000,
+    category: "dark",
+    cocoaPercent: 60,
+    weightGrams: 80,
+    image: "/images/products/socola-den-60.jpg",
+    description: `GIỚI THIỆU
+Thanh socola 60% cacao có vị đắng nhẹ, hậu ngọt vừa phải, phù hợp người mới làm quen với socola đen.
+
+HƯƠNG VỊ
+Vị cacao rõ nhưng dễ thưởng thức, ít đắng hơn loại 70% và 85%.
+
+GỢI Ý THƯỞNG THỨC
+Thưởng thức với trà đen hoặc cà phê sữa để cân bằng hương vị.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 14,
+    slug: "socola-den-mam-xoi",
+    name: "Socola đen vị mâm xôi",
+    price: 159000,
+    discountPercent: 10,
+    category: "dark",
+    cocoaPercent: 68,
+    weightGrams: 85,
+    image: "/images/products/socola-den-mam-xoi.jpg",
+    description: `GIỚI THIỆU
+Sự kết hợp giữa socola đen và hương quả mâm xôi tạo nét chua thanh thú vị.
+
+HƯƠNG VỊ
+Vị cacao đậm nhẹ kết hợp hương trái cây tươi, mang lại hậu vị cân bằng.
+
+GỢI Ý THƯỞNG THỨC
+Dùng trực tiếp từng miếng hoặc thưởng thức cùng trà trái cây.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 15,
+    slug: "socola-den-75",
+    name: "Socola đen 75%",
+    price: 159000,
+    category: "dark",
+    cocoaPercent: 75,
+    weightGrams: 80,
+    image: "/images/products/socola-den-75.jpg",
+    description: `GIỚI THIỆU
+Thanh socola đen 75% dành cho người thích cacao đậm nhưng chưa muốn vị đắng mạnh như dòng 85%.
+
+HƯƠNG VỊ
+Đậm cacao, ngọt ít, hậu vị đắng nhẹ kéo dài.
+
+GỢI Ý THƯỞNG THỨC
+Thích hợp dùng cùng cà phê đen hoặc nhâm nhi sau bữa ăn.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 16,
+    slug: "socola-den-ca-phe",
+    name: "Socola đen vị cà phê",
+    price: 169000,
+    category: "dark",
+    cocoaPercent: 72,
+    weightGrams: 85,
+    image: "/images/products/socola-den-ca-phe.jpg",
+    description: `GIỚI THIỆU
+Socola đen kết hợp hương cà phê rang, tạo trải nghiệm dành cho người thích vị đậm.
+
+HƯƠNG VỊ
+Cacao và cà phê hòa quyện với hậu vị rang thơm, độ ngọt vừa.
+
+GỢI Ý THƯỞNG THỨC
+Dùng với cà phê sữa hoặc trà ấm, chia nhỏ từng miếng.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 17,
+    slug: "socola-sua-dau-tay",
+    name: "Socola sữa dâu tây",
+    price: 149000,
+    category: "milk",
+    cocoaPercent: 40,
+    weightGrams: 85,
+    image: "/images/products/socola-sua-dau-tay.jpg",
+    description: `GIỚI THIỆU
+Socola sữa kết hợp vị dâu tây, mang cảm giác ngọt dịu và hương trái cây nhẹ nhàng.
+
+HƯƠNG VỊ
+Hương sữa béo nhẹ, điểm nhấn chua ngọt từ dâu tây.
+
+GỢI Ý THƯỞNG THỨC
+Thưởng thức trực tiếp hoặc dùng cùng sữa lạnh.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 18,
+    slug: "socola-sua-caramel",
+    name: "Socola sữa caramel",
+    price: 159000,
+    discountPercent: 15,
+    category: "milk",
+    cocoaPercent: 38,
+    weightGrams: 90,
+    image: "/images/products/socola-sua-caramel.jpg",
+    description: `GIỚI THIỆU
+Socola sữa caramel dành cho người yêu thích vị ngọt đậm đà và lớp nhân mềm.
+
+HƯƠNG VỊ
+Vị sữa ngọt kết hợp caramel thơm, hậu vị béo nhẹ.
+
+GỢI Ý THƯỞNG THỨC
+Dùng với trà không đường hoặc cà phê để cân bằng vị ngọt.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 19,
+    slug: "socola-sua-banh-quy",
+    name: "Socola sữa bánh quy",
+    price: 145000,
+    category: "milk",
+    cocoaPercent: 36,
+    weightGrams: 95,
+    image: "/images/products/socola-sua-banh-quy.jpg",
+    description: `GIỚI THIỆU
+Socola sữa kết hợp lớp bánh quy giòn, tạo sự tương phản thú vị giữa mềm và giòn.
+
+HƯƠNG VỊ
+Vị socola ngọt dịu đi cùng bánh quy thơm và kết cấu giòn.
+
+GỢI Ý THƯỞNG THỨC
+Dùng như bữa ăn nhẹ hoặc chia cùng bạn bè.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 20,
+    slug: "socola-sua-dua",
+    name: "Socola sữa dừa",
+    price: 155000,
+    category: "milk",
+    cocoaPercent: 40,
+    weightGrams: 85,
+    image: "/images/products/socola-sua-dua.jpg",
+    description: `GIỚI THIỆU
+Socola sữa kết hợp hương dừa thơm, mang phong cách nhiệt đới nhẹ nhàng.
+
+HƯƠNG VỊ
+Cacao sữa dịu hòa cùng vị bùi của dừa.
+
+GỢI Ý THƯỞNG THỨC
+Thưởng thức trực tiếp hoặc kết hợp cùng trái cây tươi.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 21,
+    slug: "socola-hat-de-cuoi",
+    name: "Socola hạt dẻ cười",
+    price: 199000,
+    discountPercent: 10,
+    category: "nuts",
+    cocoaPercent: 55,
+    weightGrams: 100,
+    image: "/images/products/socola-hat-de-cuoi.jpg",
+    description: `GIỚI THIỆU
+Socola kết hợp hạt dẻ cười, dành cho người thích hương hạt bùi và độ giòn.
+
+HƯƠNG VỊ
+Vị cacao vừa phải, hạt dẻ cười tạo hậu vị bùi và thơm.
+
+GỢI Ý THƯỞNG THỨC
+Bẻ nhỏ để cảm nhận cả lớp socola và phần hạt.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 22,
+    slug: "socola-dau-phong",
+    name: "Socola đậu phộng",
+    price: 165000,
+    category: "nuts",
+    cocoaPercent: 48,
+    weightGrams: 100,
+    image: "/images/products/socola-dau-phong.jpg",
+    description: `GIỚI THIỆU
+Socola kết hợp lớp đậu phộng giòn và nhân kẹo mềm, phù hợp người thích vị béo bùi.
+
+HƯƠNG VỊ
+Ngọt vừa, hạt đậu phộng giòn cùng hương socola dễ thưởng thức.
+
+GỢI Ý THƯỞNG THỨC
+Dùng cùng trà hoặc cà phê ít đường.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 23,
+    slug: "socola-hat-tong-hop",
+    name: "Socola hạt tổng hợp",
+    price: 195000,
+    category: "nuts",
+    cocoaPercent: 58,
+    weightGrams: 110,
+    image: "/images/products/socola-hat-tong-hop.jpg",
+    description: `GIỚI THIỆU
+Thanh socola kết hợp nhiều loại hạt, giúp mỗi miếng có kết cấu và hương vị đa dạng.
+
+HƯƠNG VỊ
+Hương cacao đậm vừa hòa cùng vị bùi, giòn của hỗn hợp hạt.
+
+GỢI Ý THƯỞNG THỨC
+Thưởng thức riêng hoặc chia nhỏ dùng chung với bạn bè.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 24,
+    slug: "socola-hat-nam-viet-quat",
+    name: "Socola hạt và nam việt quất",
+    price: 209000,
+    category: "nuts",
+    cocoaPercent: 54,
+    weightGrams: 110,
+    image: "/images/products/socola-hat-nam-viet-quat.jpg",
+    description: `GIỚI THIỆU
+Socola kết hợp các loại hạt và quả nam việt quất khô, mang nét chua ngọt khác biệt.
+
+HƯƠNG VỊ
+Vị hạt bùi giòn hòa cùng chút chua nhẹ của trái cây sấy.
+
+GỢI Ý THƯỞNG THỨC
+Dùng với trà xanh để cảm nhận rõ các lớp vị.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 25,
+    slug: "hop-socola-trai-tim",
+    name: "Hộp socola trái tim",
+    price: 399000,
+    category: "gift",
+    cocoaPercent: null,
+    weightGrams: 240,
+    image: "/images/products/hop-socola-trai-tim.jpg",
+    description: `GIỚI THIỆU
+Hộp socola hình trái tim thích hợp làm quà tặng cho những dịp đặc biệt.
+
+HƯƠNG VỊ
+Tập hợp nhiều viên socola có hình dáng và hương vị phong phú.
+
+GỢI Ý THƯỞNG THỨC
+Tặng người thân hoặc cùng thưởng thức trong dịp kỷ niệm.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 26,
+    slug: "hop-socola-truffle-8-vien",
+    name: "Hộp socola truffle 8 viên",
+    price: 329000,
+    discountPercent: 12,
+    category: "gift",
+    cocoaPercent: null,
+    weightGrams: 160,
+    image: "/images/products/hop-socola-truffle-8-vien.jpg",
+    description: `GIỚI THIỆU
+Hộp truffle 8 viên mang vẻ ngoài trang nhã, phù hợp làm quà cảm ơn hoặc sinh nhật.
+
+HƯƠNG VỊ
+Các viên truffle mềm mịn, đa dạng lớp phủ và sắc thái cacao.
+
+GỢI Ý THƯỞNG THỨC
+Bày ra đĩa nhỏ, thưởng thức với trà hoặc cà phê.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 27,
+    slug: "hop-socola-hong",
+    name: "Hộp socola quà tặng hồng",
+    price: 469000,
+    category: "gift",
+    cocoaPercent: null,
+    weightGrams: 280,
+    image: "/images/products/hop-socola-hong.jpg",
+    description: `GIỚI THIỆU
+Hộp socola tông hồng dành cho người thích món quà ngọt ngào và tinh tế.
+
+HƯƠNG VỊ
+Tổng hợp nhiều viên socola trang trí bắt mắt và hương vị phong phú.
+
+GỢI Ý THƯỞNG THỨC
+Phù hợp tặng sinh nhật, kỷ niệm hoặc những ngày muốn tạo bất ngờ.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
+  },
+  {
+    id: 28,
+    slug: "hop-socola-16-vien",
+    name: "Hộp socola tuyển chọn 16 viên",
+    price: 529000,
+    category: "gift",
+    cocoaPercent: null,
+    weightGrams: 320,
+    image: "/images/products/hop-socola-16-vien.jpg",
+    description: `GIỚI THIỆU
+Hộp socola 16 viên là món quà trang trọng dành cho gia đình, đối tác hoặc bạn bè.
+
+HƯƠNG VỊ
+Nhiều loại praline mang đến trải nghiệm đa dạng trong một hộp quà.
+
+GỢI Ý THƯỞNG THỨC
+Chia sẻ cùng người thân trong các buổi gặp gỡ hoặc dịp lễ.
+
+BẢO QUẢN
+Để nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi có nhiệt độ cao. Bọc kín sau khi mở và tham khảo hướng dẫn bảo quản trên bao bì.`
   }
 ];
 

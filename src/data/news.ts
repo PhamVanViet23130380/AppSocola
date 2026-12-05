@@ -24,7 +24,7 @@ export const news: NewsArticle[] = [
         category: "kien-thuc",
         date: "28/11/2026",
         summary: "Tìm hiểu hai loại socola quen thuộc để chọn đúng vị mình thích.",
-        image: "/images/products/socola-den-70.svg",
+        image: "/images/products/socola-den-70.jpg",
         content: [
             "Socola đen thường có vị cacao rõ và hơi đắng, trong khi socola sữa mềm vị hơn nhờ có thêm thành phần sữa. Mỗi loại đều có nét riêng nên không có lựa chọn nào phù hợp với tất cả mọi người.",
             "Nếu thích vị đậm, bạn có thể thử socola đen với tỷ lệ cacao từ 70%. Nếu mới bắt đầu ăn socola hoặc thích vị ngọt dịu, socola sữa sẽ dễ thưởng thức hơn.",
@@ -38,7 +38,7 @@ export const news: NewsArticle[] = [
         category: "meo-hay",
         date: "26/11/2026",
         summary: "Một vài cách đơn giản giúp socola giữ được mùi vị và hình dáng.",
-        image: "/images/products/socola-sua-vanilla.svg",
+        image: "/images/products/socola-sua-vanilla.jpg",
         content: [
             "Socola dễ mềm khi để gần cửa sổ, bếp nấu hoặc nơi có nắng trực tiếp. Tốt nhất bạn nên đặt socola ở nơi khô ráo, thoáng mát và tránh thay đổi nhiệt độ liên tục.",
             "Nếu thời tiết quá nóng, hãy cho socola vào hộp kín trước khi đặt trong ngăn mát tủ lạnh. Cách này giúp hạn chế hơi ẩm và mùi từ thực phẩm khác bám vào socola.",
@@ -52,7 +52,7 @@ export const news: NewsArticle[] = [
         category: "qua-tang",
         date: "23/11/2026",
         summary: "Chọn socola theo khẩu vị người nhận để món quà gần gũi hơn.",
-        image: "/images/products/hop-qua-12-vien.svg",
+        image: "/images/products/hop-qua-12-vien.jpg",
         content: [
             "Một hộp socola nhỏ là lựa chọn dễ chuẩn bị cho sinh nhật bạn bè và người thân. Thay vì chỉ nhìn mẫu hộp, bạn nên nghĩ xem người nhận thích socola đắng, ngọt hay có hạt.",
             "Nếu chưa biết rõ khẩu vị, hộp socola nhiều vị sẽ là lựa chọn an toàn. Người nhận có thể thử từng viên và tìm được hương vị mình yêu thích.",
@@ -66,7 +66,7 @@ export const news: NewsArticle[] = [
         category: "kien-thuc",
         date: "19/11/2026",
         summary: "Con số 70%, 85% trên bao bì có ý nghĩa gì?",
-        image: "/images/products/socola-den-85.svg",
+        image: "/images/products/socola-den-85.jpg",
         content: [
             "Trên nhiều thanh socola đen, tỷ lệ phần trăm cacao cho biết lượng thành phần có nguồn gốc từ cacao trong sản phẩm. Đây là thông tin hữu ích khi bạn muốn so sánh các thanh socola.",
             "Tỷ lệ cacao cao thường đi kèm hương vị đậm và ít ngọt hơn, nhưng cảm nhận còn phụ thuộc công thức của từng nhà sản xuất. Hai thanh cùng ghi 70% vẫn có thể khác nhau về mùi và độ đắng.",
@@ -80,7 +80,7 @@ export const news: NewsArticle[] = [
         category: "meo-hay",
         date: "15/11/2026",
         summary: "Thử những cách thưởng thức socola đơn giản tại nhà.",
-        image: "/images/products/socola-hanh-nhan.svg",
+        image: "/images/products/socola-hanh-nhan.jpg",
         content: [
             "Một miếng socola nhỏ đi cùng trà hoặc cà phê có thể tạo nên bữa xế nhẹ nhàng. Bạn không cần chuẩn bị gì phức tạp, chỉ cần chọn thức uống quen thuộc và một loại socola mình thích.",
             "Socola sữa có vị ngọt dịu có thể dùng với trà nóng. Với người thích hương vị mạnh hơn, socola đen cùng một tách cà phê không đường cũng là cách kết hợp đáng thử.",
@@ -94,7 +94,7 @@ export const news: NewsArticle[] = [
         category: "qua-tang",
         date: "10/11/2026",
         summary: "Một vài lựa chọn quà tặng dễ chuẩn bị cho bạn bè và đồng nghiệp.",
-        image: "/images/products/hop-socola-mix.svg",
+        image: "/images/products/hop-socola-mix.jpg",
         content: [
             "Cuối năm là dịp nhiều người muốn gửi một món quà nhỏ để cảm ơn bạn bè, đồng nghiệp hoặc người thân. Socola là lựa chọn tiện lợi vì có nhiều kiểu hộp và hương vị.",
             "Với nhóm bạn cùng lớp hoặc đồng nghiệp, bạn có thể chọn các hộp nhỏ dễ chia. Với người thân, một hộp nhiều vị kèm lời nhắn sẽ tạo cảm giác gần gũi hơn.",

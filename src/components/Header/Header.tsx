@@ -111,7 +111,7 @@ function Header() {
     return (
         <header className={isHeaderHidden && !searchOpen && !cartOpen ? "header header--hidden" : "header"} onFocus={() => setIsHeaderHidden(false)}>
             <a className="logoWeb" href="/" aria-label="ChocoLuxe - Trang chủ">
-                <img src="/favicon.svg" alt="" />
+                <img src="/favicon.png" alt="" />
                 <span>ChocoLuxe</span>
             </a>
 
