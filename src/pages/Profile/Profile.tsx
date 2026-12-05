@@ -41,6 +41,10 @@ function Profile() {
                         <i className="fa-solid fa-receipt" aria-hidden="true"></i>
                         <span>Đơn hàng của tôi</span>
                     </Link>
+                    <Link to="/profile/yeu-thich" className="profileMenuLink">
+                        <i className="fa-regular fa-heart" aria-hidden="true"></i>
+                        Sản phẩm yêu thích
+                    </Link>
                     <Link to="/profile/password" className="profileMenuLink">
                         <i className="fa-solid fa-lock" aria-hidden="true"></i>
                         <span>Đổi mật khẩu</span>

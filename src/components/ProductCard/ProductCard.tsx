@@ -3,6 +3,7 @@ import {Link, useNavigate} from "react-router";
 import "./ProductCard.css";
 import type {Product} from "../../data/products";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
+import useWishlist from "../../hooks/useWishlist";
 
 export type ProductCardVariant = "default" | "sale" | "new" | "hot" | "recommend";
 
@@ -25,10 +26,11 @@ const formatPrice = (price: number) => `${Number(price).toLocaleString("vi-VN")}
 function ProductCard({product, onAddToCart, variant = "default", showAddButton = true,}: ProductCardProps) {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
-  const [isFavorite, setIsFavorite] = useState(false);
+  const { favoriteIds, toggleFavorite } = useWishlist();
 
   if (!product) return null;
 
+  const isFavorite = favoriteIds.includes(product.id);
   const discountPercent = getDiscountPercent(product);
   const isSale = discountPercent > 0;
   const price = getProductPrice(product);
@@ -73,7 +75,7 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
           </Link>
 
           <button type="button" className="product-card-favorite" aria-label={`Yêu thích ${product.name}`} aria-pressed={isFavorite}
-              onClick={() => setIsFavorite((current) => !current)}>
+              onClick={() => toggleFavorite(product.id)}>
             <i className={isFavorite ? "fa-solid fa-heart" : "fa-regular fa-heart"} aria-hidden="true"/>
           </button>
         </div>

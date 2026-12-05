@@ -136,3 +136,62 @@
 .search-empty-link:hover {
   background-color: #472d21;
 }
+
+
+.wishlist-list {
+  display: grid;
+  gap: 16px;
+}
+
+.wishlist-list .product-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  height: auto;
+  padding: 15px;
+  text-align: left;
+}
+
+.wishlist-list .product-card-media {
+  flex: 0 0 144px;
+}
+
+.wishlist-list .product-card-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-areas:
+        "name detail"
+        "price add"
+        ". feedback";
+  align-items: center;
+  gap: 8px 20px;
+  min-width: 0;
+  padding: 0;
+}
+
+.wishlist-list .product-card-name {
+  grid-area: name;
+  min-height: 0;
+  margin: 0;
+}
+
+.wishlist-list .product-card-price {
+  grid-area: price;
+  margin: 0;
+}
+
+.wishlist-list .product-card-detail-button {
+  grid-area: detail;
+  margin: 0;
+}
+
+.wishlist-list .product-card-button {
+  grid-area: add;
+}
+
+.wishlist-list .product-card-feedback {
+  grid-area: feedback;
+  margin: 0;
+}
+
+
