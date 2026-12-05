@@ -382,6 +382,12 @@
       "fullName": "user 2",
       "email": "demo2@gmail.com",
       "password": "User456"
+    },
+    {
+      "fullName": "Hoàng Lê Huy",
+      "email": "lehuyhoang150305@gmail.com",
+      "password": "cloud150305",
+      "id": 3
     }
   ]
 }
