@@ -35,6 +35,7 @@ function AppRoutes() {
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/profile/address" element={<Address/>}/>
                 <Route path="/profile/orders" element={<Orders />} />
+                <Route path="/profile/orders/:id" element={<Orders />} />
                 <Route path="/profile/password" element={<ChangePassword />}/>
                 <Route path="/san-pham" element={<Products />} />
                 <Route path="/tin-tuc" element={<News />} />

@@ -119,3 +119,23 @@
     border-radius: 8px;
     color: #61534b;
 }
+
+.orderCardActions {
+    margin-top: 12px;
+    text-align: right;
+}
+
+.orderDetailsLink {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #e1d1c3;
+    border-radius: 6px;
+    background-color: #f7f0e9;
+    color: #713b28;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.orderDetailsLink:hover {
+    background-color: #eeded0;
+}
