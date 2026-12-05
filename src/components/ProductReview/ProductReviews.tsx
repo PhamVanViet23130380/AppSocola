@@ -1,27 +1,34 @@
 import { useState, type SubmitEvent } from "react";
+import { layCurrentUser } from "../../data/users";
+import useAPI from "../../hooks/useAPI";
 import "./ProductReviews.css";
 
+const REVIEWS_URL = "http://localhost:3000/reviews";
+
 type ProductReviewsProps = {
+    productId: number;
     productName: string;
-    currentUser?: {
-        id: string;
-        name: string;
-    };
 };
 
 type Review = {
-    id: string;
+    id: number;
     userName: string;
     rating: number;
     content: string;
 };
 
-function ProductReviews({ productName, currentUser }: ProductReviewsProps) {
+function ProductReviews({ productId, productName }: ProductReviewsProps) {
     const [showForm, setShowForm] = useState(false);
     const [rating, setRating] = useState(0);
     const [content, setContent] = useState("");
-    const [reviews, setReviews] = useState<Review[]>([]);
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [newReviews, setNewReviews] = useState<Review[]>([]);
+
+    const { data, loading, error: loadError } = useAPI<Review[]>(
+        `${REVIEWS_URL}?productId=${productId}&_sort=id&_order=desc`
+    );
+    const reviews = [...newReviews, ...(data ?? [])];
 
     const ratingLabels = [
         "Rất không hài lòng",
@@ -32,10 +39,12 @@ function ProductReviews({ productName, currentUser }: ProductReviewsProps) {
     ];
     const averageRating = reviews.length > 0 ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length : 0;
 
-    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (isSubmitting || loading || loadError) return;
 
-        if (!currentUser?.name) {
+        const currentUser = layCurrentUser();
+        if (!currentUser) {
             setError("Bạn cần đăng nhập để gửi đánh giá.");
             return;
         }
@@ -45,27 +54,41 @@ function ProductReviews({ productName, currentUser }: ProductReviewsProps) {
             return;
         }
 
-        if (!content.trim()) {
+        const reviewContent = content.trim();
+        if (!reviewContent) {
             setError("Bạn hãy nhập nội dung đánh giá.");
             return;
         }
 
-        const newReview = {
-            id: crypto.randomUUID(),
-            userName: currentUser.name,
-            rating: rating,
-            content: content.trim()
-        };
-
-        setReviews((previousReviews) => [
-            newReview,
-            ...previousReviews
-        ]);
-
         setError("");
-        setRating(0);
-        setContent("");
-        setShowForm(false);
+        setIsSubmitting(true);
+
+        try {
+            const response = await fetch(REVIEWS_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    productId,
+                    userId: currentUser.id,
+                    userName: currentUser.fullName,
+                    rating,
+                    content: reviewContent,
+                    createdAt: new Date().toISOString(),
+                }),
+            });
+
+            if (!response.ok) throw new Error();
+
+            const savedReview: Review = await response.json();
+            setNewReviews((previous) => [savedReview, ...previous]);
+            setRating(0);
+            setContent("");
+            setShowForm(false);
+        } catch {
+            setError("Chưa lưu được đánh giá. Bạn thử lại nhé.");
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -82,9 +105,11 @@ function ProductReviews({ productName, currentUser }: ProductReviewsProps) {
                             {"☆".repeat(5 - Math.round(averageRating))}
                         </p>
 
-                        <p className="product-reviews-count">
-                            {reviews.length > 0 ? `${averageRating.toFixed(1)}/5 từ ${reviews.length} đánh giá` : "Chưa có đánh giá"}
-                        </p>
+                        {!loading && !loadError && (
+                            <p className="product-reviews-count">
+                                {reviews.length > 0 ? `${averageRating.toFixed(1)}/5 từ ${reviews.length} đánh giá` : "Chưa có đánh giá"}
+                            </p>)}
+
                     </div>
 
                     <button type="button" className="product-reviews-write-button" aria-expanded={showForm} onClick={() => setShowForm(!showForm)} aria-controls="product-review-form">
@@ -155,14 +180,18 @@ function ProductReviews({ productName, currentUser }: ProductReviewsProps) {
                                 Hủy
                             </button>
 
-                            <button type="submit" className="product-review-submit-button">
-                                Gửi đánh giá
+                            <button type="submit" className="product-review-submit-button" disabled={isSubmitting || loading || Boolean(loadError)}>
+                                {isSubmitting ? "Đang gửi…" : "Gửi đánh giá"}
                             </button>
                         </div>
                     </form>
                 )}
 
-                {reviews.length === 0 ? (
+                {loading ? (
+                    <p role="status">Đang tải đánh giá…</p>
+                ) : loadError ? (
+                    <p role="alert">Chưa tải được đánh giá. Hãy tải lại trang để thử lại.</p>
+                ) : reviews.length === 0 ? (
                     <div className="product-reviews-empty">
                         <i className="fa-regular fa-comments"></i>
                         <h3>Chưa có bình luận nào</h3>

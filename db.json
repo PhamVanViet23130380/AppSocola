@@ -400,5 +400,16 @@
       "createdAt": "2026-12-05T15:57:28.492Z",
       "id": 1
     }
+  ],
+  "reviews": [
+    {
+      "productId": 4,
+      "userId": 3,
+      "userName": "Hoàng Lê Huy",
+      "rating": 5,
+      "content": "Ăn ngon!",
+      "createdAt": "2026-12-05T16:20:03.933Z",
+      "id": 1
+    }
   ]
 }
