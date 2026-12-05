@@ -120,9 +120,15 @@ function Header() {
                     }}>
                     <i className={searchOpen ? "fa-solid fa-xmark" : "fa-solid fa-magnifying-glass"} aria-hidden="true"></i>
                 </button>
-                <Link to="/profile" aria-label="Thông tin cá nhân">
-                    <i className="fa-solid fa-user" aria-hidden="true"></i>
-                </Link>
+                <div className="header-account-menu">
+                    <Link to="/login" aria-label="Đăng nhập">
+                        <i className="fa-regular fa-user" aria-hidden="true"></i>
+                    </Link>
+                    <div className="header-account-links">
+                        <Link to="/login">Đăng nhập</Link>
+                        <Link to="/register">Đăng ký</Link>
+                    </div>
+                </div>
                 <button
                     type="button"
                     className="header-cart-trigger"
@@ -159,14 +165,14 @@ function Header() {
                     </div>
 
                     <form className="searchForm" onSubmit={(event) => {event.preventDefault();
-                            const keyword = searchText.trim();
-                            if (!keyword) return;
+                        const keyword = searchText.trim();
+                        if (!keyword) return;
 
-                            const params = new URLSearchParams({ search: keyword });
+                        const params = new URLSearchParams({ search: keyword });
 
-                            setSearchOpen(false);
-                            navigate(`/tim-kiem?${params.toString()}`);
-                        }}
+                        setSearchOpen(false);
+                        navigate(`/tim-kiem?${params.toString()}`);
+                    }}
                     >
                         <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         <input className="searchInput" type="text" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Tìm kiếm..." aria-label="Nhập nội dung cần tìm" />
