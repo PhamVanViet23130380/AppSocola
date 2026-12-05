@@ -1,20 +1,53 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router";
 import "../Login/Login.css";
+import { Link, useNavigate } from "react-router";
+import { register } from "../../data/users";
 
 function Register() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [error, setError] = useState("");
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    const [formError, setFormError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const navigate = useNavigate();
+
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (isSubmitting) return;
 
         const fields = new FormData(event.currentTarget);
-        const passwordsMatch = fields.get("password") === fields.get("confirmPassword");
+        const fullName = String(fields.get("fullName") ?? "").trim();
+        const email = String(fields.get("email") ?? "");
+        const password = String(fields.get("password") ?? "");
 
-        setError(passwordsMatch ? "" : "Mật khẩu xác nhận chưa trùng khớp.");
+        setError("");
+        setFormError("");
+
+        if (!fullName) {
+            setFormError("Vui lòng nhập họ và tên.");
+            return;
+        }
+
+        if (password !== fields.get("confirmPassword")) {
+            setError("Mật khẩu xác nhận chưa trùng khớp.");
+            return;
+        }
+
+        setIsSubmitting(true);
+        try {
+            const result = await register(fullName, email, password);
+            if (!result.success) {
+                setFormError(result.message);
+                return;
+            }
+
+            navigate("/login", { replace: true });
+        } finally {
+            setIsSubmitting(false);
+        }
     }
+
 
     return (
         <form className="login-form" onSubmit={handleSubmit}>
@@ -57,7 +90,10 @@ function Register() {
                     {error && <p id="register-password-error" className="auth-error" role="alert">{error}</p>}
                 </div>
 
-                <button className="login-submit" type="submit">Đăng ký</button>
+                {formError && <p className="auth-error" role="alert">{formError}</p>}
+                <button className="login-submit" type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Đang đăng ký..." : "Đăng ký"}
+                </button>
 
                 <p className="auth-switch">
                     Đã có tài khoản? <Link to="/login">Đăng nhập</Link>
