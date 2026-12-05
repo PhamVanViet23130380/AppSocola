@@ -23,6 +23,7 @@ import Orders from "../pages/Profile/Orders";
 import NotFound from "../pages/NotFound/NotFound";
 import SearchResults from "../pages/SearchResults/SearchResults";
 import Wishlist from "../pages/Profile/Wishlist";
+import AccountGuard from "./AccountGuard";
 
 function AppRoutes() {
     return (
@@ -33,12 +34,14 @@ function AppRoutes() {
                 <Route path="/lien-he" element={<Contact />} />
                 <Route path="/bo-suu-tap" element={<Collections />} />
                 <Route path="/uu-dai" element={<Offers />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/profile/address" element={<Address/>}/>
-                <Route path="/profile/orders" element={<Orders />} />
-                <Route path="/profile/orders/:id" element={<Orders />} />
-                <Route path="/profile/yeu-thich" element={<Wishlist />} />
-                <Route path="/profile/password" element={<ChangePassword />}/>
+                <Route element={<AccountGuard />}>
+                    <Route path="/profile" element={<Profile />} />
+                    <Route path="/profile/address" element={<Address />} />
+                    <Route path="/profile/orders" element={<Orders />} />
+                    <Route path="/profile/orders/:id" element={<Orders />} />
+                    <Route path="/profile/yeu-thich" element={<Wishlist />} />
+                    <Route path="/profile/password" element={<ChangePassword />} />
+                </Route>
                 <Route path="/san-pham" element={<Products />} />
                 <Route path="/tin-tuc" element={<News />} />
                 <Route path="/tin-tuc/:slug" element={<NewsDetail />} />
