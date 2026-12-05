@@ -6,6 +6,7 @@ import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import ProductReviews from "../../components/ProductReview/ProductReviews";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import "./ProductDetail.css"
+import useWishlist from "../../hooks/useWishlist";
 
 type CartItem = { id: number; quantity: number; sale?: boolean };
 
@@ -28,6 +29,8 @@ function ProductDetailContent({ slug }: { slug: string }) {
     const product = data?.[0];
     const quantity = selectedQuantity && selectedQuantity.slug === slug ? selectedQuantity.value : 1;
     const cartMessage = cartNotice && cartNotice.slug === slug ? cartNotice.message : "";
+
+    const { favoriteIds, toggleFavorite } = useWishlist();
 
     if (loading) {
         return (
@@ -57,6 +60,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
         );
     }
 
+    const isFavorite = favoriteIds.includes(product.id);
     const isSale = getDiscountPercent(product) > 0;
 
     const changeQuantity = (amount: number) => {
@@ -119,9 +123,14 @@ function ProductDetailContent({ slug }: { slug: string }) {
 
 
                 <div className="product-detail-info">
-                    <h1 className="product-detail-name">
-                        {product.name}
-                    </h1>
+                    <div className="product-detail-title-row">
+                        <h1 className="product-detail-name">{product.name}</h1>
+
+                        <button type="button" className="product-detail-favorite" aria-label={`Yêu thích ${product.name}`} aria-pressed={isFavorite}
+                            onClick={() => toggleFavorite(product.id)}>
+                            <i className={isFavorite ? "fa-solid fa-heart" : "fa-regular fa-heart"} aria-hidden="true"/>
+                        </button>
+                    </div>
 
 
                     <div className="product-detail-rating">

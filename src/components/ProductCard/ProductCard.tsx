@@ -3,6 +3,7 @@ import {Link, useNavigate} from "react-router";
 import "./ProductCard.css";
 import type {Product} from "../../data/products";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
+import useWishlist from "../../hooks/useWishlist";
 
 export type ProductCardVariant = "default" | "sale" | "new" | "hot" | "recommend";
 
@@ -25,9 +26,11 @@ const formatPrice = (price: number) => `${Number(price).toLocaleString("vi-VN")}
 function ProductCard({product, onAddToCart, variant = "default", showAddButton = true,}: ProductCardProps) {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+  const { favoriteIds, toggleFavorite } = useWishlist();
 
   if (!product) return null;
 
+  const isFavorite = favoriteIds.includes(product.id);
   const discountPercent = getDiscountPercent(product);
   const isSale = discountPercent > 0;
   const price = getProductPrice(product);
@@ -64,10 +67,19 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
 
   return (
       <article className="product-card">
-        <Link className="product-card-image" to={detailUrl}>
-          <img src={product.image} alt={product.name} loading="lazy" />
-          {badge && <span className="product-card-badge">{badge}</span>}
-        </Link>
+
+        <div className="product-card-media">
+          <Link className="product-card-image" to={detailUrl}>
+            <img src={product.image} alt={product.name} loading="lazy" />
+            {badge && <span className="product-card-badge">{badge}</span>}
+          </Link>
+
+          <button type="button" className="product-card-favorite" aria-label={`Yêu thích ${product.name}`} aria-pressed={isFavorite}
+              onClick={() => toggleFavorite(product.id)}>
+            <i className={isFavorite ? "fa-solid fa-heart" : "fa-regular fa-heart"} aria-hidden="true"/>
+          </button>
+        </div>
+
 
         <div className="product-card-info">
           <h3 className="product-card-name">

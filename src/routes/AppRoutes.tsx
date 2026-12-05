@@ -22,6 +22,7 @@ import ResetPassword from "../pages/ResetPassword/ResetPassword";
 import Orders from "../pages/Profile/Orders";
 import NotFound from "../pages/NotFound/NotFound";
 import SearchResults from "../pages/SearchResults/SearchResults";
+import Wishlist from "../pages/Profile/Wishlist";
 
 function AppRoutes() {
     return (
@@ -36,6 +37,7 @@ function AppRoutes() {
                 <Route path="/profile/address" element={<Address/>}/>
                 <Route path="/profile/orders" element={<Orders />} />
                 <Route path="/profile/orders/:id" element={<Orders />} />
+                <Route path="/profile/yeu-thich" element={<Wishlist />} />
                 <Route path="/profile/password" element={<ChangePassword />}/>
                 <Route path="/san-pham" element={<Products />} />
                 <Route path="/tin-tuc" element={<News />} />
@@ -51,6 +53,7 @@ function AppRoutes() {
                 <Route path="/order/success" element={<OrderSuccess />} />
                 <Route path="*" element={<NotFound />} />
                 <Route path="/tim-kiem" element={<SearchResults />} />
+
             </Route>
         </Routes>
     );
