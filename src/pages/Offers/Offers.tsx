@@ -1,3 +1,4 @@
+import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
 import { Link } from "react-router";
 import { productCategories, type Product } from "../../data/products";
@@ -7,7 +8,7 @@ import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import "./Offers.css";
 
 function Offers() {
-  const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
+  const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
   const [category, setCategory] = useState("all");
   const [sortBy, setSortBy] = useState("default");
 
@@ -48,7 +49,7 @@ function Offers() {
             </div>
           </div>
           <div className="offers-hero-image">
-            <img src="/images/products/socola-den-70.svg" alt="Socola đen ChocoLuxe" />
+            <img src="/images/products/socola-den-70.jpg" alt="Socola đen ChocoLuxe" />
             <span className="offers-image-label">CHOCOLUXE SPECIAL</span>
           </div>
         </section>

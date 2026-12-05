@@ -1,3 +1,4 @@
+import { NEWS_API } from "../../api/newsApi";
 import { useState } from "react";
 import { Link } from "react-router";
 import { newsCategories, getNewsCategoryName, type NewsArticle } from "../../data/news";
@@ -5,7 +6,7 @@ import useAPI from "../../hooks/useAPI";
 import "./News.css";
 
 function News() {
-    const { data, loading, error } = useAPI<NewsArticle[]>("http://localhost:3000/news");
+    const { data, loading, error } = useAPI<NewsArticle[]>(NEWS_API);
     const news = data || [];
     const [category, setCategory] = useState("all");
     const filteredNews = category === "all"

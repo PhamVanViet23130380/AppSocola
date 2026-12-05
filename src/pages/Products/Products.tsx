@@ -1,3 +1,4 @@
+import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
 import { Link } from "react-router";
 import { productCategories, type Product } from "../../data/products";
@@ -7,7 +8,7 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import "./Products.css";
 
 function Products() {
-  const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
+  const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
   const products = data || [];
   const [category, setCategory] = useState("all");
   const [priceRange, setPriceRange] = useState("all");

@@ -1,3 +1,5 @@
+import { COLLECTIONS_API } from "../../api/collectionApi";
+import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { collectionCategories } from "./collectionsData";
@@ -24,9 +26,9 @@ type Collection = {
 function Collections() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [cartNotice, setCartNotice] = useState<{ id: string; message: string } | null>(null);
-  const { data, loading, error } = useAPI<Collection[]>("http://localhost:3000/collections");
+  const { data, loading, error } = useAPI<Collection[]>(COLLECTIONS_API);
   const collections = data ?? [];
-  const { data: productsData, loading: productsLoading, error: productsError } = useAPI<Product[]>("http://localhost:3000/products");
+  const { data: productsData, loading: productsLoading, error: productsError } = useAPI<Product[]>(PRODUCTS_API);
   const products = productsData ?? [];
   const categoryParam = searchParams.get("category") || "all";
   const selectedCategory = collectionCategories.some((item) => item.id === categoryParam)
