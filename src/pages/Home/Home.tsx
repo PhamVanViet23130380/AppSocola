@@ -5,6 +5,7 @@ import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent } from "../../utils/productPrice";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
+import bannerHome from "../../assets/banners/banner-trang-chu.jpg";
 
 const bestSellerIds = [4, 1, 7, 10, 12];
 
@@ -12,22 +13,22 @@ const categories = [
     {
         id: "dark",
         name: "Socola đen",
-        image: "/images/products/socola-den-70.svg"
+        image: "/images/products/socola-den-70.jpg"
     },
     {
         id: "milk",
         name: "Socola sữa",
-        image: "/images/products/socola-sua-truyen-thong.svg"
+        image: "/images/products/socola-sua-truyen-thong.jpg"
     },
     {
         id: "nuts",
         name: "Socola hạt",
-        image: "/images/products/socola-hanh-nhan.svg"
+        image: "/images/products/socola-hanh-nhan.jpg"
     },
     {
         id: "gift",
         name: "Hộp quà socola",
-        image: "/images/products/hop-qua-12-vien.svg"
+        image: "/images/products/hop-qua-12-vien.jpg"
     }
 ];
 
@@ -69,31 +70,7 @@ function Home() {
 
 
                 <div className="banner-visual">
-                    <div className="banner-circle" />
-
-                    <div className="banner-img">
-                        <img src="/images/products/hop-socola-mix.svg" alt="Hộp socola ChocoLuxe"/>
-                    </div>
-
-                    <div className="banner-small-img">
-                        <img
-                            src="/images/products/socola-den-70.svg"
-                            alt="Socola đen 70 phần trăm cacao"
-                        />
-                    </div>
-
-                    <div className="banner-badge">
-                        <span>CHOCOLUXE</span>
-                        <strong>Chocolate Collection</strong>
-                        <small>Made with love</small>
-                    </div>
-
-                    <span className="banner-decor banner-decor-one">
-                        ✦
-                    </span>
-                    <span className="banner-decor banner-decor-two">
-                        ✦
-                    </span>
+                    <img className="banner-real-photo" src={bannerHome} alt="Socola ChocoLuxe" />
                 </div>
 
             </section>
