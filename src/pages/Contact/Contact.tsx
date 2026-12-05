@@ -13,31 +13,56 @@ const contactEmail = "appsocola@gmail.com";
 
 function Contact() {
   const [form, setForm] = useState(initialForm);
-  const [draftReady, setDraftReady] = useState(false);
-  const [copyStatus, setCopyStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const updateField = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    if (isSubmitting) return;
+
     const { name, value } = event.target;
     setForm((previous) => ({ ...previous, [name]: value }));
-    setDraftReady(false);
-    setCopyStatus("");
+    setFeedback(null);
   };
 
-  const draftText = `Họ và tên: ${form.name.trim()}\nSố điện thoại: ${form.phone.trim()}\nEmail: ${form.email.trim()}\nChủ đề: ${form.subject}\n\nNội dung:\n${form.message.trim()}`;
-  const mailtoLink = `mailto:${contactEmail}?subject=${encodeURIComponent(`[ChocoLuxe] ${form.subject}`)}&body=${encodeURIComponent(draftText)}`;
-
-  const prepareEmail = (event: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setDraftReady(true);
-    setCopyStatus("");
-  };
+    if (isSubmitting) return;
 
-  const copyMessage = async () => {
+    const payload = {
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      subject: form.subject,
+      message: form.message.trim(),
+      createdAt: new Date().toISOString(),
+    };
+
+    if (payload.name.length < 2 || payload.message.length < 10) {
+      setFeedback({ type: "error", message: "Vui lòng nhập họ tên và lời nhắn đầy đủ." });
+      return;
+    }
+
+    setFeedback(null);
+    setIsSubmitting(true);
+
     try {
-      await navigator.clipboard.writeText(draftText);
-      setCopyStatus("Đã sao chép nội dung. Bạn có thể dán vào email của mình.");
+      const response = await fetch("http://localhost:3000/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error();
+
+      setForm(initialForm);
+      setFeedback({ type: "success", message: "Đã gửi lời nhắn. Cảm ơn bạn đã liên hệ!" });
     } catch {
-      setCopyStatus("Trình duyệt chưa cho phép sao chép. Bạn có thể chọn Mở ứng dụng email để tiếp tục.");
+      setFeedback({ type: "error", message: "Chưa gửi được lời nhắn. Vui lòng thử lại." });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -86,11 +111,10 @@ function Contact() {
             <div className="contact-section-label">GỬI LỜI NHẮN</div>
             <h2>Chúng mình có thể giúp gì cho bạn?</h2>
             <p className="contact-section-intro">
-              Điền thông tin bên dưới để chuẩn bị nội dung liên hệ. Bạn sẽ được
-              chuyển sang ứng dụng email để tự xác nhận gửi.
+              Điền thông tin bên dưới để gửi lời nhắn cho ChocoLuxe.”
             </p>
 
-            <form onSubmit={prepareEmail} className="contact-form">
+            <form onSubmit={handleSubmit} className="contact-form">
               <div className="contact-form-row">
                 <label className="contact-field">
                   <span>Họ và tên <b>*</b></span>
@@ -160,27 +184,18 @@ function Contact() {
                 />
                 <small>{form.message.length}/1500 ký tự</small>
               </label>
-              <button type="submit" className="contact-submit">
-                Chuẩn bị email liên hệ <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+
+              <button type="submit" className="contact-submit" disabled={isSubmitting}>
+                {isSubmitting ? "Đang gửi…" : "Gửi lời nhắn"}
               </button>
-              <p className="contact-form-note">
-                <i className="fa-solid fa-circle-info" aria-hidden="true" />
-                Biểu mẫu chưa kết nối máy chủ gửi tin nhắn; không có thông tin nào được tự động gửi đi.
-              </p>
-              {draftReady && (
-                <div className="contact-draft" role="status" aria-live="polite">
-                  <strong>Nội dung đã sẵn sàng!</strong>
-                  <p>Bấm mở email và xác nhận gửi trong ứng dụng của bạn, hoặc sao chép nội dung để gửi thủ công.</p>
-                  <div className="contact-draft-actions">
-                    <a href={mailtoLink} className="contact-mail-button">
-                      <i className="fa-regular fa-envelope" aria-hidden="true" /> Mở ứng dụng email
-                    </a>
-                    <button type="button" className="contact-copy-button" onClick={copyMessage}>
-                      <i className="fa-regular fa-copy" aria-hidden="true" /> Sao chép nội dung
-                    </button>
-                  </div>
-                  {copyStatus && <p className="contact-copy-status">{copyStatus}</p>}
-                </div>
+
+              {feedback && (
+                  <p
+                      className={feedback.type === "success" ? "contact-draft" : "contact-form-note"}
+                      role={feedback.type === "success" ? "status" : "alert"}
+                  >
+                    {feedback.message}
+                  </p>
               )}
             </form>
           </div>

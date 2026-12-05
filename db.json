@@ -389,5 +389,16 @@
       "password": "cloud150305",
       "id": 3
     }
+  ],
+  "contact": [
+    {
+      "name": "Hoàng Lê",
+      "phone": "0329742945",
+      "email": "lehuyhoang150305@gmail.com",
+      "subject": "Tư vấn sản phẩm socola",
+      "message": "Bạn có thể giới thiệu cho tôi 1 vài sản phẩm ngon và bán chạy nhất ở quán bạn được ko. Có quá nhiều lựa chọn làm tôi ko thể quyết định được!",
+      "createdAt": "2026-12-05T15:57:28.492Z",
+      "id": 1
+    }
   ]
 }
