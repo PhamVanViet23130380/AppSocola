@@ -119,3 +119,43 @@
     border-radius: 8px;
     color: #61534b;
 }
+
+.orderCardActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.orderDetailsLink {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #e1d1c3;
+    border-radius: 6px;
+    background-color: #f7f0e9;
+    color: #713b28;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.orderDetailsLink:hover {
+    background-color: #eeded0;
+}
+
+.orderCancelButton {
+    padding: 8px 16px;
+    border: 1px solid #d6283c;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #d6283c;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: default;
+}
+
+.orderCancelButton:hover {
+    border-color: #d23f40;
+    background-color: #d23f40;
+    color: #ffffff;
+}

@@ -335,5 +335,39 @@
       ],
       "productId": 12
     }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "date": "03/12/2026",
+      "status": "Chờ xác nhận",
+      "productName": "Socola hạnh nhân",
+      "productImage": "/images/products/socola-hanh-nhan.svg",
+      "unitPrice": 175000,
+      "quantity": 1,
+      "shippingFee": 30000,
+      "recipient": "Nguyễn Văn A",
+      "phone": "0901234567",
+      "address": "123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+      "deliveryDate": "04/12/2026",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "paymentStatus": "Chưa thanh toán"
+    },
+    {
+      "id": 2,
+      "date": "28/11/2026",
+      "status": "Đã giao",
+      "productName": "Socola đen 70%",
+      "productImage": "/images/products/socola-den-70.svg",
+      "unitPrice": 145000,
+      "quantity": 2,
+      "shippingFee": 30000,
+      "recipient": "Nguyễn Văn A",
+      "phone": "0901234567",
+      "address": "25 Đường số 7, Bình Chánh, TP. Hồ Chí Minh",
+      "deliveryDate": "29/11/2026",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "paymentStatus": "Đã thanh toán"
+    }
   ]
 }
