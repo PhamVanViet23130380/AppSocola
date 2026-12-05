@@ -43,6 +43,43 @@ export async function login(email: string, matKhau: string): Promise<LoginResult
     }
 }
 
+
+type RegisterResult = { success: true } | { success: false; message: string };
+
+export async function register(
+    fullName: string,
+    email: string,
+    password: string
+): Promise<RegisterResult> {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    try {
+        const check = await fetch(
+            `${API_URL}/users?email=${encodeURIComponent(normalizedEmail)}`
+        );
+        if (!check.ok) throw new Error();
+
+        const existingUsers: User[] = await check.json();
+        if (existingUsers.length > 0) {
+            return { success: false, message: "Email này đã được đăng ký." };
+        }
+
+        const response = await fetch(`${API_URL}/users`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fullName, email: normalizedEmail, password }),
+        });
+        if (!response.ok) throw new Error();
+
+        return { success: true };
+    } catch {
+        return { success: false, message: "Không thể đăng ký lúc này. Vui lòng thử lại." };
+    }
+}
+
+
+
+
 function xoaPhienLogin() {
     localStorage.removeItem(CURRENT_USER_KEY);
     sessionStorage.removeItem(CURRENT_USER_KEY);
