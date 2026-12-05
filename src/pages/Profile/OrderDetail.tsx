@@ -10,6 +10,9 @@ function formatPrice(price: number) {
 function OrderDetail({ id }: { id: string }) {
     const { data: order, loading, error } = useAPI<Order>(`http://localhost:3000/orders/${encodeURIComponent(id)}`)
     const subtotal = order ? order.unitPrice * order.quantity : 0
+    const highlightDelivered = order?.status === "Đã giao"
+    const highlightShipping = order?.status === "Đang giao" || highlightDelivered
+    const highlightConfirmation = order?.status === "Chờ xác nhận" || highlightShipping
 
     return (
         <>
@@ -20,6 +23,23 @@ function OrderDetail({ id }: { id: string }) {
 
             {loading ? (<p className="ordersEmpty">Đang tải đơn hàng...</p>) : error || !order ? (<p className="ordersEmpty">Không thể tải đơn hàng.</p>) : (
                 <>
+                    <div className="orderProgress" role="group" aria-label={"Trạng thái đơn hàng: " + order.status}>
+                        <div className={highlightConfirmation ? "orderStep orderStepActive" : "orderStep"}>
+                            <i className="fa-solid fa-clock" aria-hidden="true"></i>
+                            <span>Chờ xác nhận</span>
+                        </div>
+                        <span className="orderStepLine" aria-hidden="true"></span>
+                        <div className={highlightShipping ? "orderStep orderStepActive" : "orderStep"}>
+                            <i className="fa-solid fa-truck" aria-hidden="true"></i>
+                            <span>Đang giao</span>
+                        </div>
+                        <span className="orderStepLine" aria-hidden="true"></span>
+                        <div className={highlightDelivered ? "orderStep orderStepActive" : "orderStep"}>
+                            <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Đã giao</span>
+                        </div>
+                    </div>
+
                     <div className="orderInfoBoxes">
                         <section className="orderDetailBox">
                             <h2>Thông tin giao hàng</h2>
