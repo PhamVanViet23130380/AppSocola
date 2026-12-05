@@ -3,6 +3,7 @@ import "./Header.css"
 import { useEffect, useState } from "react"
 import {Link, useNavigate} from "react-router"
 import type { Product } from "../../data/products"
+import { layCurrentUser, logout } from "../../data/users"
 import useAPI from "../../hooks/useAPI"
 import { getProductPrice } from "../../utils/productPrice"
 import Cart from "../Cart/Cart"
@@ -30,6 +31,7 @@ function Header() {
     const [cartItems, setCartItems] = useState<CartItem[]>(readCart)
     const [isHeaderHidden, setIsHeaderHidden] = useState(false)
     const [searchText, setSearchText] = useState("")
+    const [currentUser, setCurrentUser] = useState(layCurrentUser)
     const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products")
     const products = data ?? []
     const validIds = new Set(products.map((product) => product.id))
@@ -40,6 +42,24 @@ function Header() {
     const popularProducts = products.filter((product) => product.category === "gift")
 
     const navigate = useNavigate()
+
+    function xulyLogout() {
+        logout()
+        navigate("/", { replace: true })
+    }
+
+    useEffect(() => {
+        function capNhatTaiKhoan() {
+            setCurrentUser(layCurrentUser())
+        }
+
+        window.addEventListener("auth-change", capNhatTaiKhoan)
+        window.addEventListener("storage", capNhatTaiKhoan)
+        return () => {
+            window.removeEventListener("auth-change", capNhatTaiKhoan)
+            window.removeEventListener("storage", capNhatTaiKhoan)
+        }
+    }, [])
 
     useEffect(() => {
         if (!searchOpen && !cartOpen) return
@@ -121,12 +141,28 @@ function Header() {
                     <i className={searchOpen ? "fa-solid fa-xmark" : "fa-solid fa-magnifying-glass"} aria-hidden="true"></i>
                 </button>
                 <div className="header-account-menu">
-                    <Link to="/login" aria-label="Đăng nhập">
-                        <i className="fa-regular fa-user" aria-hidden="true"></i>
-                    </Link>
+                    {currentUser ? (
+                        <Link className="header-account" to="/profile" aria-label={`Thông tin cá nhân của ${currentUser.fullName}`}>
+                            <i className="fa-solid fa-user" aria-hidden="true"></i>
+                            <span>{currentUser.fullName}</span>
+                        </Link>
+                    ) : (
+                        <Link to="/login" aria-label="Đăng nhập">
+                            <i className="fa-regular fa-user" aria-hidden="true"></i>
+                        </Link>
+                    )}
                     <div className="header-account-links">
-                        <Link to="/login">Đăng nhập</Link>
-                        <Link to="/register">Đăng ký</Link>
+                        {currentUser ? (
+                            <>
+                                <Link to="/profile">Thông tin cá nhân</Link>
+                                <button type="button" onClick={xulyLogout}>Đăng xuất</button>
+                            </>
+                        ) : (
+                            <>
+                                <Link to="/login">Đăng nhập</Link>
+                                <Link to="/register">Đăng ký</Link>
+                            </>
+                        )}
                     </div>
                 </div>
                 <button

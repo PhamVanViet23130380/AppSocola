@@ -93,6 +93,26 @@
     text-decoration: none;
 }
 
+.iconsHeader .header-account {
+    position: relative;
+}
+
+.header-account span {
+    position: absolute;
+    top: 27px;
+    left: 50%;
+    width: 100px;
+    transform: translateX(-50%);
+    overflow: hidden;
+    color: #603e2f;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .header-account-menu {
     position: relative;
     display: flex;
@@ -128,8 +148,21 @@
     font-size: 14px;
     text-align: left;
 }
+.iconsHeader .header-account-links button{
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: left;
+}
 
 .iconsHeader .header-account-links a:hover {
+    background-color: #faf3eb;
+}
+
+.iconsHeader .header-account-links button:hover{
     background-color: #faf3eb;
 }
 

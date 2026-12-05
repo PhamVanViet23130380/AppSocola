@@ -369,5 +369,19 @@
       "paymentMethod": "Thanh toán khi nhận hàng (COD)",
       "paymentStatus": "Đã thanh toán"
     }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "fullName": "user 1",
+      "email": "demo1@gmail.com",
+      "password": "User123"
+    },
+    {
+      "id": 2,
+      "fullName": "user 2",
+      "email": "demo2@gmail.com",
+      "password": "User456"
+    }
   ]
 }
