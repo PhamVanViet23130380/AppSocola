@@ -1,3 +1,4 @@
+import { NEWS_API, getNewsBySlugUrl } from "../../api/newsApi";
 import { Link, useParams } from "react-router";
 import { getNewsCategoryName, type NewsArticle } from "../../data/news";
 import useAPI from "../../hooks/useAPI";
@@ -10,9 +11,9 @@ function NewsDetail() {
 
 function NewsDetailContent({ slug }: { slug: string }) {
     const { data, loading, error } = useAPI<NewsArticle[]>(
-        `http://localhost:3000/news?slug=${encodeURIComponent(slug)}`
+        getNewsBySlugUrl(slug)
     );
-    const { data: newsData } = useAPI<NewsArticle[]>("http://localhost:3000/news");
+    const { data: newsData } = useAPI<NewsArticle[]>(NEWS_API);
     const article = data?.[0];
 
     if (loading) {

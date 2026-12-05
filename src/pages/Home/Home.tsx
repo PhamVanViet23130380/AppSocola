@@ -1,3 +1,4 @@
+import { PRODUCTS_API } from "../../api/productApi";
 import {Link} from "react-router";
 import "./Home.css";
 import type { Product } from "../../data/products";
@@ -32,7 +33,7 @@ const categories = [
 
 
 function Home() {
-    const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
+    const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
     const products = data || [];
     const flashSaleProducts = products.filter((product) => getDiscountPercent(product) > 0).slice(0, 5);
     const newProducts = products.slice(5, 10);

@@ -1,3 +1,4 @@
+import { PRODUCTS_API, getProductBySlugUrl } from "../../api/productApi";
 import {Link, useParams} from "react-router";
 import { useState } from "react";
 import type { Product } from "../../data/products";
@@ -17,10 +18,10 @@ function ProductDetail() {
 
 function ProductDetailContent({ slug }: { slug: string }) {
     const { data, loading, error } = useAPI<Product[]>(
-        `http://localhost:3000/products?slug=${encodeURIComponent(slug)}`
+        getProductBySlugUrl(slug)
     );
     const { data: productsData, loading: recommendationsLoading, error: recommendationsError } = useAPI<Product[]>(
-        "http://localhost:3000/products"
+        PRODUCTS_API
     );
     const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
     const [selectedQuantity, setSelectedQuantity] = useState<{ slug: string; value: number } | null>(null);
