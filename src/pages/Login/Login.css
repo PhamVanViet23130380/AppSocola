@@ -75,6 +75,19 @@
     cursor: pointer;
 }
 
+.login-remember{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #3d241c;
+}
+
+.login-remember input{
+    margin: 0;
+    accent-color: #603e2f;
+}
+
 .login-submit{
     width: 100%;
     min-height: 45px;
@@ -90,6 +103,11 @@
 
 .login-submit:hover{
     background-color: #40271f;
+}
+
+.login-submit:disabled{
+    cursor: wait;
+    opacity: 0.75;
 }
 
 .login-form :focus-visible{
