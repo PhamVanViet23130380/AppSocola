@@ -25,6 +25,7 @@ const formatPrice = (price: number) => `${Number(price).toLocaleString("vi-VN")}
 function ProductCard({product, onAddToCart, variant = "default", showAddButton = true,}: ProductCardProps) {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+  const [isFavorite, setIsFavorite] = useState(false);
 
   if (!product) return null;
 
@@ -64,10 +65,19 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
 
   return (
       <article className="product-card">
-        <Link className="product-card-image" to={detailUrl}>
-          <img src={product.image} alt={product.name} loading="lazy" />
-          {badge && <span className="product-card-badge">{badge}</span>}
-        </Link>
+
+        <div className="product-card-media">
+          <Link className="product-card-image" to={detailUrl}>
+            <img src={product.image} alt={product.name} loading="lazy" />
+            {badge && <span className="product-card-badge">{badge}</span>}
+          </Link>
+
+          <button type="button" className="product-card-favorite" aria-label={`Yêu thích ${product.name}`} aria-pressed={isFavorite}
+              onClick={() => setIsFavorite((current) => !current)}>
+            <i className={isFavorite ? "fa-solid fa-heart" : "fa-regular fa-heart"} aria-hidden="true"/>
+          </button>
+        </div>
+
 
         <div className="product-card-info">
           <h3 className="product-card-name">
