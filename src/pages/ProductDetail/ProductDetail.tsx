@@ -273,12 +273,9 @@ function ProductDetailContent({ slug }: { slug: string }) {
             </section>
 
             <ProductReviews
-                key={product.slug}
+                key={product.id}
+                productId={product.id}
                 productName={product.name}
-                currentUser={{
-                    id: "demo-user",
-                    name: "Tài khoản demo"
-                }}
             />
 
             <section className="product-detail-recommendations">
