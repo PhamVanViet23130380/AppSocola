@@ -414,5 +414,19 @@
       "createdAt": "2026-12-05T16:20:03.933Z",
       "id": 1
     }
+  ],
+  "addresses": [
+    {
+      "receiverName": "Nguyễn Văn b",
+      "receiverPhone": "0123456789",
+      "province": "TP. Hồ Chí Minh",
+      "district": "Quận 12",
+      "ward": "Phường Tân Thới Hiệp",
+      "detailAddress": "hehe",
+      "userId": 1,
+      "isDefault": true,
+      "createdAt": "2026-12-08T11:42:18.870Z",
+      "id": 1
+    }
   ]
 }

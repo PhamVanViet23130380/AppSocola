@@ -1,7 +1,7 @@
 import "./Profile.css"
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react"
 import { Link } from "react-router"
-import { getProfile, saveProfile, type ProfileData } from "../../data/account"
+import { formatAddress, getAddresses, getProfile, saveProfile, type ProfileData } from "../../data/account"
 import { logout } from "../../data/users"
 
 function kiemTraThongTin(profile: ProfileData) {
@@ -45,6 +45,9 @@ function Profile() {
     const [saving, setSaving] = useState(false)
     const [saveError, setSaveError] = useState("")
     const [saveMessage, setSaveMessage] = useState("")
+    const [defaultAddress, setDefaultAddress] = useState("")
+    const [addressLoading, setAddressLoading] = useState(true)
+    const [addressError, setAddressError] = useState("")
     const isEditing = draft !== null
     const thongTin = draft ?? profile
 
@@ -73,6 +76,25 @@ function Profile() {
             active = false
         }
     }, [retryCount])
+
+    useEffect(() => {
+        let active = true
+
+        async function loadDefaultAddress() {
+            try {
+                const addresses = await getAddresses()
+                const address = addresses.find((item) => item.isDefault)
+                if (active && address) setDefaultAddress(formatAddress(address))
+            } catch {
+                if (active) setAddressError("Không tải được địa chỉ giao hàng")
+            } finally {
+                if (active) setAddressLoading(false)
+            }
+        }
+
+        loadDefaultAddress()
+        return () => { active = false }
+    }, [])
 
     useEffect(() => {
         return () => {
@@ -254,6 +276,14 @@ function Profile() {
                             </div>
                         </form>
                     )}
+
+                    <div className="profileField profileEmail profileDeliveryAddress">
+                        <span className="profileLabel">Địa chỉ giao hàng mặc định</span>
+                        <p role={addressError ? "alert" : undefined}>
+                            {addressLoading ? "Đang tải địa chỉ..." : addressError || defaultAddress || "Chưa có địa chỉ giao hàng"}
+                        </p>
+                        <Link className="profileAddressLink" to="/profile/address">Chỉnh sửa trong sổ địa chỉ</Link>
+                    </div>
                 </section>
             </div>
         </main>

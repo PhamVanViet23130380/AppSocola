@@ -91,3 +91,206 @@ export async function saveProfile(profile: ProfileData): Promise<ProfileData> {
     capNhatPhienLogin({ id: currentUser.id, fullName: user.fullName, email: user.email });
     return layThongTinProfile(user);
 }
+
+export interface AddressEntry {
+    id: number;
+    userId: number;
+    receiverName: string;
+    receiverPhone: string;
+    province: string;
+    district: string;
+    ward: string;
+    detailAddress: string;
+    isDefault: boolean;
+    createdAt: string;
+}
+
+export type AddressInput = Omit<AddressEntry, "id" | "userId" | "createdAt">;
+
+export class AddressDefaultError extends Error {
+    constructor(public address: AddressEntry) {
+        super("Đã lưu địa chỉ nhưng chưa đặt được làm mặc định. Bạn có thể bấm Lưu để thử lại.");
+    }
+}
+
+function currentUserId() {
+    const user = layCurrentUser();
+    if (!user) throw new Error("Vui lòng đăng nhập để quản lý địa chỉ");
+    return user.id;
+}
+
+function checkAddressUser(userId: number) {
+    if (layCurrentUser()?.id !== userId) {
+        throw new Error("Phiên đăng nhập đã thay đổi. Vui lòng thử lại");
+    }
+}
+
+async function addressRequest(path: string, errorMessage: string, options?: RequestInit) {
+    const response = await fetch(`${API_URL}/addresses${path}`, options).catch(() => null);
+    if (!response?.ok) throw new Error(errorMessage);
+    return response;
+}
+
+async function getUserAddresses(userId: number): Promise<AddressEntry[]> {
+    checkAddressUser(userId);
+    const response = await addressRequest(`?userId=${encodeURIComponent(userId)}`, "Không tải được danh sách địa chỉ");
+    const addresses: AddressEntry[] = await response.json();
+    checkAddressUser(userId);
+    return addresses.filter((address) => String(address.userId) === String(userId));
+}
+
+export async function getAddresses() {
+    return getUserAddresses(currentUserId());
+}
+
+async function getOwnedAddress(id: number, userId: number): Promise<AddressEntry> {
+    checkAddressUser(userId);
+    const response = await addressRequest(`/${encodeURIComponent(id)}`, "Không tải được địa chỉ");
+    const address: AddressEntry = await response.json();
+    checkAddressUser(userId);
+    if (String(address.userId) !== String(userId)) {
+        throw new Error("Không tìm thấy địa chỉ của bạn");
+    }
+    return address;
+}
+
+export async function getAddress(id: number) {
+    return getOwnedAddress(id, currentUserId());
+}
+
+async function patchAddress(id: number, data: Partial<AddressInput>, userId: number): Promise<AddressEntry> {
+    checkAddressUser(userId);
+    const response = await addressRequest(`/${encodeURIComponent(id)}`, "Không cập nhật được địa chỉ", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+    });
+    return response.json();
+}
+
+async function restoreDefaults(changed: AddressEntry[], userId: number) {
+    for (const address of changed) {
+        if (layCurrentUser()?.id !== userId) return;
+
+        try {
+            await patchAddress(address.id, { isDefault: address.isDefault }, userId);
+        } catch {
+        }
+    }
+}
+
+async function changeDefault(addresses: AddressEntry[], id: number, userId: number) {
+    const selected = addresses.find((address) => String(address.id) === String(id));
+    if (!selected) throw new Error("Không tìm thấy địa chỉ của bạn");
+
+    const changed: AddressEntry[] = [];
+    try {
+        for (const address of addresses) {
+            if (address.isDefault && address !== selected) {
+                changed.push(address);
+                await patchAddress(address.id, { isDefault: false }, userId);
+            }
+        }
+        if (!selected.isDefault) {
+            changed.push(selected);
+            await patchAddress(selected.id, { isDefault: true }, userId);
+        }
+    } catch (error) {
+        await restoreDefaults(changed, userId);
+        throw error;
+    }
+
+    return changed;
+}
+
+export async function setDefaultAddress(id: number) {
+    const userId = currentUserId();
+    const addresses = await getUserAddresses(userId);
+    await changeDefault(addresses, id, userId);
+    checkAddressUser(userId);
+}
+
+export async function saveAddress(data: AddressInput, id?: number): Promise<AddressEntry> {
+    const userId = currentUserId();
+    const fields = {
+        receiverName: data.receiverName.trim(),
+        receiverPhone: data.receiverPhone.replace(/\s/g, ""),
+        province: data.province.trim(),
+        district: data.district.trim(),
+        ward: data.ward.trim(),
+        detailAddress: data.detailAddress.trim(),
+    };
+    let savedAddress: AddressEntry;
+    let makeDefault = data.isDefault;
+
+    if (id === undefined) {
+        const addresses = await getUserAddresses(userId);
+        makeDefault = makeDefault || !addresses.some((address) => address.isDefault);
+        checkAddressUser(userId);
+        const response = await addressRequest("", "Không thêm được địa chỉ", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                ...fields,
+                userId,
+                isDefault: addresses.length === 0,
+                createdAt: new Date().toISOString(),
+            }),
+        });
+        savedAddress = await response.json();
+    } else {
+        const address = await getOwnedAddress(id, userId);
+        makeDefault = makeDefault || address.isDefault;
+        savedAddress = await patchAddress(id, fields, userId);
+    }
+
+    checkAddressUser(userId);
+    if (makeDefault) {
+        try {
+            const addresses = await getUserAddresses(userId);
+            await changeDefault(addresses, savedAddress.id, userId);
+            savedAddress = { ...savedAddress, isDefault: true };
+        } catch {
+            checkAddressUser(userId);
+            throw new AddressDefaultError(savedAddress);
+        }
+    }
+
+    checkAddressUser(userId);
+    return savedAddress;
+}
+
+export async function deleteAddress(id: number) {
+    const userId = currentUserId();
+    const addresses = await getUserAddresses(userId);
+    const address = addresses.find((item) => String(item.id) === String(id));
+    if (!address) throw new Error("Không tìm thấy địa chỉ của bạn");
+
+    const remaining = addresses.filter((item) => item !== address);
+    const nextDefault = remaining.find((item) => item.isDefault) ?? remaining[0];
+    const changed = address.isDefault && nextDefault
+        ? await changeDefault(addresses, nextDefault.id, userId)
+        : [];
+
+    try {
+        checkAddressUser(userId);
+        await addressRequest(`/${encodeURIComponent(id)}`, "Không xóa được địa chỉ", { method: "DELETE" });
+    } catch (error) {
+        if (changed.length > 0 && layCurrentUser()?.id === userId) {
+            try {
+                await getOwnedAddress(id, userId);
+                await restoreDefaults(changed, userId);
+            } catch {
+            }
+        }
+        throw error;
+    }
+
+    checkAddressUser(userId);
+}
+
+export function formatAddress(address: AddressInput) {
+    return [address.detailAddress, address.ward, address.district, address.province]
+        .filter(Boolean)
+        .join(", ");
+}
