@@ -24,10 +24,12 @@ import NotFound from "../pages/NotFound/NotFound";
 import SearchResults from "../pages/SearchResults/SearchResults";
 import Wishlist from "../pages/Profile/Wishlist";
 import AccountGuard from "./AccountGuard";
+import CloudinaryMigration from "../pages/CloudinaryMigration/CloudinaryMigration";
 
 function AppRoutes() {
     return (
         <Routes>
+            {import.meta.env.DEV && <Route path="/chuyen-anh-cloudinary" element={<CloudinaryMigration />} />}
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/gioi-thieu" element={<About />} />

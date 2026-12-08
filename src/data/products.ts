@@ -31,7 +31,7 @@ export const products: Product[] = [
     category: "dark",
     cocoaPercent: 70,
     weightGrams: 80,
-    image: "/images/products/socola-den-70.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg",
     description: `GIỚI THIỆU
 Socola đen 70% mang đến vị cacao đậm cùng độ ngọt nhẹ, phù hợp với người yêu thích socola đen nhưng vẫn muốn sự cân bằng giữa ngọt và đắng. Thanh socola 80g thuận tiện để thưởng thức từng chút hoặc chia sẻ cùng người thân.
 
@@ -53,7 +53,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn
     category: "dark",
     cocoaPercent: 85,
     weightGrams: 80,
-    image: "/images/products/socola-den-85.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739112/chocoluxe/products/socola-den-85.jpg",
     description: `GIỚI THIỆU
 Socola đen 85% dành cho người yêu thích vị cacao đậm và độ đắng rõ nét. Với tỷ lệ cacao cao, sản phẩm mang đến trải nghiệm mạnh hơn so với dòng socola đen 70%, phù hợp để thưởng thức chậm từng miếng nhỏ.
 
@@ -75,7 +75,7 @@ BẢO QUẢN
     category: "dark",
     cocoaPercent: 68,
     weightGrams: 80,
-    image: "/images/products/socola-den-cam.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739113/chocoluxe/products/socola-den-cam.jpg",
     description: `GIỚI THIỆU
 Socola đen vị cam kết hợp vị cacao đậm với hương cam nhẹ, tạo nên lựa chọn mới mẻ bên cạnh socola đen truyền thống. Thanh socola 80g phù hợp để thưởng thức cá nhân hoặc làm một món quà nhỏ.
 
@@ -97,7 +97,7 @@ Giữ sản phẩm trong bao bì kín ở nơi khô ráo, thoáng mát. Tránh �
     category: "milk",
     cocoaPercent: 40,
     weightGrams: 80,
-    image: "/images/products/socola-sua-truyen-thong.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-truyen-thong.jpg",
     description: `GIỚI THIỆU
 Socola sữa truyền thống mang đến sự kết hợp quen thuộc giữa vị cacao và hương sữa. Sản phẩm phù hợp với người thích socola có vị ngọt dễ thưởng thức, nhẹ nhàng hơn so với các dòng socola đen.
 
@@ -119,7 +119,7 @@ BẢO QUẢN
     category: "milk",
     cocoaPercent: 38,
     weightGrams: 80,
-    image: "/images/products/socola-sua-vanilla.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-vanilla.jpg",
     description: `GIỚI THIỆU
 Socola sữa vanilla kết hợp vị socola sữa ngọt dịu với hương vanilla nhẹ nhàng. Đây là lựa chọn dành cho người thích hương vị mềm mại và muốn một chút khác biệt so với socola sữa truyền thống.
 
@@ -140,7 +140,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Bọ
     category: "milk",
     cocoaPercent: null,
     weightGrams: 80,
-    image: "/images/products/socola-trang.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739115/chocoluxe/products/socola-trang.jpg",
     description: `GIỚI THIỆU
 Socola trắng mang đến hương sữa ngọt dịu và cảm giác mềm mịn khi thưởng thức. Sản phẩm phù hợp với người thích vị ngọt, muốn tìm một lựa chọn khác bên cạnh socola đen và socola sữa.
 
@@ -161,7 +161,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 55,
     weightGrams: 100,
-    image: "/images/products/socola-hanh-nhan.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739116/chocoluxe/products/socola-hanh-nhan.jpg",
     description: `GIỚI THIỆU
 Socola hạnh nhân kết hợp vị cacao với hạnh nhân giòn, mang đến trải nghiệm có cả độ mềm của socola và độ giòn của hạt. Sản phẩm phù hợp với người thích socola kết hợp các loại hạt.
 
@@ -182,7 +182,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Đó
     category: "nuts",
     cocoaPercent: 50,
     weightGrams: 100,
-    image: "/images/products/socola-hat-dieu.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739117/chocoluxe/products/socola-hat-dieu.jpg",
     description: `GIỚI THIỆU
 Socola hạt điều mang đến sự kết hợp giữa vị socola và hạt điều rang thơm. Sản phẩm phù hợp với người yêu thích vị bùi của hạt cùng chút ngọt ngào từ socola.
 
@@ -203,7 +203,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 52,
     weightGrams: 100,
-    image: "/images/products/socola-hat-phu-de.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739118/chocoluxe/products/socola-hat-phu-de.jpg",
     description: `GIỚI THIỆU
 Socola hạt phỉ kết hợp vị cacao với hương hạt phỉ đặc trưng. Đây là lựa chọn dành cho người yêu thích socola có hương hạt và muốn trải nghiệm khác với hạnh nhân hoặc hạt điều.
 
@@ -224,7 +224,7 @@ Giữ sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng và ngu�
     category: "gift",
     cocoaPercent: null,
     weightGrams: 120,
-    image: "/images/products/hop-qua-6-vien.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739119/chocoluxe/products/hop-qua-6-vien.jpg",
     description: `GIỚI THIỆU
 Hộp socola 6 viên là lựa chọn quà tặng nhỏ gọn, phù hợp để gửi lời cảm ơn hoặc tạo một bất ngờ ngọt ngào. Với tổng khối lượng 120g, hộp quà cũng thích hợp để thưởng thức và chia sẻ.
 
@@ -245,7 +245,7 @@ Giữ hộp ở nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhi
     category: "gift",
     cocoaPercent: null,
     weightGrams: 240,
-    image: "/images/products/hop-qua-12-vien.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739119/chocoluxe/products/hop-qua-12-vien.jpg",
     description: `GIỚI THIỆU
 Hộp socola 12 viên mang đến lựa chọn quà tặng để chia sẻ cùng người thân, bạn bè hoặc đồng nghiệp. Tổng khối lượng 240g phù hợp cho những buổi gặp gỡ và các dịp muốn gửi trao một món quà ngọt ngào.
 
@@ -266,7 +266,7 @@ BẢO QUẢN
     category: "gift",
     cocoaPercent: null,
     weightGrams: 180,
-    image: "/images/products/hop-socola-mix.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739120/chocoluxe/products/hop-socola-mix.jpg",
     description: `GIỚI THIỆU
 Hộp socola tổng hợp dành cho người muốn khám phá nhiều hương vị trong cùng một lựa chọn. Hộp 180g phù hợp để thưởng thức chung hoặc làm quà cho người yêu thích sự đa dạng.
 
@@ -287,7 +287,7 @@ Giữ nơi khô ráo, thoáng mát, tránh nguồn nhiệt và ánh nắng trự
     category: "dark",
     cocoaPercent: 60,
     weightGrams: 80,
-    image: "/images/products/socola-den-60.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739121/chocoluxe/products/socola-den-60.jpg",
     description: `GIỚI THIỆU
 Thanh socola 60% cacao có vị đắng nhẹ, hậu ngọt vừa phải, phù hợp người mới làm quen với socola đen.
 
@@ -309,7 +309,7 @@ BẢO QUẢN
     category: "dark",
     cocoaPercent: 68,
     weightGrams: 85,
-    image: "/images/products/socola-den-mam-xoi.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739122/chocoluxe/products/socola-den-mam-xoi.jpg",
     description: `GIỚI THIỆU
 Sự kết hợp giữa socola đen và hương quả mâm xôi tạo nét chua thanh thú vị.
 
@@ -330,7 +330,7 @@ BẢO QUẢN
     category: "dark",
     cocoaPercent: 75,
     weightGrams: 80,
-    image: "/images/products/socola-den-75.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739122/chocoluxe/products/socola-den-75.jpg",
     description: `GIỚI THIỆU
 Thanh socola đen 75% dành cho người thích cacao đậm nhưng chưa muốn vị đắng mạnh như dòng 85%.
 
@@ -351,7 +351,7 @@ BẢO QUẢN
     category: "dark",
     cocoaPercent: 72,
     weightGrams: 85,
-    image: "/images/products/socola-den-ca-phe.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739123/chocoluxe/products/socola-den-ca-phe.jpg",
     description: `GIỚI THIỆU
 Socola đen kết hợp hương cà phê rang, tạo trải nghiệm dành cho người thích vị đậm.
 
@@ -372,7 +372,7 @@ BẢO QUẢN
     category: "milk",
     cocoaPercent: 40,
     weightGrams: 85,
-    image: "/images/products/socola-sua-dau-tay.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739124/chocoluxe/products/socola-sua-dau-tay.jpg",
     description: `GIỚI THIỆU
 Socola sữa kết hợp vị dâu tây, mang cảm giác ngọt dịu và hương trái cây nhẹ nhàng.
 
@@ -394,7 +394,7 @@ BẢO QUẢN
     category: "milk",
     cocoaPercent: 38,
     weightGrams: 90,
-    image: "/images/products/socola-sua-caramel.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739125/chocoluxe/products/socola-sua-caramel.jpg",
     description: `GIỚI THIỆU
 Socola sữa caramel dành cho người yêu thích vị ngọt đậm đà và lớp nhân mềm.
 
@@ -415,7 +415,7 @@ BẢO QUẢN
     category: "milk",
     cocoaPercent: 36,
     weightGrams: 95,
-    image: "/images/products/socola-sua-banh-quy.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739126/chocoluxe/products/socola-sua-banh-quy.jpg",
     description: `GIỚI THIỆU
 Socola sữa kết hợp lớp bánh quy giòn, tạo sự tương phản thú vị giữa mềm và giòn.
 
@@ -436,7 +436,7 @@ BẢO QUẢN
     category: "milk",
     cocoaPercent: 40,
     weightGrams: 85,
-    image: "/images/products/socola-sua-dua.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739126/chocoluxe/products/socola-sua-dua.jpg",
     description: `GIỚI THIỆU
 Socola sữa kết hợp hương dừa thơm, mang phong cách nhiệt đới nhẹ nhàng.
 
@@ -458,7 +458,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 55,
     weightGrams: 100,
-    image: "/images/products/socola-hat-de-cuoi.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739127/chocoluxe/products/socola-hat-de-cuoi.jpg",
     description: `GIỚI THIỆU
 Socola kết hợp hạt dẻ cười, dành cho người thích hương hạt bùi và độ giòn.
 
@@ -479,7 +479,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 48,
     weightGrams: 100,
-    image: "/images/products/socola-dau-phong.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739128/chocoluxe/products/socola-dau-phong.jpg",
     description: `GIỚI THIỆU
 Socola kết hợp lớp đậu phộng giòn và nhân kẹo mềm, phù hợp người thích vị béo bùi.
 
@@ -500,7 +500,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 58,
     weightGrams: 110,
-    image: "/images/products/socola-hat-tong-hop.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739129/chocoluxe/products/socola-hat-tong-hop.jpg",
     description: `GIỚI THIỆU
 Thanh socola kết hợp nhiều loại hạt, giúp mỗi miếng có kết cấu và hương vị đa dạng.
 
@@ -521,7 +521,7 @@ BẢO QUẢN
     category: "nuts",
     cocoaPercent: 54,
     weightGrams: 110,
-    image: "/images/products/socola-hat-nam-viet-quat.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739130/chocoluxe/products/socola-hat-nam-viet-quat.jpg",
     description: `GIỚI THIỆU
 Socola kết hợp các loại hạt và quả nam việt quất khô, mang nét chua ngọt khác biệt.
 
@@ -542,7 +542,7 @@ BẢO QUẢN
     category: "gift",
     cocoaPercent: null,
     weightGrams: 240,
-    image: "/images/products/hop-socola-trai-tim.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739131/chocoluxe/products/hop-socola-trai-tim.jpg",
     description: `GIỚI THIỆU
 Hộp socola hình trái tim thích hợp làm quà tặng cho những dịp đặc biệt.
 
@@ -564,7 +564,7 @@ BẢO QUẢN
     category: "gift",
     cocoaPercent: null,
     weightGrams: 160,
-    image: "/images/products/hop-socola-truffle-8-vien.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739131/chocoluxe/products/hop-socola-truffle-8-vien.jpg",
     description: `GIỚI THIỆU
 Hộp truffle 8 viên mang vẻ ngoài trang nhã, phù hợp làm quà cảm ơn hoặc sinh nhật.
 
@@ -585,7 +585,7 @@ BẢO QUẢN
     category: "gift",
     cocoaPercent: null,
     weightGrams: 280,
-    image: "/images/products/hop-socola-hong.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739132/chocoluxe/products/hop-socola-hong.jpg",
     description: `GIỚI THIỆU
 Hộp socola tông hồng dành cho người thích món quà ngọt ngào và tinh tế.
 
@@ -606,7 +606,7 @@ BẢO QUẢN
     category: "gift",
     cocoaPercent: null,
     weightGrams: 320,
-    image: "/images/products/hop-socola-16-vien.jpg",
+    image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739133/chocoluxe/products/hop-socola-16-vien.jpg",
     description: `GIỚI THIỆU
 Hộp socola 16 viên là món quà trang trọng dành cho gia đình, đối tác hoặc bạn bè.
 

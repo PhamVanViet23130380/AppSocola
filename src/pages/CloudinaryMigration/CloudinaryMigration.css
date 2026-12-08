@@ -1,0 +1,30 @@
+.cloud-migration {
+    max-width: 1080px;
+    margin: 40px auto;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e7d9ca;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    color: #3b2418;
+}
+
+.cloud-migration h1 { margin-top: 0; font-size: 26px; }
+.cloud-migration p { line-height: 1.6; }
+.cloud-migration-actions { display: flex; gap: 12px; margin: 24px 0; }
+.cloud-migration-actions button { background: #633b29; color: white; border: 0; border-radius: 6px; padding: 12px 18px; cursor: pointer; }
+.cloud-migration-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.cloud-migration progress { width: 100%; height: 16px; accent-color: #633b29; }
+.cloud-migration table { width: 100%; margin-top: 24px; border-collapse: collapse; table-layout: fixed; }
+.cloud-migration th, .cloud-migration td { text-align: left; padding: 12px; border-bottom: 1px solid #e7d9ca; overflow-wrap: anywhere; }
+.cloud-migration th:first-child { width: 100px; }
+.cloud-migration img { width: 64px; height: 64px; object-fit: contain; }
+.cloud-migration small { display: block; margin-top: 6px; color: #746b63; }
+.cloud-migration-success { color: #18723b; }
+.cloud-migration-error { color: #b42318; }
+
+.cloud-migration-actions { flex-wrap: wrap; }
+.cloud-migration-row-actions { display: flex; flex-direction: column; gap: 8px; }
+.cloud-migration-row-actions input { width: 100%; }
+.cloud-migration-row-actions button { background: #633b29; color: white; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.cloud-migration-row-actions button:disabled { opacity: 0.45; cursor: not-allowed; }

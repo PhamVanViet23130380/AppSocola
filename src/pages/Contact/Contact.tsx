@@ -1,3 +1,4 @@
+import { websiteImages } from "../../data/websiteImages";
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import "./Contact.css";
 
@@ -83,7 +84,7 @@ function Contact() {
           </div>
           <div className="contact-hero-photo">
             <img
-              src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=85"
+              src={websiteImages.contact}
               alt="Những viên socola được trình bày như một món quà"
             />
             <div className="contact-photo-caption">Một chút ngọt ngào, một lời quan tâm.</div>
