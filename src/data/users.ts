@@ -8,6 +8,7 @@ export interface User {
     password: string;
     phone?: string;
     gender?: string;
+    birthday?: string;
 }
 
 export interface CurrentUser {
@@ -89,6 +90,17 @@ export function luuPhienLogin(user: CurrentUser, ghiNhoLogin: boolean) {
     xoaPhienLogin();
 
     const storage = ghiNhoLogin ? localStorage : sessionStorage;
+    ghiPhienLogin(user, storage);
+}
+
+export function capNhatPhienLogin(user: CurrentUser) {
+    if (layCurrentUser()?.id !== user.id) return;
+
+    const storage = localStorage.getItem(CURRENT_USER_KEY) !== null ? localStorage : sessionStorage;
+    ghiPhienLogin(user, storage);
+}
+
+function ghiPhienLogin(user: CurrentUser, storage: Storage) {
     storage.setItem(CURRENT_USER_KEY, JSON.stringify({
         id: user.id,
         fullName: user.fullName,

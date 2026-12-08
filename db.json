@@ -375,7 +375,10 @@
       "id": 1,
       "fullName": "user 1",
       "email": "demo1@gmail.com",
-      "password": "User123"
+      "password": "User123",
+      "phone": "0123456789",
+      "gender": "nam",
+      "birthday": "2026-12-01"
     },
     {
       "id": 2,
