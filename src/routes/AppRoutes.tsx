@@ -41,6 +41,8 @@ function AppRoutes() {
                     <Route path="/profile/orders/:id" element={<Orders />} />
                     <Route path="/profile/yeu-thich" element={<Wishlist />} />
                     <Route path="/profile/password" element={<ChangePassword />} />
+                    <Route path="/order" element={<Checkout />} />
+                    <Route path="/order/success" element={<OrderSuccess />} />
                 </Route>
                 <Route path="/san-pham" element={<Products />} />
                 <Route path="/tin-tuc" element={<News />} />
@@ -52,8 +54,6 @@ function AppRoutes() {
                     <Route path="/forgot-password" element={<ForgotPassword />} />
                     <Route path="/reset-password" element={<ResetPassword />} />
                 </Route>
-                <Route path="/order" element={<Checkout />} />
-                <Route path="/order/success" element={<OrderSuccess />} />
                 <Route path="*" element={<NotFound />} />
                 <Route path="/tim-kiem" element={<SearchResults />} />
 
