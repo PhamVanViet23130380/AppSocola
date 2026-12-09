@@ -1,6 +1,8 @@
 import { Link } from "react-router"
 import useAPI from "../../hooks/useAPI"
 import type { Order } from "../../data/orders"
+import { layCurrentUser } from "../../data/users"
+import { API_BASE_URL } from "../../api/apiConfig"
 import "./OrderDetail.css"
 
 function formatPrice(price: number) {
@@ -8,8 +10,10 @@ function formatPrice(price: number) {
 }
 
 function OrderDetail({ id }: { id: string }) {
-    const { data: order, loading, error } = useAPI<Order>(`http://localhost:3000/orders/${encodeURIComponent(id)}`)
-    const subtotal = order ? order.unitPrice * order.quantity : 0
+    const { data, loading, error } = useAPI<Order>(`${API_BASE_URL}/orders/${encodeURIComponent(id)}`)
+    const userId = layCurrentUser()?.id
+    const order = userId !== undefined && data?.userId === userId && Array.isArray(data.items) ? data : null
+    const subtotal = order?.subtotal ?? 0
     const highlightDelivered = order?.status === "Đã giao"
     const highlightShipping = order?.status === "Đang giao" || highlightDelivered
     const highlightConfirmation = order?.status === "Chờ xác nhận" || highlightShipping
@@ -88,14 +92,11 @@ function OrderDetail({ id }: { id: string }) {
 
                     <section className="orderDetailBox">
                         <h2>Sản phẩm trong đơn</h2>
-                        <div className="orderProduct orderDetailProduct">
-                            <img src={order.productImage} alt="" />
-                            <div className="orderProductName">
-                                <strong>{order.productName}</strong>
-                                <p>Số lượng: {order.quantity}</p>
-                            </div>
-                            <strong>{formatPrice(subtotal)}</strong>
-                        </div>
+                        {order.items.map(item => <div className="orderProduct orderDetailProduct" key={item.productId}>
+                            <img src={item.productImage} alt={item.productName} />
+                            <div className="orderProductName"><strong>{item.productName}</strong><p>Số lượng: {item.quantity}</p></div>
+                            <strong>{formatPrice(item.unitPrice * item.quantity)}</strong>
+                        </div>)}
                     </section>
 
                     <section className="orderDetailBox orderSummary" aria-label="Tổng tiền đơn hàng">
@@ -109,7 +110,7 @@ function OrderDetail({ id }: { id: string }) {
                         </div>
                         <div className="orderTotal">
                             <strong>Tổng cộng</strong>
-                            <strong>{formatPrice(subtotal + order.shippingFee)}</strong>
+                            <strong>{formatPrice(order.total)}</strong>
                         </div>
                     </section>
                 </>

@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router"
 import useAPI from "../../hooks/useAPI"
 import OrderDetail from "./OrderDetail"
 import type { Order } from "../../data/orders"
+import { layCurrentUser, logout } from "../../data/users"
+import { API_BASE_URL } from "../../api/apiConfig"
 import "./Profile.css"
 import "./Orders.css"
 
@@ -36,7 +38,7 @@ function Orders() {
                         <i className="fa-solid fa-lock" aria-hidden="true"></i>
                         <span>Đổi mật khẩu</span>
                     </Link>
-                    <button className="profileMenuLink profileLogout" type="button">
+                    <button className="profileMenuLink profileLogout" type="button" onClick={logout}>
                         <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                         <span>Đăng xuất</span>
                     </button>
@@ -52,8 +54,9 @@ function Orders() {
 
 function OrdersList() {
     const [selectedStatus, setSelectedStatus] = useState("Tất cả")
-    const { data, loading, error } = useAPI<Order[]>("http://localhost:3000/orders")
-    const orders = (data ?? []).slice()
+    const userId = layCurrentUser()?.id
+    const { data, loading, error } = useAPI<Order[]>(`${API_BASE_URL}/orders?userId=${encodeURIComponent(String(userId))}`)
+    const orders = (data ?? []).filter(order => userId !== undefined && order.userId === userId && Array.isArray(order.items))
     orders.sort((firstOrder, secondOrder) => secondOrder.id - firstOrder.id)
     const locOrders = selectedStatus === "Tất cả" ? orders : orders.filter((order) => order.status === selectedStatus)
 
@@ -76,9 +79,8 @@ function OrdersList() {
                     {selectedStatus === "Tất cả" ? "Bạn chưa có đơn hàng nào." : "Không có đơn hàng ở trạng thái này."}
                 </p>) : (
                 <>
-                    <p className="ordersNote">Đơn hàng mẫu</p>
                     {locOrders.map((order) => {
-                        const total = order.unitPrice * order.quantity + order.shippingFee
+                        const total = order.total
 
                         return (
                             <article className="orderCard" key={order.id}>
@@ -92,13 +94,10 @@ function OrdersList() {
                                     </span>
                                 </div>
 
-                                <div className="orderProduct">
-                                    <img src={order.productImage} alt="" />
-                                    <div>
-                                        <strong>{order.productName}</strong>
-                                        <p>Số lượng: {order.quantity}</p>
-                                    </div>
-                                </div>
+                                {order.items.map(item => <div className="orderProduct" key={item.productId}>
+                                    <img src={item.productImage} alt={item.productName} />
+                                    <div><strong>{item.productName}</strong><p>Số lượng: {item.quantity}</p></div>
+                                </div>)}
 
                                 <div className="orderTotal">
                                     <span>Tổng tiền</span>
@@ -107,9 +106,6 @@ function OrdersList() {
 
                                 <div className="orderCardActions">
                                     <Link to={`/profile/orders/${order.id}`} className="orderDetailsLink">Xem chi tiết</Link>
-                                    {(order.status === "Chờ xác nhận" || order.status === "Đang giao") && (
-                                        <button type="button" className="orderCancelButton" disabled>Hủy đơn</button>
-                                    )}
                                 </div>
                             </article>
                         )
