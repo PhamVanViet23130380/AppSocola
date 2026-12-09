@@ -6,7 +6,7 @@ import useWishlist from "../../hooks/useWishlist";
 import "../Products/Products.css";
 
 function Wishlist() {
-    const { favoriteIds } = useWishlist();
+    const { favoriteIds, wishlistLoading, wishlistError } = useWishlist();
     const { data, loading, error } = useAPI<Product[]>(
         "http://localhost:3000/products"
     );
@@ -49,14 +49,14 @@ function Wishlist() {
                 <section className="profileContent">
                     <h1>Sản phẩm yêu thích</h1>
 
-                    {loading ? (
-                        <p>Đang tải sản phẩm...</p>
-                    ) : error ? (
-                        <p>Không thể tải sản phẩm.</p>
+                    {loading || wishlistLoading ? (
+                        <p>Đang tải sản phẩm yêu thích...</p>
+                    ) : error || wishlistError ? (
+                        <p role="alert">{wishlistError || "Không thể tải sản phẩm."}</p>
                     ) : favoriteProducts.length === 0 ? (
                         <div>
                             <p>Bạn chưa có sản phẩm yêu thích.</p>
-                            <Link to="/san-pham">Khám phá sản phẩm</Link>
+                            <Link to="/san-pham" className="wishlist-explore-button">Khám phá sản phẩm</Link>
                         </div>
                     ) : (
                         <div className="wishlist-list">
