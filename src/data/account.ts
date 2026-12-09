@@ -92,6 +92,45 @@ export async function saveProfile(profile: ProfileData): Promise<ProfileData> {
     return layThongTinProfile(user);
 }
 
+
+export async function changePassword(
+    currentPassword: string,
+    newPassword: string,
+): Promise<void>{
+    const currentUser = layCurrentUser();
+    if (!currentUser) {
+        throw new Error("Vui lòng đăng nhập để đổi mật khẩu");
+    }
+
+    const userUrl = `${API_URL}/users/${encodeURIComponent(currentUser.id)}`;
+    const userResponse = await fetch(userUrl);
+
+    if (!userResponse.ok) {
+        throw new Error("Không thể tải thông tin tài khoản.");
+    }
+
+    const user: User = await userResponse.json();
+
+    if (user.password !== currentPassword) {
+        throw new Error("Mật khẩu hiện tại không đúng.");
+    }
+
+    if (layCurrentUser()?.id !== currentUser.id) {
+        throw new Error("Phiên đăng nhập đã thay đổi. Vui lòng thử lại.");
+    }
+
+    const updateResponse = await fetch(userUrl, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: newPassword }),
+    });
+
+    if (!updateResponse.ok) {
+        throw new Error("Không thể lưu mật khẩu mới. Vui lòng thử lại.");
+    }
+}
+
+
 export interface AddressEntry {
     id: number;
     userId: number;

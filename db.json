@@ -570,7 +570,10 @@
       "fullName": "Hoàng Lê Huy",
       "email": "lehuyhoang150305@gmail.com",
       "password": "cloud150305",
-      "id": 3
+      "id": 3,
+      "phone": "0329742945",
+      "gender": "nam",
+      "birthday": "2005-03-15"
     }
   ],
   "contact": [
