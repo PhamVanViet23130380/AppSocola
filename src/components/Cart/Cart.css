@@ -1,9 +1,15 @@
+html:has(.cartOverlay) {
+    overflow-y: scroll;
+}
+
 .cartOverlay {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
     left: 0;
+    overflow: hidden;
+    overscroll-behavior-y: contain;
 }
 
 .cartBackdrop {
@@ -123,11 +129,13 @@
 
 .cartShopButton {
     padding: 20px 24px;
+    border: 0;
     background-color: #34344a;
     color: #ffffff;
     font-size: 16px;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .cartShopButton:hover {
@@ -139,8 +147,23 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     padding: 4px 20px 24px;
 }
+
+.cartSelectAll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ded5;
+    color: #33251f;
+}
+
+.cartSelectItem {
+    margin-top: 5px;
+}
+
 .cartItem {
     display: flex;
     align-items: flex-start;
@@ -178,11 +201,8 @@
     color: #654837;
     font-size: 14px;
 }
-.cartItemControls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+.cartPriceValue {
+    color: #a23b2a;
 }
 .cartItemQuantity {
     display: inline-flex;
@@ -191,20 +211,35 @@
     border-radius: 4px;
 }
 .cartItemQuantity button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 32px;
     height: 32px;
+    padding: 0;
     border: 0;
+    border-radius: 0;
     background: #fffaf4;
     color: #4b2e23;
+    font-size: 16px;
+    line-height: 1;
     cursor: pointer;
 }
 .cartItemQuantity button:disabled { opacity: .4; cursor: not-allowed; }
 .cartItemQuantity span { min-width: 32px; text-align: center; }
 .cartItemRemove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     border: 0;
     background: transparent;
     color: #774831;
-    text-decoration: underline;
+    font-size: 24px;
     cursor: pointer;
 }
 .cartSummary {
@@ -237,4 +272,9 @@
 .cartContinue:hover { background-color: #fff8f0; }
 .cartCheckout { background-color: #4b2e23; color: #ffffff; }
 .cartCheckout:hover { background-color: #6b4330; }
+.cartCheckout:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 .cartError { padding: 0 20px; color: #a23b2a; }

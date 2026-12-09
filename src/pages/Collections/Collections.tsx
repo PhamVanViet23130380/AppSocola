@@ -5,7 +5,8 @@ import { Link, useSearchParams } from "react-router";
 import { collectionCategories } from "./collectionsData";
 import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
-import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
+import useAddToCart from "../../hooks/useAddToCart";
+import { getProductPrice } from "../../utils/productPrice";
 import "./Collections.css";
 
 type Collection = {
@@ -26,6 +27,7 @@ type Collection = {
 function Collections() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [cartNotice, setCartNotice] = useState<{ id: string; message: string } | null>(null);
+  const { addProduct, cartBusy } = useAddToCart();
   const { data, loading, error } = useAPI<Collection[]>(COLLECTIONS_API);
   const collections = data ?? [];
   const { data: productsData, loading: productsLoading, error: productsError } = useAPI<Product[]>(PRODUCTS_API);
@@ -44,25 +46,10 @@ function Collections() {
     setCartNotice(null);
   };
 
-  const handleAddToCart = (product: Product, collectionId: string) => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
-      const cart: { id: number; quantity: number; sale?: boolean }[] = Array.isArray(saved) ? saved : [];
-      const isSale = getDiscountPercent(product) > 0;
-      const existing = cart.find((item) => item.id === product.id && Boolean(item.sale) === isSale);
-
-      if (existing) {
-        existing.quantity += 1;
-      } else {
-        cart.push(isSale ? { id: product.id, quantity: 1, sale: true } : { id: product.id, quantity: 1 });
-      }
-
-      localStorage.setItem("chocoluxe-cart", JSON.stringify(cart));
-      window.dispatchEvent(new Event("chocoluxe-cart-updated"));
-      setCartNotice({ id: collectionId, message: "Đã thêm sản phẩm vào giỏ hàng" });
-    } catch {
-      setCartNotice({ id: collectionId, message: "Không thể thêm sản phẩm vào giỏ hàng" });
-    }
+  const handleAddToCart = async (product: Product, collectionId: string) => {
+    setCartNotice(null);
+    const message = await addProduct(product);
+    if (message) setCartNotice({ id: collectionId, message });
   };
 
   const formatPrice = (price: number) => `${new Intl.NumberFormat("vi-VN").format(price)} ₫`;
@@ -165,6 +152,7 @@ function Collections() {
                           type="button"
                           className="collections-add-button"
                           onClick={() => handleAddToCart(product, collection.id)}
+                          disabled={cartBusy}
                         >
                           Thêm vào giỏ hàng
                         </button>
