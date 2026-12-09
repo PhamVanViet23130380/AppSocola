@@ -2,42 +2,24 @@ import "@fortawesome/fontawesome-free/css/all.min.css"
 import "./Header.css"
 import { useEffect, useState } from "react"
 import {Link, useNavigate} from "react-router"
+import { useSelector } from "react-redux"
 import type { Product } from "../../data/products"
 import { layCurrentUser, logout } from "../../data/users"
 import useAPI from "../../hooks/useAPI"
 import { getProductPrice } from "../../utils/productPrice"
+import type { RootState } from "../../store/store"
 import Cart from "../Cart/Cart"
-
-type CartItem = { id: number; quantity: number; sale?: boolean }
-
-function readCart(): CartItem[] {
-    try {
-        const saved: unknown = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]")
-        if (!Array.isArray(saved)) return []
-        return saved.filter((item): item is CartItem =>
-            typeof item === "object" && item !== null &&
-            typeof item.id === "number" && Number.isInteger(item.id) &&
-            typeof item.quantity === "number" && Number.isInteger(item.quantity) &&
-            item.quantity > 0 && (item.sale === undefined || typeof item.sale === "boolean")
-        )
-    } catch {
-        return []
-    }
-}
 
 function Header() {
     const [searchOpen, setSearchOpen] = useState(false)
     const [cartOpen, setCartOpen] = useState(false)
-    const [cartItems, setCartItems] = useState<CartItem[]>(readCart)
     const [isHeaderHidden, setIsHeaderHidden] = useState(false)
     const [searchText, setSearchText] = useState("")
     const [currentUser, setCurrentUser] = useState(layCurrentUser)
     const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products")
     const products = data ?? []
-    const validIds = new Set(products.map((product) => product.id))
-    const cartQuantity = cartItems.reduce(
-        (total, item) => total + (validIds.has(item.id) ? item.quantity : 0),
-        0
+    const cartQuantity = useSelector((state: RootState) =>
+        state.cart.items.reduce((total, item) => total + item.quantity, 0)
     )
     const popularProducts = products.filter((product) => product.category === "gift")
 
@@ -92,20 +74,6 @@ function Header() {
 
         window.addEventListener("scroll", handleScroll, { passive: true })
         return () => window.removeEventListener("scroll", handleScroll)
-    }, [])
-
-    useEffect(() => {
-        const updateCartQuantity = () => setCartItems(readCart())
-        const onStorageChange = (event: StorageEvent) => {
-            if (event.key === "chocoluxe-cart" || event.key === null) updateCartQuantity()
-        }
-
-        window.addEventListener("chocoluxe-cart-updated", updateCartQuantity)
-        window.addEventListener("storage", onStorageChange)
-        return () => {
-            window.removeEventListener("chocoluxe-cart-updated", updateCartQuantity)
-            window.removeEventListener("storage", onStorageChange)
-        }
     }, [])
 
     return (

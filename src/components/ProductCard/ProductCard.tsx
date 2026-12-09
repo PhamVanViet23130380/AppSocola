@@ -1,31 +1,25 @@
 import { useState } from "react";
-import {Link, useNavigate} from "react-router";
+import { Link } from "react-router";
 import "./ProductCard.css";
 import type {Product} from "../../data/products";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
+import useAddToCart from "../../hooks/useAddToCart";
 import useWishlist from "../../hooks/useWishlist";
 
 export type ProductCardVariant = "default" | "sale" | "new" | "hot" | "recommend";
 
 type ProductCardProps = {
   product: Product;
-  onAddToCart?: (product: Product) => void;
   variant?: ProductCardVariant;
   showAddButton?: boolean;
 };
 
 
-type CartItem = {
-  id: number
-  quantity: number
-  sale?: boolean
-}
-
 const formatPrice = (price: number) => `${Number(price).toLocaleString("vi-VN")}đ`;
 
-function ProductCard({product, onAddToCart, variant = "default", showAddButton = true,}: ProductCardProps) {
-  const [message, setMessage] = useState("");
-  const navigate = useNavigate();
+function ProductCard({ product, variant = "default", showAddButton = true }: ProductCardProps) {
+  const [cartError, setCartError] = useState("");
+  const { addProduct, cartBusy } = useAddToCart();
   const { favoriteIds, toggleFavorite } = useWishlist();
 
   if (!product) return null;
@@ -37,32 +31,9 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
   const badge = isSale ? `-${discountPercent}%` : variant === "new" ? "NEW" : variant === "hot" ? "HOT" : "";
   const detailUrl = `/san-pham/${product.slug}`;
 
-  const handleAddToCart = () => {
-    if (onAddToCart) {
-      onAddToCart(product);
-      setMessage("Đã thêm vào giỏ hàng");
-      return;
-    }
-    try {
-      const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
-      const cart: CartItem[] = Array.isArray(saved) ? saved : [];
-      const existing = cart.find((item) => item.id === product.id && Boolean(item.sale) === isSale
-      );
-
-      if (existing) {
-        existing.quantity += 1;
-      } else {
-        cart.push(isSale
-            ? { id: product.id, quantity: 1, sale: true }
-            : { id: product.id, quantity: 1 });
-      }
-
-      localStorage.setItem("chocoluxe-cart", JSON.stringify(cart));
-      window.dispatchEvent(new Event("chocoluxe-cart-updated"));
-      setMessage("Đã thêm vào giỏ hàng");
-    } catch {
-      setMessage("Không thể lưu giỏ hàng");
-    }
+  const handleAddToCart = async () => {
+    setCartError("");
+    setCartError(await addProduct(product));
   };
 
   return (
@@ -97,12 +68,10 @@ function ProductCard({product, onAddToCart, variant = "default", showAddButton =
 
           {showAddButton && (
               <>
-                <button type="button" className="product-card-button" onClick={handleAddToCart}>
+                <button type="button" className="product-card-button" onClick={handleAddToCart} disabled={cartBusy}>
                   Thêm vào giỏ hàng
                 </button>
-                <p className="product-card-feedback" role="status" aria-live="polite">
-                  {message || "\u00a0"}
-                </p>
+                {cartError && <p className="product-card-feedback" role="alert">{cartError}</p>}
               </>
           )}
         </div>

@@ -1,73 +1,35 @@
-import { useState } from "react"
-import { Link } from "react-router"
-import type { Product } from "../../data/products"
-import { getDiscountPercent, getProductPrice } from "../../utils/productPrice"
-import useAPI from "../../hooks/useAPI"
+import { useEffect, useRef } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { Link, useLocation } from "react-router"
+import { MAX_CART_QUANTITY } from "../../data/cart"
+import { changeQuantity, loadCart, removeFromCart, toggleAll, toggleItem } from "../../store/cartSlice"
+import type { AppDispatch, RootState } from "../../store/store"
 import "./Cart.css"
 
 type CartProps = {
     onClose: () => void;
 };
 
-type CartItem = { id: number; quantity: number; sale?: boolean };
-
-function readCart(): CartItem[] {
-    try {
-        const saved: unknown = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
-        if (!Array.isArray(saved)) return [];
-        return saved.filter((item): item is CartItem =>
-            typeof item === "object" && item !== null &&
-            typeof item.id === "number" && Number.isInteger(item.id) &&
-            typeof item.quantity === "number" && Number.isInteger(item.quantity) &&
-            item.quantity > 0 && (item.sale === undefined || typeof item.sale === "boolean")
-        );
-    } catch {
-        return [];
-    }
+function formatPrice(price: number) {
+    return `${price.toLocaleString("vi-VN")} đ`;
 }
 
 function Cart({ onClose }: CartProps) {
-    const [cartItems, setCartItems] = useState<CartItem[]>(readCart);
-    const [error, setError] = useState("");
-    const { data, loading, error: apiError } = useAPI<Product[]>("http://localhost:3000/products");
-    const products = data ?? [];
+    const dispatch = useDispatch<AppDispatch>();
+    const location = useLocation();
+    const { items, selectedIds, userId, status, saving, error } = useSelector((state: RootState) => state.cart);
+    const selectAllRef = useRef<HTMLInputElement>(null);
+    const selectedItems = items.filter((item) => selectedIds.includes(item.id));
+    const selectedQuantity = selectedItems.reduce((total, item) => total + item.quantity, 0);
+    const subtotal = selectedItems.reduce((total, item) => total + item.price * item.quantity, 0);
+    const allSelected = items.length > 0 && selectedItems.length === items.length;
+    const partlySelected = selectedItems.length > 0 && !allSelected;
 
-    const saveCart = (next: CartItem[]) => {
-        try {
-            localStorage.setItem("chocoluxe-cart", JSON.stringify(next));
-            window.dispatchEvent(new Event("chocoluxe-cart-updated"));
-            setCartItems(next);
-            setError("");
-        } catch {
-            setError("Không thể cập nhật giỏ hàng");
+    useEffect(() => {
+        if (selectAllRef.current) {
+            selectAllRef.current.indeterminate = partlySelected;
         }
-    };
-
-    const updateQuantity = (id: number, amount: number, sale: boolean) => {
-        saveCart(cartItems.map((item) => item.id === id && Boolean(item.sale) === sale
-            ? { ...item, quantity: Math.max(1, item.quantity + amount) }
-            : item
-        ));
-    };
-
-    const removeItem = (id: number, sale: boolean) => {
-        saveCart(cartItems.filter((item) => !(item.id === id && Boolean(item.sale) === sale)));
-    };
-
-    const displayedItems = cartItems.flatMap((item) => {
-        const product = products.find((candidate) => candidate.id === item.id);
-        return product ? [{
-            product,
-            quantity: item.quantity,
-            sale: Boolean(item.sale),
-            discounted: getDiscountPercent(product) > 0,
-            unitPrice: getProductPrice(product),
-        }] : [];
-    });
-    const subtotal = displayedItems.reduce(
-        (total, item) => total + item.unitPrice * item.quantity,
-        0
-    );
+    }, [partlySelected]);
 
     return (
         <div className="cartOverlay">
@@ -87,15 +49,24 @@ function Cart({ onClose }: CartProps) {
                     </button>
                 </div>
 
-                {loading ? (
+                {userId === null ? (
                     <div className="cartEmptyState">
-                        <p>Đang tải giỏ hàng...</p>
+                        <p>Vui lòng đăng nhập để xem giỏ hàng.</p>
+                        <Link className="cartShopButton" to="/login"
+                              state={{ from: location.pathname + location.search + location.hash }} onClick={onClose}>
+                            Đăng nhập
+                        </Link>
                     </div>
-                ) : apiError ? (
+                ) : status === "idle" || status === "loading" ? (
                     <div className="cartEmptyState">
-                        <p>Không thể kết nối API. Hãy kiểm tra JSON Server.</p>
+                        <p role="status">Đang tải giỏ hàng...</p>
                     </div>
-                ) : displayedItems.length === 0 ? (
+                ) : status === "error" ? (
+                    <div className="cartEmptyState">
+                        <p role="alert">{error}</p>
+                        <button className="cartShopButton" type="button" onClick={() => dispatch(loadCart(userId))}>Thử lại</button>
+                    </div>
+                ) : items.length === 0 ? (
                     <div className="cartEmptyState">
                         <div className="cartEmptyIcon" aria-hidden="true">
                             <i className="fa-solid fa-cart-shopping"></i>
@@ -107,41 +78,68 @@ function Cart({ onClose }: CartProps) {
                 ) : (
                     <>
                         <div className="cartItems">
-                            {displayedItems.map(({ product, quantity, sale, discounted, unitPrice }) => (
-                                <article className="cartItem" key={`${product.id}-${sale ? "sale" : "regular"}`}>
-                                    <Link className="cartItemImage" to={`/san-pham/${product.slug}`} onClick={onClose}>
-                                        <img src={product.image} alt={product.name} />
+                            <label className="cartSelectAll">
+                                <input ref={selectAllRef} type="checkbox" checked={allSelected}
+                                       onChange={() => dispatch(toggleAll())} />
+                                Chọn tất cả
+                            </label>
+                            {items.map((item) => (
+                                <article className="cartItem" key={item.id}>
+                                    <input className="cartSelectItem" type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => dispatch(toggleItem(item.id))} aria-label={`Chọn ${item.name}`} />
+                                    <Link className="cartItemImage" to={`/san-pham/${item.slug}`} onClick={onClose}>
+                                        <img src={item.image} alt={item.name} />
                                     </Link>
                                     <div className="cartItemInfo">
-                                        <Link className="cartItemName" to={`/san-pham/${product.slug}`} onClick={onClose}>
-                                            {product.name}
+                                        <Link className="cartItemName" to={`/san-pham/${item.slug}`} onClick={onClose}>
+                                            {item.name}
                                         </Link>
-                                        <p className="cartItemPrice">{discounted ? "Ưu đãi: " : ""}{unitPrice.toLocaleString("vi-VN")} đ</p>
-                                        <div className="cartItemControls">
-                                            <div className="cartItemQuantity" aria-label={`Số lượng ${product.name}`}>
-                                                <button type="button" onClick={() => updateQuantity(product.id, -1, sale)} disabled={quantity <= 1} aria-label={`Giảm số lượng ${product.name}`}>−</button>
-                                                <span>{quantity}</span>
-                                                <button type="button" onClick={() => updateQuantity(product.id, 1, sale)} aria-label={`Tăng số lượng ${product.name}`}>+</button>
-                                            </div>
-                                            <button type="button" className="cartItemRemove" onClick={() => removeItem(product.id, sale)} aria-label={`Xóa ${product.name} khỏi giỏ hàng`}>Xóa</button>
+                                        <p className="cartItemPrice">
+                                            {item.weightGrams > 0 && <>Khối lượng {item.weightGrams} g<br /></>}
+                                            Đơn giá <span className="cartPriceValue">{formatPrice(item.price)}</span>
+                                            {item.price < item.originalPrice && <> <del>{formatPrice(item.originalPrice)}</del></>}
+                                            <br />
+                                            Thành tiền <strong className="cartPriceValue">{formatPrice(item.price * item.quantity)}</strong>
+                                        </p>
+                                        <div className="cartItemQuantity" aria-label={`Số lượng ${item.name}`}>
+                                            <button type="button" disabled={item.quantity <= 1} aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(changeQuantity({ id: item.id, quantity: item.quantity - 1 }));}} aria-label={`Giảm số lượng ${item.name}`}>−</button>
+                                            <span>{item.quantity}</span>
+                                            <button type="button" disabled={item.quantity >= MAX_CART_QUANTITY} aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(changeQuantity({ id: item.id, quantity: item.quantity + 1 }));}} aria-label={`Tăng số lượng ${item.name}`}>+</button>
                                         </div>
                                     </div>
+                                    <button type="button" className="cartItemRemove" aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(removeFromCart(item.id));}} aria-label={`Xóa ${item.name} khỏi giỏ hàng`}><i className="fa-solid fa-trash" aria-hidden="true"></i></button>
                                 </article>
                             ))}
                         </div>
                         <div className="cartSummary">
                             <div className="cartSubtotal">
-                                <span>Tạm tính</span>
-                                <strong>{subtotal.toLocaleString("vi-VN")} đ</strong>
+                                <span>Tạm tính ({selectedQuantity} sản phẩm đã chọn)</span>
+                                <strong className="cartPriceValue">{formatPrice(subtotal)}</strong>
                             </div>
                             <div className="cartActions">
                                 <Link className="cartContinue" to="/san-pham" onClick={onClose}>Tiếp tục mua sắm</Link>
-                                <Link className="cartCheckout" to="/order" onClick={onClose}>Đặt hàng</Link>
+                                {selectedIds.length > 0 ? (
+                                    <Link className="cartCheckout" to="/order" state={{ userId, cartItemIds: selectedIds }} aria-disabled={saving || undefined} onClick={(event) => {
+                                        if (saving) {
+                                            event.preventDefault();
+                                            return;
+                                        }
+                                        onClose();
+                                    }}>Đặt hàng</Link>
+                                ) : (
+                                    <button className="cartCheckout" type="button" disabled>Đặt hàng</button>
+                                )}
                             </div>
                         </div>
                     </>
                 )}
-                <div role="status" aria-live="polite" className="cartError">{error}</div>
+                {status === "ready" && error && userId !== null && (
+                    <div className="cartError">
+                        <p role="alert">{error}</p>
+                        <button className="cartContinue" type="button" onClick={() => dispatch(loadCart(userId))}>
+                            Tải lại giỏ hàng
+                        </button>
+                    </div>
+                )}
             </aside>
         </div>
     );

@@ -570,7 +570,16 @@
       "fullName": "Hoàng Lê Huy",
       "email": "lehuyhoang150305@gmail.com",
       "password": "cloud150305",
-      "id": 3
+      "id": 3,
+      "phone": "0329742945",
+      "gender": "nam",
+      "birthday": "2005-03-15"
+    },
+    {
+      "fullName": "Hoàng v2",
+      "email": "23130115@st.hcmuaf.edu.vn",
+      "password": "cloud150305",
+      "id": 4
     }
   ],
   "contact": [
@@ -607,6 +616,75 @@
       "isDefault": true,
       "createdAt": "2026-12-08T11:42:18.870Z",
       "id": 1
+    }
+  ],
+  "wishlist": [
+    {
+      "userId": 3,
+      "productId": 3,
+      "id": 2
+    }
+  ],
+  "cartItems": [
+    {
+      "userId": 1,
+      "productId": 3,
+      "name": "Socola đen vị cam",
+      "slug": "socola-den-cam",
+      "image": "/images/products/socola-den-cam.jpg",
+      "price": 124000,
+      "originalPrice": 155000,
+      "weightGrams": 80,
+      "quantity": 2,
+      "id": 2
+    },
+    {
+      "userId": 1,
+      "productId": 1,
+      "name": "Socola đen 70%",
+      "slug": "socola-den-70",
+      "image": "/images/products/socola-den-70.jpg",
+      "price": 116000,
+      "originalPrice": 145000,
+      "weightGrams": 80,
+      "quantity": 1,
+      "id": 5
+    },
+    {
+      "userId": 1,
+      "productId": 6,
+      "name": "Socola trắng",
+      "slug": "socola-trang",
+      "image": "/images/products/socola-trang.jpg",
+      "price": 130000,
+      "originalPrice": 130000,
+      "weightGrams": 80,
+      "quantity": 4,
+      "id": 6
+    },
+    {
+      "userId": 1,
+      "productId": 7,
+      "name": "Socola hạnh nhân",
+      "slug": "socola-hanh-nhan",
+      "image": "/images/products/socola-hanh-nhan.jpg",
+      "price": 175000,
+      "originalPrice": 175000,
+      "weightGrams": 100,
+      "quantity": 1,
+      "id": 7
+    },
+    {
+      "userId": 1,
+      "productId": 8,
+      "name": "Socola hạt điều",
+      "slug": "socola-hat-dieu",
+      "image": "/images/products/socola-hat-dieu.jpg",
+      "price": 170000,
+      "originalPrice": 170000,
+      "weightGrams": 100,
+      "quantity": 1,
+      "id": 8
     }
   ]
 }

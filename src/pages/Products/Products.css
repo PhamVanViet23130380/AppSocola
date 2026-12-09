@@ -194,4 +194,17 @@
   margin: 0;
 }
 
+.wishlist-explore-button{
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: #5c3427;
+  color: #fff;
+  font-weight: 400;
+  text-decoration: none;
+  margin-top: 10px;
+}
 
+.wishlist-explore-button:hover{
+  background-color: #45261d;
+}

@@ -127,9 +127,8 @@
 }
 
 .product-card-feedback {
-  min-height: 16px;
   margin: 6px 0 0;
-  color: #476d43;
+  color: #a23b2a;
   font: 11px/16px var(--font-site);
 }
 

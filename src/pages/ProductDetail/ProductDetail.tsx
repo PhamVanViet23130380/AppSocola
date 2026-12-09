@@ -1,15 +1,15 @@
 import { PRODUCTS_API, getProductBySlugUrl } from "../../api/productApi";
 import {Link, useParams} from "react-router";
 import { useState } from "react";
+import { MAX_CART_QUANTITY } from "../../data/cart";
 import type { Product } from "../../data/products";
+import useAddToCart from "../../hooks/useAddToCart";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import ProductReviews from "../../components/ProductReview/ProductReviews";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import "./ProductDetail.css"
 import useWishlist from "../../hooks/useWishlist";
-
-type CartItem = { id: number; quantity: number; sale?: boolean };
 
 function ProductDetail() {
     const { slug } = useParams<"slug">();
@@ -31,6 +31,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
     const quantity = selectedQuantity && selectedQuantity.slug === slug ? selectedQuantity.value : 1;
     const cartMessage = cartNotice && cartNotice.slug === slug ? cartNotice.message : "";
 
+    const { addProduct, cartBusy } = useAddToCart();
     const { favoriteIds, toggleFavorite } = useWishlist();
 
     if (loading) {
@@ -67,32 +68,15 @@ function ProductDetailContent({ slug }: { slug: string }) {
     const changeQuantity = (amount: number) => {
         setSelectedQuantity((current) => ({
             slug: product.slug,
-            value: Math.max(1, (current?.slug === product.slug ? current.value : 1) + amount),
+            value: Math.min(MAX_CART_QUANTITY, Math.max(1, (current?.slug === product.slug ? current.value : 1) + amount)),
         }));
         setCartNotice(null);
     };
 
-    const handleAddToCart = () => {
-        try {
-            const saved = JSON.parse(localStorage.getItem("chocoluxe-cart") || "[]");
-            const cart: CartItem[] = Array.isArray(saved) ? saved : [];
-            const existing = cart.find((item) => item.id === product.id && Boolean(item.sale) === isSale);
-
-            if (existing) {
-                existing.quantity += quantity;
-            } else {
-                cart.push(isSale ? { id: product.id, quantity, sale: true } : { id: product.id, quantity });
-            }
-
-            localStorage.setItem("chocoluxe-cart", JSON.stringify(cart));
-            window.dispatchEvent(new Event("chocoluxe-cart-updated"));
-            setCartNotice({
-                slug: product.slug,
-                message: `Đã thêm ${quantity} sản phẩm vào giỏ hàng`,
-            });
-        } catch {
-            setCartNotice({ slug: product.slug, message: "Không thể lưu giỏ hàng" });
-        }
+    const handleAddToCart = async () => {
+        setCartNotice(null);
+        const message = await addProduct(product, quantity);
+        if (message) setCartNotice({ slug: product.slug, message });
     };
 
     const sameCategoryProducts = (productsData || []).filter(
@@ -128,7 +112,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
                         <h1 className="product-detail-name">{product.name}</h1>
 
                         <button type="button" className="product-detail-favorite" aria-label={`Yêu thích ${product.name}`} aria-pressed={isFavorite}
-                            onClick={() => toggleFavorite(product.id)}>
+                                onClick={() => toggleFavorite(product.id)}>
                             <i className={isFavorite ? "fa-solid fa-heart" : "fa-regular fa-heart"} aria-hidden="true"/>
                         </button>
                     </div>
@@ -176,7 +160,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
                                     type="button"
                                     aria-label="Giảm số lượng"
                                     onClick={() => changeQuantity(-1)}
-                                    disabled={quantity <= 1}
+                                    disabled={quantity <= 1 || cartBusy}
                                 >
                                     −
                                 </button>
@@ -187,6 +171,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
                                     type="button"
                                     aria-label="Tăng số lượng"
                                     onClick={() => changeQuantity(1)}
+                                    disabled={quantity >= MAX_CART_QUANTITY || cartBusy}
                                 >
                                     +
                                 </button>
@@ -196,6 +181,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
                                 type="button"
                                 className="product-detail-add-button"
                                 onClick={handleAddToCart}
+                                disabled={cartBusy}
                             >
                                 Thêm vào giỏ hàng
                             </button>
@@ -265,7 +251,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
                             {isDescriptionExpanded ? "Rút gọn" : "Xem thêm"}
 
                             <i className={`fa-solid ${isDescriptionExpanded ? "fa-chevron-up" : "fa-chevron-down"}`}
-                                aria-hidden="true"
+                               aria-hidden="true"
                             ></i>
                         </button>
                     </div>
