@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux"
 import type { AppDispatch } from "../../store/store"
 import { loadCart } from "../../store/cartSlice"
 import { deleteCartItem } from "../../data/cart"
-import { createOrder } from "../../api/orderApi"
+import { createOrderWithStock } from "../../data/orders"
 import { getAddresses, type AddressEntry } from "../../data/account"
 import { layCurrentUser } from "../../data/users"
 import { getCheckoutItems, formatAddress, formatPrice } from "../../data/checkout"
@@ -132,7 +132,7 @@ function Checkout() {
                 }
             }
             if (layCurrentUser()?.id !== userId) throw new Error("Tài khoản đã thay đổi.")
-            const order = await createOrder({
+            const order = await createOrderWithStock({
                 userId,
                 date: new Date().toLocaleDateString("vi-VN"),
                 status: "Chờ xác nhận",

@@ -1,3 +1,5 @@
+import { getProductById } from "../api/productApi";
+import { checkProductStock } from "./stock";
 import { apiRequest } from "../api/apiConfig";
 import { getProductPrice } from "../utils/productPrice";
 import type { Product } from "./products";
@@ -80,7 +82,8 @@ export async function addCartItem(product: Product, quantity: number) {
     const items = await getCartItems(userId);
     const existing = items.find((item) => item.productId === product.id);
 
-    // Sản phẩm đã có thì tăng số lượng
+    const latestProduct = await getProductById(product.id);
+    checkProductStock(latestProduct, (existing?.quantity ?? 0) + quantity);
     if (existing) return patchQuantity(existing.id, existing.quantity + quantity, userId);
 
     checkCartUser(userId);
@@ -106,7 +109,11 @@ export async function addCartItem(product: Product, quantity: number) {
 export async function updateCartQuantity(id: number, quantity: number) {
     const userId = currentCartUserId();
     checkQuantity(quantity);
-    await getOwnedItem(id, userId);
+    const item = await getOwnedItem(id, userId);
+    if (quantity > item.quantity) {
+        const product = await getProductById(item.productId);
+        checkProductStock(product, quantity);
+    }
     return patchQuantity(id, quantity, userId);
 }
 

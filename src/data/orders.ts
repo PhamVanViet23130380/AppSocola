@@ -1,3 +1,5 @@
+import { createOrder } from "../api/orderApi"
+import { changeOrderStock } from "./stock"
 import { apiRequest } from "../api/apiConfig"
 import { layCurrentUser } from "./users"
 
@@ -27,6 +29,7 @@ export type Order = {
     paymentMethod: string
     paymentStatus: string
     note: string
+    stockDeducted?: boolean
 }
 
 function currentOrderUser() {
@@ -55,9 +58,38 @@ export async function cancelMyOrder(id: number): Promise<Order> {
     const order = await getMyOrder(id)
     if (order.status !== "Chờ xác nhận") throw new Error("Chỉ được hủy đơn đang chờ xác nhận.")
     if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
-    return apiRequest<Order>(`/orders/${encodeURIComponent(id)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: "Đã hủy" })
-    })
+    if (order.stockDeducted) await changeOrderStock(order.items, 1)
+    try {
+        if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
+        return await apiRequest<Order>(`/orders/${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "Đã hủy", stockDeducted: false })
+        })
+    } catch (err) {
+        if (order.stockDeducted) {
+            try {
+                await changeOrderStock(order.items, -1)
+            } catch {
+                throw new Error("Không thể khôi phục tồn kho. Vui lòng kiểm tra dữ liệu đơn hàng.")
+            }
+        }
+        throw err
+    }
+}
+
+export async function createOrderWithStock(order: Omit<Order, "id">): Promise<Order> {
+    if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
+    await changeOrderStock(order.items, -1)
+    try {
+        if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
+        return await createOrder({ ...order, stockDeducted: true })
+    } catch (err) {
+        try {
+            await changeOrderStock(order.items, 1)
+        } catch {
+            throw new Error("Không thể khôi phục tồn kho. Vui lòng kiểm tra dữ liệu đơn hàng.")
+        }
+        throw err
+    }
 }

@@ -2,6 +2,7 @@ import { PRODUCTS_API, getProductBySlugUrl } from "../../api/productApi";
 import {Link, useParams} from "react-router";
 import { useState } from "react";
 import { MAX_CART_QUANTITY } from "../../data/cart";
+import { getStockText, getStockClass } from "../../data/stock";
 import type { Product } from "../../data/products";
 import useAddToCart from "../../hooks/useAddToCart";
 import useAPI from "../../hooks/useAPI";
@@ -28,7 +29,8 @@ function ProductDetailContent({ slug }: { slug: string }) {
     const [cartNotice, setCartNotice] = useState<{ slug: string; message: string } | null>(null);
     const isDescriptionExpanded = expandedSlug === slug;
     const product = data?.[0];
-    const quantity = selectedQuantity && selectedQuantity.slug === slug ? selectedQuantity.value : 1;
+    const maxQuantity = Math.min(MAX_CART_QUANTITY, Math.max(0, product && Number.isInteger(product.stock) ? product.stock : 0));
+    const quantity = Math.min(maxQuantity, selectedQuantity && selectedQuantity.slug === slug ? selectedQuantity.value : 1);
     const cartMessage = cartNotice && cartNotice.slug === slug ? cartNotice.message : "";
 
     const { addProduct, cartBusy } = useAddToCart();
@@ -68,7 +70,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
     const changeQuantity = (amount: number) => {
         setSelectedQuantity((current) => ({
             slug: product.slug,
-            value: Math.min(MAX_CART_QUANTITY, Math.max(1, (current?.slug === product.slug ? current.value : 1) + amount)),
+            value: Math.min(maxQuantity, Math.max(1, (current?.slug === product.slug ? current.value : 1) + amount)),
         }));
         setCartNotice(null);
     };
@@ -149,6 +151,8 @@ function ProductDetailContent({ slug }: { slug: string }) {
                     </div>
 
 
+                    <p className={getStockClass(product.stock)}>{getStockText(product.stock)}</p>
+
                     <div className="product-detail-purchase">
                         <p className="product-detail-quantity-label">
                             Số lượng
@@ -171,7 +175,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
                                     type="button"
                                     aria-label="Tăng số lượng"
                                     onClick={() => changeQuantity(1)}
-                                    disabled={quantity >= MAX_CART_QUANTITY || cartBusy}
+                                    disabled={quantity >= maxQuantity || cartBusy}
                                 >
                                     +
                                 </button>
@@ -181,9 +185,9 @@ function ProductDetailContent({ slug }: { slug: string }) {
                                 type="button"
                                 className="product-detail-add-button"
                                 onClick={handleAddToCart}
-                                disabled={cartBusy}
+                                disabled={cartBusy || maxQuantity === 0}
                             >
-                                Thêm vào giỏ hàng
+                                {maxQuantity === 0 ? "Hết hàng" : "Thêm vào giỏ hàng"}
                             </button>
                         </div>
                         <div role="status" aria-live="polite">{cartMessage}</div>

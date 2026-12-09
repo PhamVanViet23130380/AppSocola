@@ -13,6 +13,7 @@ export interface Product {
   slug: string
   name: string
   price: number
+  stock: number
   discountPercent?: number
   category: ProductCategory
   cocoaPercent: number | null
@@ -24,6 +25,7 @@ export interface Product {
 export const products: Product[] = [
   {
     id: 1,
+    stock: 50,
     slug: "socola-den-70",
     name: "Socola đen 70%",
     price: 145000,
@@ -46,6 +48,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn
   },
   {
     id: 2,
+    stock: 30,
     slug: "socola-den-85",
     name: "Socola đen 85%",
     price: 165000,
@@ -68,6 +71,7 @@ BẢO QUẢN
   },
   {
     id: 3,
+    stock: 20,
     slug: "socola-den-cam",
     name: "Socola đen vị cam",
     price: 155000,
@@ -90,6 +94,7 @@ Giữ sản phẩm trong bao bì kín ở nơi khô ráo, thoáng mát. Tránh �
   },
   {
     id: 4,
+    stock: 40,
     slug: "socola-sua-truyen-thong",
     name: "Socola sữa truyền thống",
     price: 125000,
@@ -112,6 +117,7 @@ BẢO QUẢN
   },
   {
     id: 5,
+    stock: 25,
     slug: "socola-sua-vanilla",
     name: "Socola sữa vanilla",
     price: 135000,
@@ -134,6 +140,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Bọ
   },
   {
     id: 6,
+    stock: 0,
     slug: "socola-trang",
     name: "Socola trắng",
     price: 130000,
@@ -155,6 +162,7 @@ BẢO QUẢN
   },
   {
     id: 7,
+    stock: 35,
     slug: "socola-hanh-nhan",
     name: "Socola hạnh nhân",
     price: 175000,
@@ -176,6 +184,7 @@ Giữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Đó
   },
   {
     id: 8,
+    stock: 18,
     slug: "socola-hat-dieu",
     name: "Socola hạt điều",
     price: 170000,
@@ -197,6 +206,7 @@ BẢO QUẢN
   },
   {
     id: 9,
+    stock: 5,
     slug: "socola-hat-phu-de",
     name: "Socola hạt phỉ",
     price: 185000,
@@ -218,6 +228,7 @@ Giữ sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng và ngu�
   },
   {
     id: 10,
+    stock: 24,
     slug: "hop-qua-6-vien",
     name: "Hộp socola 6 viên",
     price: 220000,
@@ -239,6 +250,7 @@ Giữ hộp ở nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhi
   },
   {
     id: 11,
+    stock: 16,
     slug: "hop-qua-12-vien",
     name: "Hộp socola 12 viên",
     price: 350000,
@@ -260,6 +272,7 @@ BẢO QUẢN
   },
   {
     id: 12,
+    stock: 10,
     slug: "hop-socola-mix",
     name: "Hộp socola tổng hợp",
     price: 295000,
@@ -281,6 +294,7 @@ Giữ nơi khô ráo, thoáng mát, tránh nguồn nhiệt và ánh nắng trự
   },
   {
     id: 13,
+    stock: 30,
     slug: "socola-den-60",
     name: "Socola đen 60%",
     price: 139000,
@@ -302,6 +316,7 @@ BẢO QUẢN
   },
   {
     id: 14,
+    stock: 12,
     slug: "socola-den-mam-xoi",
     name: "Socola đen vị mâm xôi",
     price: 159000,
@@ -324,6 +339,7 @@ BẢO QUẢN
   },
   {
     id: 15,
+    stock: 22,
     slug: "socola-den-75",
     name: "Socola đen 75%",
     price: 159000,
@@ -345,6 +361,7 @@ BẢO QUẢN
   },
   {
     id: 16,
+    stock: 18,
     slug: "socola-den-ca-phe",
     name: "Socola đen vị cà phê",
     price: 169000,
@@ -366,6 +383,7 @@ BẢO QUẢN
   },
   {
     id: 17,
+    stock: 4,
     slug: "socola-sua-dau-tay",
     name: "Socola sữa dâu tây",
     price: 149000,
@@ -387,6 +405,7 @@ BẢO QUẢN
   },
   {
     id: 18,
+    stock: 20,
     slug: "socola-sua-caramel",
     name: "Socola sữa caramel",
     price: 159000,
@@ -409,6 +428,7 @@ BẢO QUẢN
   },
   {
     id: 19,
+    stock: 15,
     slug: "socola-sua-banh-quy",
     name: "Socola sữa bánh quy",
     price: 145000,
@@ -430,6 +450,7 @@ BẢO QUẢN
   },
   {
     id: 20,
+    stock: 12,
     slug: "socola-sua-dua",
     name: "Socola sữa dừa",
     price: 155000,
@@ -451,6 +472,7 @@ BẢO QUẢN
   },
   {
     id: 21,
+    stock: 8,
     slug: "socola-hat-de-cuoi",
     name: "Socola hạt dẻ cười",
     price: 199000,
@@ -473,6 +495,7 @@ BẢO QUẢN
   },
   {
     id: 22,
+    stock: 20,
     slug: "socola-dau-phong",
     name: "Socola đậu phộng",
     price: 165000,
@@ -494,6 +517,7 @@ BẢO QUẢN
   },
   {
     id: 23,
+    stock: 3,
     slug: "socola-hat-tong-hop",
     name: "Socola hạt tổng hợp",
     price: 195000,
@@ -515,6 +539,7 @@ BẢO QUẢN
   },
   {
     id: 24,
+    stock: 0,
     slug: "socola-hat-nam-viet-quat",
     name: "Socola hạt và nam việt quất",
     price: 209000,
@@ -536,6 +561,7 @@ BẢO QUẢN
   },
   {
     id: 25,
+    stock: 15,
     slug: "hop-socola-trai-tim",
     name: "Hộp socola trái tim",
     price: 399000,
@@ -557,6 +583,7 @@ BẢO QUẢN
   },
   {
     id: 26,
+    stock: 10,
     slug: "hop-socola-truffle-8-vien",
     name: "Hộp socola truffle 8 viên",
     price: 329000,
@@ -579,6 +606,7 @@ BẢO QUẢN
   },
   {
     id: 27,
+    stock: 5,
     slug: "hop-socola-hong",
     name: "Hộp socola quà tặng hồng",
     price: 469000,
@@ -600,6 +628,7 @@ BẢO QUẢN
   },
   {
     id: 28,
+    stock: 12,
     slug: "hop-socola-16-vien",
     name: "Hộp socola tuyển chọn 16 viên",
     price: 529000,

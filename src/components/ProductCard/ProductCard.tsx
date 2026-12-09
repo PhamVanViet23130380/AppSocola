@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import "./ProductCard.css";
 import type {Product} from "../../data/products";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
+import { getStockText, getStockClass } from "../../data/stock";
 import useAddToCart from "../../hooks/useAddToCart";
 import useWishlist from "../../hooks/useWishlist";
 
@@ -62,14 +63,16 @@ function ProductCard({ product, variant = "default", showAddButton = true }: Pro
             {isSale && <> <del>{formatPrice(product.price)}</del></>}
           </p>
 
+          <p className={getStockClass(product.stock)}>{getStockText(product.stock)}</p>
+
           <Link className="product-card-detail-button" to={detailUrl}>
             Xem chi tiết
           </Link>
 
           {showAddButton && (
               <>
-                <button type="button" className="product-card-button" onClick={handleAddToCart} disabled={cartBusy}>
-                  Thêm vào giỏ hàng
+                <button type="button" className="product-card-button" onClick={handleAddToCart} disabled={cartBusy || !Number.isInteger(product.stock) || product.stock <= 0}>
+                  {!Number.isInteger(product.stock) || product.stock <= 0 ? "Hết hàng" : "Thêm vào giỏ hàng"}
                 </button>
                 {cartError && <p className="product-card-feedback" role="alert">{cartError}</p>}
               </>

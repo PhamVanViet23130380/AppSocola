@@ -1,4 +1,5 @@
 import { getCartItems, type CartItem } from "./cart"
+import { checkOrderStock } from "./stock"
 import { getProducts } from "../api/productApi"
 import { getProductPrice } from "../utils/productPrice"
 import type { AddressEntry } from "./account"
@@ -17,11 +18,13 @@ export async function getCheckoutItems(userId: number, ids: number[]): Promise<C
     const [cart, products] = await Promise.all([getCartItems(userId), getProducts()])
     const selected = uniqueIds.map(id => cart.find(item => item.id === id))
     if (selected.some(item => !item)) throw new Error("Giỏ hàng đã thay đổi. Vui lòng chọn lại sản phẩm.")
-    return selected.map(item => {
+    const checkoutItems = selected.map(item => {
         if (!item) throw new Error("Không tìm thấy sản phẩm trong giỏ hàng.")
         const product = products.find(product => product.id === item.productId)
         if (!product) throw new Error(`Sản phẩm ${item.name} không còn được bán.`)
         if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99) throw new Error("Số lượng sản phẩm không hợp lệ.")
         return { ...item, name: product.name, image: product.image, price: getProductPrice(product), originalPrice: product.price }
     })
+    checkOrderStock(checkoutItems, products)
+    return checkoutItems
 }

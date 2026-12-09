@@ -1,6 +1,10 @@
 import { useEffect, useRef } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { Link, useLocation } from "react-router"
+import { PRODUCTS_API } from "../../api/productApi"
+import type { Product } from "../../data/products"
+import useAPI from "../../hooks/useAPI"
+import { getStockText, getStockClass } from "../../data/stock"
 import { MAX_CART_QUANTITY } from "../../data/cart"
 import { changeQuantity, loadCart, removeFromCart, toggleAll, toggleItem } from "../../store/cartSlice"
 import type { AppDispatch, RootState } from "../../store/store"
@@ -20,6 +24,12 @@ function Cart({ onClose }: CartProps) {
     const { items, selectedIds, userId, status, saving, error } = useSelector((state: RootState) => state.cart);
     const selectAllRef = useRef<HTMLInputElement>(null);
     const selectedItems = items.filter((item) => selectedIds.includes(item.id));
+    const { data: products, loading: stockLoading, error: stockError } = useAPI<Product[]>(PRODUCTS_API);
+    function getStock(productId: number) {
+        const stock = products?.find(product => product.id === productId)?.stock;
+        return Number.isInteger(stock) && stock !== undefined ? Math.max(0, stock) : 0;
+    }
+    const invalidSelection = selectedItems.some(item => item.quantity > getStock(item.productId));
     const selectedQuantity = selectedItems.reduce((total, item) => total + item.quantity, 0);
     const subtotal = selectedItems.reduce((total, item) => total + item.price * item.quantity, 0);
     const allSelected = items.length > 0 && selectedItems.length === items.length;
@@ -100,10 +110,12 @@ function Cart({ onClose }: CartProps) {
                                             <br />
                                             Thành tiền <strong className="cartPriceValue">{formatPrice(item.price * item.quantity)}</strong>
                                         </p>
+                                        {!stockLoading && !stockError && <p className={getStockClass(getStock(item.productId))}>{getStockText(getStock(item.productId))}</p>}
+                                        {!stockLoading && !stockError && item.quantity > getStock(item.productId) && <p className="stock-status stock-empty">Vui lòng giảm số lượng hoặc bỏ chọn sản phẩm.</p>}
                                         <div className="cartItemQuantity" aria-label={`Số lượng ${item.name}`}>
                                             <button type="button" disabled={item.quantity <= 1} aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(changeQuantity({ id: item.id, quantity: item.quantity - 1 }));}} aria-label={`Giảm số lượng ${item.name}`}>−</button>
                                             <span>{item.quantity}</span>
-                                            <button type="button" disabled={item.quantity >= MAX_CART_QUANTITY} aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(changeQuantity({ id: item.id, quantity: item.quantity + 1 }));}} aria-label={`Tăng số lượng ${item.name}`}>+</button>
+                                            <button type="button" disabled={stockLoading || !!stockError || item.quantity >= Math.min(MAX_CART_QUANTITY, getStock(item.productId))} aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(changeQuantity({ id: item.id, quantity: item.quantity + 1 }));}} aria-label={`Tăng số lượng ${item.name}`}>+</button>
                                         </div>
                                     </div>
                                     <button type="button" className="cartItemRemove" aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(removeFromCart(item.id));}} aria-label={`Xóa ${item.name} khỏi giỏ hàng`}><i className="fa-solid fa-trash" aria-hidden="true"></i></button>
@@ -115,9 +127,12 @@ function Cart({ onClose }: CartProps) {
                                 <span>Tạm tính ({selectedQuantity} sản phẩm đã chọn)</span>
                                 <strong className="cartPriceValue">{formatPrice(subtotal)}</strong>
                             </div>
+                            {stockLoading && <p>Đang kiểm tra tồn kho...</p>}
+                            {stockError && <p className="stock-status stock-empty">Không thể kiểm tra tồn kho. Vui lòng mở lại giỏ hàng.</p>}
+                            {invalidSelection && !stockLoading && !stockError && <p className="stock-status stock-empty">Sản phẩm đã chọn vượt quá tồn kho.</p>}
                             <div className="cartActions">
                                 <Link className="cartContinue" to="/san-pham" onClick={onClose}>Tiếp tục mua sắm</Link>
-                                {selectedIds.length > 0 ? (
+                                {selectedIds.length > 0 && !stockLoading && !stockError && !invalidSelection ? (
                                     <Link className="cartCheckout" to="/order" state={{ userId, cartItemIds: selectedIds }} aria-disabled={saving || undefined} onClick={(event) => {
                                         if (saving) {
                                             event.preventDefault();
