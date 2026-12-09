@@ -5,6 +5,7 @@ import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './store/store'
 import './index.css'
+import "./components/common/Modal.css"
 
 const root = document.getElementById('root')
 

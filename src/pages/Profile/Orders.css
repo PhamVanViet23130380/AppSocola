@@ -159,3 +159,16 @@
     background-color: #d23f40;
     color: #ffffff;
 }
+
+.orderCancelled {
+    background-color: #f4e3e3;
+    color: #9e3333;
+}
+
+.orderCancelButton:not(:disabled) {
+    cursor: pointer;
+}
+
+.orderCancelButton:disabled {
+    opacity: 0.55;
+}

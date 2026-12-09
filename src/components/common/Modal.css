@@ -1,0 +1,121 @@
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 23, 23, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 24px;
+}
+
+.modalBox {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    animation: modalFadeIn 0.2s ease;
+}
+
+.modalHeader {
+    padding: 20px 24px 12px;
+    border-bottom: 1px solid #eee7df;
+}
+
+.modalHeader h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2f1c12;
+}
+
+.modalBody {
+    padding: 18px 24px;
+}
+
+.modalBody p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #4a3b33;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 0 24px 22px;
+}
+
+.modalActionsCenter {
+    justify-content: center;
+}
+
+.modalBtn {
+    min-width: 120px;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.modalBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.modalBtnPrimary {
+    background: #5b3523;
+    color: #ffffff;
+}
+
+.modalBtnPrimary:hover:not(:disabled) {
+    background: #452718;
+}
+
+.modalBtnSecondary {
+    background: #f3ece5;
+    color: #5b3523;
+}
+
+.modalBtnSecondary:hover:not(:disabled) {
+    background: #eadfd4;
+}
+
+.modalBtnDanger {
+    background: #b93333;
+    color: #ffffff;
+}
+
+.modalBtnDanger:hover:not(:disabled) {
+    background: #992626;
+}
+
+.noticeTextsuccess {
+    color: #247b45;
+}
+
+.noticeTexterror {
+    color: #b93333;
+}
+
+.noticeTextinfo {
+    color: #4a3b33;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

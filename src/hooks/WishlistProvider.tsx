@@ -8,6 +8,7 @@ import {
     type WishlistItem,
 } from "../data/wishlist";
 import { WishlistContext } from "./useWishlist";
+import NoticeModal from "../components/common/NoticeModal";
 
 function subscribeToAuth(onChange: () => void) {
     window.addEventListener("auth-change", onChange);
@@ -39,6 +40,7 @@ function AccountWishlist({userId, children,}: {
 }) {
     const [items, setItems] = useState<WishlistItem[] | null>(null);
     const [wishlistError, setWishlistError] = useState("");
+    const [noticeMessage, setNoticeMessage] = useState("");
     const saving = useRef(false);
     const navigate = useNavigate();
     const location = useLocation();
@@ -74,7 +76,7 @@ function AccountWishlist({userId, children,}: {
         if (getUserId() !== userId || saving.current) return;
 
         if (!items) {
-            if (wishlistError) window.alert(wishlistError);
+            if (wishlistError) setNoticeMessage(wishlistError);
             return;
         }
 
@@ -94,7 +96,7 @@ function AccountWishlist({userId, children,}: {
             }
         } catch {
             if (getUserId() === userId) {
-                window.alert("Không thể cập nhật sản phẩm yêu thích. Vui lòng thử lại.");
+                setNoticeMessage("Không thể cập nhật sản phẩm yêu thích. Vui lòng thử lại.");
             }
         } finally {
             saving.current = false;
@@ -109,6 +111,13 @@ function AccountWishlist({userId, children,}: {
             wishlistError,
     }}>
     {children}
+    <NoticeModal
+        open={noticeMessage !== ""}
+        title="Không thể cập nhật yêu thích"
+        message={noticeMessage}
+        type="error"
+        onClose={() => setNoticeMessage("")}
+    />
     </WishlistContext.Provider>
 );
 }

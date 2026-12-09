@@ -548,6 +548,120 @@
       "deliveryDate": "29/11/2026",
       "paymentMethod": "Thanh toán khi nhận hàng (COD)",
       "paymentStatus": "Đã thanh toán"
+    },
+    {
+      "userId": 1,
+      "date": "9/12/2026",
+      "status": "Đã hủy",
+      "items": [
+        {
+          "productId": 2,
+          "productName": "Socola đen 85%",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739112/chocoluxe/products/socola-den-85.jpg",
+          "unitPrice": 132000,
+          "quantity": 2
+        },
+        {
+          "productId": 3,
+          "productName": "Socola đen vị cam",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739113/chocoluxe/products/socola-den-cam.jpg",
+          "unitPrice": 124000,
+          "quantity": 2
+        }
+      ],
+      "subtotal": 512000,
+      "shippingFee": 30000,
+      "total": 542000,
+      "recipient": "Nguyễn Văn b",
+      "phone": "0123456789",
+      "address": "hehe, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh",
+      "deliveryDate": "Dự kiến 1–2 ngày làm việc",
+      "paymentMethod": "VNPay (mô phỏng)",
+      "paymentStatus": "Thanh toán mô phỏng (không thu tiền)",
+      "note": "",
+      "id": 3
+    },
+    {
+      "userId": 1,
+      "date": "9/12/2026",
+      "status": "Đã hủy",
+      "items": [
+        {
+          "productId": 3,
+          "productName": "Socola đen vị cam",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739113/chocoluxe/products/socola-den-cam.jpg",
+          "unitPrice": 124000,
+          "quantity": 3
+        },
+        {
+          "productId": 4,
+          "productName": "Socola sữa truyền thống",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-truyen-thong.jpg",
+          "unitPrice": 100000,
+          "quantity": 2
+        }
+      ],
+      "subtotal": 572000,
+      "shippingFee": 30000,
+      "total": 602000,
+      "recipient": "Nguyễn Văn b",
+      "phone": "0123456789",
+      "address": "hehe, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh",
+      "deliveryDate": "Dự kiến 1–2 ngày làm việc",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "paymentStatus": "Chưa thanh toán",
+      "note": "",
+      "id": 4
+    },
+    {
+      "userId": 1,
+      "date": "9/12/2026",
+      "status": "Đã hủy",
+      "items": [
+        {
+          "productId": 2,
+          "productName": "Socola đen 85%",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739112/chocoluxe/products/socola-den-85.jpg",
+          "unitPrice": 132000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 132000,
+      "shippingFee": 30000,
+      "total": 162000,
+      "recipient": "Nguyễn Văn b",
+      "phone": "0123456789",
+      "address": "hehe, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh",
+      "deliveryDate": "Dự kiến 1–2 ngày làm việc",
+      "paymentMethod": "VNPay (mô phỏng)",
+      "paymentStatus": "Thanh toán mô phỏng (không thu tiền)",
+      "note": "",
+      "id": 5
+    },
+    {
+      "userId": 1,
+      "date": "9/12/2026",
+      "status": "Chờ xác nhận",
+      "items": [
+        {
+          "productId": 6,
+          "productName": "Socola trắng",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739115/chocoluxe/products/socola-trang.jpg",
+          "unitPrice": 130000,
+          "quantity": 3
+        }
+      ],
+      "subtotal": 390000,
+      "shippingFee": 30000,
+      "total": 420000,
+      "recipient": "Nguyễn Văn b",
+      "phone": "0123456789",
+      "address": "hehe, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh",
+      "deliveryDate": "Dự kiến 1–2 ngày làm việc",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "paymentStatus": "Chưa thanh toán",
+      "note": "",
+      "id": 6
     }
   ],
   "users": [
@@ -625,66 +739,5 @@
       "id": 2
     }
   ],
-  "cartItems": [
-    {
-      "userId": 1,
-      "productId": 3,
-      "name": "Socola đen vị cam",
-      "slug": "socola-den-cam",
-      "image": "/images/products/socola-den-cam.jpg",
-      "price": 124000,
-      "originalPrice": 155000,
-      "weightGrams": 80,
-      "quantity": 2,
-      "id": 2
-    },
-    {
-      "userId": 1,
-      "productId": 1,
-      "name": "Socola đen 70%",
-      "slug": "socola-den-70",
-      "image": "/images/products/socola-den-70.jpg",
-      "price": 116000,
-      "originalPrice": 145000,
-      "weightGrams": 80,
-      "quantity": 1,
-      "id": 5
-    },
-    {
-      "userId": 1,
-      "productId": 6,
-      "name": "Socola trắng",
-      "slug": "socola-trang",
-      "image": "/images/products/socola-trang.jpg",
-      "price": 130000,
-      "originalPrice": 130000,
-      "weightGrams": 80,
-      "quantity": 4,
-      "id": 6
-    },
-    {
-      "userId": 1,
-      "productId": 7,
-      "name": "Socola hạnh nhân",
-      "slug": "socola-hanh-nhan",
-      "image": "/images/products/socola-hanh-nhan.jpg",
-      "price": 175000,
-      "originalPrice": 175000,
-      "weightGrams": 100,
-      "quantity": 1,
-      "id": 7
-    },
-    {
-      "userId": 1,
-      "productId": 8,
-      "name": "Socola hạt điều",
-      "slug": "socola-hat-dieu",
-      "image": "/images/products/socola-hat-dieu.jpg",
-      "price": 170000,
-      "originalPrice": 170000,
-      "weightGrams": 100,
-      "quantity": 1,
-      "id": 8
-    }
-  ]
+  "cartItems": []
 }

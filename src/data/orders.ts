@@ -48,3 +48,14 @@ export async function getMyOrder(id: string | number): Promise<Order> {
     }
     return order
 }
+
+export async function cancelMyOrder(id: number): Promise<Order> {
+    const order = await getMyOrder(id)
+    if (order.status !== "Chờ xác nhận") throw new Error("Chỉ được hủy đơn đang chờ xác nhận.")
+    if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
+    return apiRequest<Order>(`/orders/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Đã hủy" })
+    })
+}

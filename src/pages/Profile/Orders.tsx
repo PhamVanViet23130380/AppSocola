@@ -1,14 +1,14 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
-import useAPI from "../../hooks/useAPI"
 import OrderDetail from "./OrderDetail"
-import type { Order } from "../../data/orders"
-import { layCurrentUser, logout } from "../../data/users"
-import { API_BASE_URL } from "../../api/apiConfig"
+import ConfirmModal from "../../components/common/ConfirmModal"
+import NoticeModal from "../../components/common/NoticeModal"
+import { cancelMyOrder, getMyOrders, type Order } from "../../data/orders"
+import { logout } from "../../data/users"
 import "./Profile.css"
 import "./Orders.css"
 
-const statuses = ["Tất cả", "Chờ xác nhận", "Đang giao", "Đã giao"]
+const statuses = ["Tất cả", "Chờ xác nhận", "Đang giao", "Đã giao", "Đã hủy"]
 
 function Orders() {
     const { id } = useParams()
@@ -54,10 +54,43 @@ function Orders() {
 
 function OrdersList() {
     const [selectedStatus, setSelectedStatus] = useState("Tất cả")
-    const userId = layCurrentUser()?.id
-    const { data, loading, error } = useAPI<Order[]>(`${API_BASE_URL}/orders?userId=${encodeURIComponent(String(userId))}`)
-    const orders = (data ?? []).filter(order => userId !== undefined && order.userId === userId && Array.isArray(order.items))
-    orders.sort((firstOrder, secondOrder) => secondOrder.id - firstOrder.id)
+    const [data, setData] = useState<Order[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState("")
+    const [cancelId, setCancelId] = useState<number | null>(null)
+    const [notice, setNotice] = useState<{ title: string; message: string; type: "success" | "error" } | null>(null)
+    const [cancelling, setCancelling] = useState<number | null>(null)
+    const [reload, setReload] = useState(0)
+
+    useEffect(() => {
+        let active = true
+        getMyOrders().then(orders => {
+            if (active) setData(orders)
+        }).catch(err => {
+            if (active) setError(err instanceof Error ? err.message : "Không thể tải đơn hàng.")
+        }).finally(() => {
+            if (active) setLoading(false)
+        })
+        return () => { active = false }
+    }, [reload])
+
+    async function handleCancel() {
+        if (cancelId === null || cancelling !== null) return
+        const id = cancelId
+        setCancelling(id)
+        try {
+            const updated = await cancelMyOrder(id)
+            setData(orders => orders.map(order => order.id === id ? updated : order))
+            setNotice({ title: "Hủy đơn thành công", message: `Đơn hàng #${id} đã được hủy.`, type: "success" })
+        } catch (err) {
+            setNotice({ title: "Không thể hủy đơn", message: err instanceof Error ? err.message : "Vui lòng thử lại.", type: "error" })
+        } finally {
+            setCancelling(null)
+            setCancelId(null)
+        }
+    }
+
+    const orders = data.slice().sort((first, second) => second.id - first.id)
     const locOrders = selectedStatus === "Tất cả" ? orders : orders.filter((order) => order.status === selectedStatus)
 
     return (
@@ -73,7 +106,7 @@ function OrdersList() {
             </div>
 
             {loading ? (<p className="ordersEmpty">Đang tải đơn hàng...</p>) : error ? (
-                <p className="ordersEmpty">Không thể tải danh sách đơn hàng</p>
+                <div className="ordersEmpty" role="alert">{error} <button className="orderFilterButton" type="button" onClick={() => { setLoading(true); setError(""); setReload(value => value + 1) }}>Thử lại</button></div>
             ) : locOrders.length === 0 ? (
                 <p className="ordersEmpty">
                     {selectedStatus === "Tất cả" ? "Bạn chưa có đơn hàng nào." : "Không có đơn hàng ở trạng thái này."}
@@ -89,7 +122,7 @@ function OrdersList() {
                                         <h2>Đơn hàng #{order.id}</h2>
                                         <p className="orderDate">Ngày đặt: {order.date}</p>
                                     </div>
-                                    <span className={order.status === "Đã giao" ? "orderStatus orderDelivered" : "orderStatus"}>
+                                    <span className={order.status === "Đã hủy" ? "orderStatus orderCancelled" : order.status === "Đã giao" ? "orderStatus orderDelivered" : "orderStatus"}>
                                         {order.status}
                                     </span>
                                 </div>
@@ -106,12 +139,32 @@ function OrdersList() {
 
                                 <div className="orderCardActions">
                                     <Link to={`/profile/orders/${order.id}`} className="orderDetailsLink">Xem chi tiết</Link>
+                                    {order.status === "Chờ xác nhận" && <button type="button" className="orderCancelButton" disabled={cancelling !== null} onClick={() => setCancelId(order.id)}>{cancelling === order.id ? "Đang hủy..." : "Hủy đơn"}</button>}
                                 </div>
                             </article>
                         )
                     })}
                 </>
             )}
+
+            <ConfirmModal
+                open={cancelId !== null}
+                title="Xác nhận hủy đơn"
+                message={`Bạn có chắc muốn hủy đơn hàng #${cancelId ?? ""}?`}
+                confirmText="Hủy đơn"
+                cancelText="Quay lại"
+                onConfirm={handleCancel}
+                onCancel={() => { if (cancelling === null) setCancelId(null) }}
+                danger
+                loading={cancelling !== null}
+            />
+            <NoticeModal
+                open={notice !== null}
+                title={notice?.title ?? ""}
+                message={notice?.message ?? ""}
+                type={notice?.type ?? "info"}
+                onClose={() => setNotice(null)}
+            />
         </>
     )
 }
