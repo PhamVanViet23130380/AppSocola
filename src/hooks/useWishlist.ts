@@ -1,45 +1,22 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext } from "react";
 
-const STORAGE_KEY = "chocoluxe-wishlist";
-const UPDATE_EVENT = "chocoluxe-wishlist-updated";
+type WishlistState = {
+    favoriteIds: number[];
+    toggleFavorite: (productId: number) => Promise<void>;
+    wishlistLoading: boolean;
+    wishlistError: string;
+};
 
-function readWishlist(): number[] {
-    try {
-        const saved: unknown = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) ?? "[]"
-        );
-
-        return Array.isArray(saved)
-            ? saved.filter((id): id is number => typeof id === "number")
-            : [];
-    } catch {
-        return [];
-    }
-}
+export const WishlistContext = createContext<WishlistState | null>(null);
 
 function useWishlist() {
-    const [favoriteIds, setFavoriteIds] = useState(readWishlist);
+    const wishlist = useContext(WishlistContext);
 
-    useEffect(() => {
-        function syncWishlist() {
-            setFavoriteIds(readWishlist());
-        }
-
-        window.addEventListener(UPDATE_EVENT, syncWishlist);
-        return () => window.removeEventListener(UPDATE_EVENT, syncWishlist);
-    }, []);
-
-    function toggleFavorite(productId: number) {
-        const currentIds = readWishlist();
-        const nextIds = currentIds.includes(productId)
-            ? currentIds.filter((id) => id !== productId)
-            : [...currentIds, productId];
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextIds));
-        window.dispatchEvent(new Event(UPDATE_EVENT));
+    if (!wishlist) {
+        throw new Error("useWishlist phải được dùng trong WishlistProvider.");
     }
 
-    return { favoriteIds, toggleFavorite };
+    return wishlist;
 }
 
 export default useWishlist;

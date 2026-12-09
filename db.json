@@ -570,7 +570,16 @@
       "fullName": "Hoàng Lê Huy",
       "email": "lehuyhoang150305@gmail.com",
       "password": "cloud150305",
-      "id": 3
+      "id": 3,
+      "phone": "0329742945",
+      "gender": "nam",
+      "birthday": "2005-03-15"
+    },
+    {
+      "fullName": "Hoàng v2",
+      "email": "23130115@st.hcmuaf.edu.vn",
+      "password": "cloud150305",
+      "id": 4
     }
   ],
   "contact": [
@@ -607,6 +616,13 @@
       "isDefault": true,
       "createdAt": "2026-12-08T11:42:18.870Z",
       "id": 1
+    }
+  ],
+  "wishlist": [
+    {
+      "userId": 3,
+      "productId": 3,
+      "id": 2
     }
   ]
 }
