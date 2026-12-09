@@ -322,3 +322,41 @@
 .checkoutOrder .checkoutTotals {
     margin-top: 20px;
 }
+
+.checkoutVoucherRow {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.checkoutVoucherRow .checkoutInput {
+    margin: 0;
+    min-width: 0;
+    flex: 1;
+}
+
+.checkoutVoucherButton {
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: #633b29;
+    color: white;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.checkoutVoucherButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.checkoutVoucherError {
+    color: #b93333;
+    font-size: 14px;
+}
+
+.checkoutVoucherSuccess {
+    color: #247b45;
+    font-size: 14px;
+}

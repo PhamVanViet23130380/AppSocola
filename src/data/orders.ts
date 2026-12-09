@@ -17,6 +17,8 @@ export type Order = {
     items: OrderItem[]
     subtotal: number
     shippingFee: number
+    discount?: number
+    voucherCode?: string
     total: number
     recipient: string
     phone: string

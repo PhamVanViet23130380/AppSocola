@@ -739,5 +739,36 @@
       "id": 2
     }
   ],
-  "cartItems": []
+  "cartItems": [
+    {
+      "userId": 1,
+      "productId": 3,
+      "name": "Socola đen vị cam",
+      "slug": "socola-den-cam",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739113/chocoluxe/products/socola-den-cam.jpg",
+      "price": 124000,
+      "originalPrice": 155000,
+      "weightGrams": 80,
+      "quantity": 5,
+      "id": 1
+    }
+  ],
+  "vouchers": [
+    {
+      "id": 1,
+      "code": "CHOCO10",
+      "type": "percent",
+      "value": 10,
+      "minSubtotal": 200000,
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "FREESHIP",
+      "type": "shipping",
+      "value": 0,
+      "minSubtotal": 500000,
+      "active": true
+    }
+  ]
 }

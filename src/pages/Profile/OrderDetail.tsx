@@ -132,6 +132,7 @@ function OrderDetail({ id }: { id: string }) {
                             <span>Phí vận chuyển</span>
                             <span>{formatPrice(order.shippingFee)}</span>
                         </div>
+                        {order.voucherCode && <div className="orderSummaryRow"><span>Giảm giá ({order.voucherCode})</span><span>{(order.discount ?? 0) > 0 ? "−" + formatPrice(order.discount ?? 0) : "Miễn phí vận chuyển"}</span></div>}
                         <div className="orderTotal">
                             <strong>Tổng cộng</strong>
                             <strong>{formatPrice(order.total)}</strong>

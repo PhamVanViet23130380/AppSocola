@@ -65,6 +65,7 @@ function OrderSuccess() {
                     <div className="orderSuccessPrices">
                         <div className="orderSuccessAmount"><span>Tạm tính</span><span>{formatPrice(order.subtotal)}</span></div>
                         <div className="orderSuccessAmount"><span>Vận chuyển</span><span>{formatPrice(order.shippingFee)}</span></div>
+                        {order.voucherCode && <div className="orderSuccessAmount"><span>Giảm giá ({order.voucherCode})</span><span>{(order.discount ?? 0) > 0 ? "−" + formatPrice(order.discount ?? 0) : "Miễn phí vận chuyển"}</span></div>}
                         <div className="orderSuccessAmount orderSuccessTotal"><strong>Tổng</strong><strong>{formatPrice(order.total)}</strong></div>
                     </div>
                 </aside>

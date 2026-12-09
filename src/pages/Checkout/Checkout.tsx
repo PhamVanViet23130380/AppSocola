@@ -9,6 +9,7 @@ import { getAddresses, type AddressEntry } from "../../data/account"
 import { layCurrentUser } from "../../data/users"
 import { getCheckoutItems, formatAddress, formatPrice } from "../../data/checkout"
 import type { CartItem } from "../../data/cart"
+import { calculateVoucher, getVoucher, type Voucher } from "../../data/vouchers"
 import "./Checkout.css"
 
 function Checkout() {
@@ -28,7 +29,11 @@ function Checkout() {
     const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
     const [showAddresses, setShowAddresses] = useState(false)
     const [note, setNote] = useState("")
-    const [payment, setPayment] = useState("cod")
+    const [voucherInput, setVoucherInput] = useState("")
+    const [voucher, setVoucher] = useState<Voucher | null>(null)
+    const [voucherError, setVoucherError] = useState("")
+    const [applyingVoucher, setApplyingVoucher] = useState(false)
+    const applying = useRef(false)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [reload, setReload] = useState(0)
@@ -40,6 +45,9 @@ function Checkout() {
         async function load() {
             setLoading(true)
             setError("")
+            setVoucher(null)
+            setVoucherInput("")
+            setVoucherError("")
             try {
                 if (userId === undefined || !idsKey) throw new Error("Vui lòng chọn sản phẩm trong giỏ hàng trước khi thanh toán.")
                 const [cart, savedAddresses] = await Promise.all([
@@ -62,11 +70,39 @@ function Checkout() {
 
     const selectedAddress = addresses.find(item => item.id === selectedAddressId)
     const productTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-    const shippingFee = items.length > 0 ? 30000 : 0
-    const total = productTotal + shippingFee
+    const baseShippingFee = items.length > 0 ? 30000 : 0
+    const validVoucher = voucher && productTotal >= voucher.minSubtotal ? voucher : null
+    const amounts = validVoucher ? calculateVoucher(validVoucher, productTotal, baseShippingFee) : { discount: 0, shippingFee: baseShippingFee }
+    const { discount, shippingFee } = amounts
+    const total = productTotal + shippingFee - discount
+
+    async function handleApplyVoucher() {
+        if (applying.current || submitting.current) return
+        applying.current = true
+        setApplyingVoucher(true)
+        setVoucherError("")
+        setVoucher(null)
+        try {
+            const result = await getVoucher(voucherInput)
+            calculateVoucher(result, productTotal, baseShippingFee)
+            setVoucher(result)
+            setVoucherInput(result.code)
+        } catch (err) {
+            setVoucherError(err instanceof Error ? err.message : "Không thể áp dụng mã giảm giá.")
+        } finally {
+            applying.current = false
+            setApplyingVoucher(false)
+        }
+    }
+
+    function removeVoucher() {
+        setVoucher(null)
+        setVoucherInput("")
+        setVoucherError("")
+    }
 
     async function handleOrder() {
-        if (submitting.current || userId === undefined || !selectedAddress || items.length === 0) return
+        if (submitting.current || applying.current || userId === undefined || !selectedAddress || items.length === 0) return
         submitting.current = true
         setSaving(true)
         setSubmitError("")
@@ -78,10 +114,24 @@ function Checkout() {
             if (!address) throw new Error("Địa chỉ đã thay đổi. Vui lòng tải lại trang.")
             if (latestItems.some((item, index) => item.quantity !== items[index].quantity || item.price !== items[index].price)) {
                 setItems(latestItems)
+                setVoucher(null)
+                setVoucherError("Vui lòng áp dụng lại mã giảm giá.")
                 throw new Error("Giá hoặc số lượng đã thay đổi. Vui lòng kiểm tra lại trước khi đặt hàng.")
             }
+            if (voucher) {
+                try {
+                    const latestVoucher = await getVoucher(voucher.code)
+                    const latestAmounts = calculateVoucher(latestVoucher, productTotal, baseShippingFee)
+                    if (latestAmounts.discount !== discount || latestAmounts.shippingFee !== shippingFee) {
+                        throw new Error("Điều kiện mã giảm giá đã thay đổi.")
+                    }
+                } catch (err) {
+                    setVoucher(null)
+                    setVoucherError(err instanceof Error ? err.message : "Không thể kiểm tra mã giảm giá.")
+                    throw new Error("Vui lòng kiểm tra lại mã giảm giá trước khi đặt hàng.")
+                }
+            }
             if (layCurrentUser()?.id !== userId) throw new Error("Tài khoản đã thay đổi.")
-            const method = payment === "vnpay" ? "VNPay (mô phỏng)" : payment === "momo" ? "MoMo (mô phỏng)" : "Thanh toán khi nhận hàng (COD)"
             const order = await createOrder({
                 userId,
                 date: new Date().toLocaleDateString("vi-VN"),
@@ -89,13 +139,15 @@ function Checkout() {
                 items: latestItems.map(item => ({ productId: item.productId, productName: item.name, productImage: item.image, unitPrice: item.price, quantity: item.quantity })),
                 subtotal: productTotal,
                 shippingFee,
+                discount,
+                voucherCode: validVoucher?.code ?? "",
                 total,
                 recipient: address.receiverName,
                 phone: address.receiverPhone,
                 address: formatAddress(address),
                 deliveryDate: "Dự kiến 1–2 ngày làm việc",
-                paymentMethod: method,
-                paymentStatus: payment === "cod" ? "Chưa thanh toán" : "Thanh toán mô phỏng (không thu tiền)",
+                paymentMethod: "Thanh toán khi nhận hàng (COD)",
+                paymentStatus: "Chưa thanh toán",
                 note: note.trim()
             })
             let cartWarning = ""
@@ -162,9 +214,7 @@ function Checkout() {
                     </div>
                     <fieldset className="checkoutBox checkoutPayment">
                         <legend>Thanh toán</legend>
-                        <label><input type="radio" name="payment" value="vnpay" disabled={saving} checked={payment === "vnpay"} onChange={() => setPayment("vnpay")} />VNPay (mô phỏng)</label>
-                        <label><input type="radio" name="payment" value="momo" disabled={saving} checked={payment === "momo"} onChange={() => setPayment("momo")} />MoMo (mô phỏng)</label>
-                        <label><input type="radio" name="payment" value="cod" disabled={saving} checked={payment === "cod"} onChange={() => setPayment("cod")} />Thanh toán khi nhận hàng (COD)</label>
+                        <label><input type="radio" name="payment" value="cod" checked readOnly />Thanh toán khi nhận hàng (COD)</label>
                     </fieldset>
                 </section>
                 <aside className="checkoutOrder">
@@ -175,14 +225,25 @@ function Checkout() {
                         <div><strong>{item.name}</strong><p className="checkoutNote">Số lượng: {item.quantity}</p></div>
                         <strong className="checkoutPrice">{formatPrice(item.price * item.quantity)}</strong>
                     </div>)}
+                    <div className="checkoutBox checkoutDiscount">
+                        <h3>Mã giảm giá</h3>
+                        <div className="checkoutVoucherRow">
+                            <input className="checkoutInput" placeholder="Nhập mã giảm giá" aria-label="Mã giảm giá" value={voucherInput} disabled={saving || applyingVoucher || !!voucher} onChange={event => { setVoucherInput(event.target.value); setVoucherError("") }} />
+                            <button type="button" className="checkoutVoucherButton" disabled={saving || applyingVoucher || !voucherInput.trim()} onClick={voucher ? removeVoucher : handleApplyVoucher}>{voucher ? "Bỏ mã" : applyingVoucher ? "Đang kiểm tra..." : "Áp dụng"}</button>
+                        </div>
+                        {voucherError && <p className="checkoutVoucherError" role="alert">{voucherError}</p>}
+                        {validVoucher && <p className="checkoutVoucherSuccess" role="status">Đã áp dụng {validVoucher.code}</p>}
+
+                    </div>
                     <div className="checkoutBox checkoutTotals">
                         <h3>Chi tiết thanh toán</h3>
                         <div className="checkoutAmount"><span>Tổng tiền sản phẩm</span><span>{formatPrice(productTotal)}</span></div>
                         <div className="checkoutAmount"><span>Phí vận chuyển</span><span>{formatPrice(shippingFee)}</span></div>
+                        {validVoucher && <div className="checkoutAmount"><span>Giảm giá ({validVoucher.code})</span><span>{discount > 0 ? "−" + formatPrice(discount) : "Miễn phí vận chuyển"}</span></div>}
                         <div className="checkoutAmount checkoutTotal"><strong>Tổng thanh toán</strong><strong className="checkoutPrice">{formatPrice(total)}</strong></div>
                     </div>
                     {submitError && <p role="alert" className="checkoutNote">{submitError}</p>}
-                    <button className="checkoutButton" type="button" disabled={saving || !selectedAddress || !items.length} onClick={handleOrder}>{saving ? "ĐANG ĐẶT HÀNG..." : "XÁC NHẬN ĐẶT HÀNG"}</button>
+                    <button className="checkoutButton" type="button" disabled={saving || applyingVoucher || !selectedAddress || !items.length} onClick={handleOrder}>{saving ? "ĐANG ĐẶT HÀNG..." : "XÁC NHẬN ĐẶT HÀNG"}</button>
                 </aside>
                 </>}
             </div>
