@@ -309,3 +309,16 @@
 .checkoutTotal .checkoutPrice {
     color: #d6283c;
 }
+
+.checkoutButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.checkoutAddAddress {
+    display: inline-block;
+}
+
+.checkoutOrder .checkoutTotals {
+    margin-top: 20px;
+}
