@@ -36,7 +36,8 @@ function kiemTraThongTin(profile: ProfileData) {
 }
 
 function Profile() {
-    const [avatar, setAvatar] = useState("")
+    const [avatarMoi, setAvatarMoi] = useState<{ file: File; url: string } | null>(null)
+    const [avatarError, setAvatarError] = useState("")
     const [profile, setProfile] = useState<ProfileData | null>(null)
     const [draft, setDraft] = useState<ProfileData | null>(null)
     const [loading, setLoading] = useState(true)
@@ -50,6 +51,7 @@ function Profile() {
     const [addressError, setAddressError] = useState("")
     const isEditing = draft !== null
     const thongTin = draft ?? profile
+    const avatar = avatarMoi?.url ?? thongTin?.avatar
 
     useEffect(() => {
         let active = true
@@ -98,9 +100,9 @@ function Profile() {
 
     useEffect(() => {
         return () => {
-            if (avatar) URL.revokeObjectURL(avatar)
+            if (avatarMoi) URL.revokeObjectURL(avatarMoi.url)
         }
-    }, [avatar])
+    }, [avatarMoi])
 
     function handleEdit() {
         setDraft(profile)
@@ -110,7 +112,8 @@ function Profile() {
 
     function handleCancel() {
         setDraft(null)
-        setAvatar("")
+        setAvatarMoi(null)
+        setAvatarError("")
         setSaveError("")
     }
 
@@ -125,18 +128,20 @@ function Profile() {
         if (!image) return
 
         if (!image.type.startsWith("image/") || image.size > 5 * 1024 * 1024) {
-            setSaveError("Vui lòng chọn ảnh có dung lượng tối đa 5 MB")
+            setAvatarMoi(null)
+            setAvatarError("Vui lòng chọn ảnh có dung lượng tối đa 5 MB")
             event.currentTarget.value = ""
             return
         }
 
-        setAvatar(URL.createObjectURL(image))
+        setAvatarMoi({ file: image, url: URL.createObjectURL(image) })
+        setAvatarError("")
         setSaveError("")
     }
 
     async function handleSave(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
-        if (!draft || saving) return
+        if (!draft || saving || avatarError) return
 
         const loi = kiemTraThongTin(draft)
         setSaveError(loi)
@@ -144,10 +149,10 @@ function Profile() {
 
         setSaving(true)
         try {
-            const data = await saveProfile(draft)
+            const data = await saveProfile(draft, avatarMoi?.file)
             setProfile(data)
             setDraft(null)
-            setAvatar("")
+            setAvatarMoi(null)
             setSaveMessage("Đã lưu thông tin cá nhân")
         } catch (error) {
             setSaveError(error instanceof Error ? error.message : "Không thể lưu thông tin cá nhân")
@@ -255,7 +260,7 @@ function Profile() {
                                 </div>
                             </div>
 
-                            {saveError && <p className="profileSaveError" role="alert">{saveError}</p>}
+                            {(avatarError || saveError) && <p className="profileSaveError" role="alert">{avatarError || saveError}</p>}
                             {saveMessage && <p className="profileSaveMessage" role="status">{saveMessage}</p>}
 
                             <div className="profileActions">
@@ -264,7 +269,7 @@ function Profile() {
                                         <button type="button" className="profileCancelButton" onClick={handleCancel} disabled={saving}>
                                             Hủy
                                         </button>
-                                        <button type="submit" className="profileEditButton" disabled={saving}>
+                                        <button type="submit" className="profileEditButton" disabled={saving || !!avatarError}>
                                             {saving ? "Đang lưu..." : "Lưu"}
                                         </button>
                                     </>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {Link, useSearchParams} from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
+import Pagination from "../../components/common/Pagination";
 import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
 import "../Products/Products.css";
@@ -57,28 +58,7 @@ function SearchResults() {
                             </div>
                         )}
 
-                        {totalPages > 1 && (
-                            <nav className="products-pagination" aria-label="Phân trang kết quả">
-                                <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>
-                                    Trước
-                                </button>
-
-                                {Array.from({ length: totalPages }, (_, index) => {
-                                    const pageNumber = index + 1;
-
-                                    return (
-                                        <button key={pageNumber} type="button" className={currentPage === pageNumber ? "is-active" : undefined} aria-current={currentPage === pageNumber ? "page" : undefined} onClick={() => setPage(pageNumber)}>
-                                            {pageNumber}
-                                        </button>
-                                    );
-                                })}
-
-                                <button type="button" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}
-                                >
-                                    Sau
-                                </button>
-                            </nav>
-                        )}
+                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} label="Phân trang kết quả" />
                     </>
                 )}
             </div>

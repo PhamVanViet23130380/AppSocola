@@ -75,7 +75,7 @@ function CloudinaryMigration() {
     return (
         <main className="cloud-migration">
             <h1>Chuyển ảnh nội dung website lên Cloudinary</h1>
-            <p>Công cụ tạm thời. Không upload lại 28 ảnh sản phẩm.</p>
+            <p>Công cụ tạm thời.</p>
             <div className="cloud-migration-actions">
                 <button disabled={running} onClick={() => void sync()}>Đồng bộ ảnh tin tức và đơn hàng</button>
                 <button disabled={running || !pending.some(allowed)} onClick={() => void migrate(pending.filter(allowed).slice(0, 1))}>Upload thử 1 ảnh</button>
