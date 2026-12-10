@@ -172,3 +172,23 @@
 .orderCancelButton:disabled {
     opacity: 0.55;
 }
+
+.orderPrimaryButton {
+    padding: 8px 16px;
+    border: 1px solid #713b28;
+    border-radius: 6px;
+    background-color: #713b28;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.orderPrimaryButton:hover:not(:disabled) {
+    background-color: #59301f;
+}
+
+.orderPrimaryButton:disabled,
+.orderDetailsLink:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

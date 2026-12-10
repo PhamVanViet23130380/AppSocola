@@ -30,6 +30,7 @@ export type Order = {
     paymentStatus: string
     note: string
     stockDeducted?: boolean
+    receivedAt?: string
 }
 
 function currentOrderUser() {
@@ -92,4 +93,23 @@ export async function createOrderWithStock(order: Omit<Order, "id">): Promise<Or
         }
         throw err
     }
+}
+
+export function canConfirmReceived(order: Order) {
+    return order.status === "Đang giao" && order.paymentMethod === "Thanh toán khi nhận hàng (COD)"
+}
+
+export async function confirmMyOrderReceived(id: number): Promise<Order> {
+    const order = await getMyOrder(id)
+    if (!canConfirmReceived(order)) throw new Error("Chỉ xác nhận nhận hàng đối với đơn COD đang giao.")
+    if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
+    return apiRequest<Order>(`/orders/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Đã giao", paymentStatus: "Đã thanh toán", receivedAt: new Date().toISOString() })
+    })
+}
+
+export function canBuyAgain(order: Order) {
+    return order.status === "Đã giao" || order.status === "Đã hủy"
 }
