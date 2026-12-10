@@ -1,3 +1,4 @@
+import { useSupabase } from "../../api/supabase";
 import { useEffect, useRef, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 import { useDispatch } from "react-redux"
@@ -21,7 +22,7 @@ function Checkout() {
     const submitting = useRef(false)
     const [saving, setSaving] = useState(false)
     const [submitError, setSubmitError] = useState("")
-    const selection = location.state as { userId?: number; cartItemIds?: number[] } | null
+    const selection = location.state as { userId?: number | string; cartItemIds?: number[] } | null
     const idsKey = selection?.userId === userId && Array.isArray(selection?.cartItemIds)
         ? selection.cartItemIds.filter(Number.isInteger).join(",") : ""
     const [items, setItems] = useState<CartItem[]>([])
@@ -149,9 +150,9 @@ function Checkout() {
                 paymentMethod: "Thanh toán khi nhận hàng (COD)",
                 paymentStatus: "Chưa thanh toán",
                 note: note.trim()
-            })
+            }, latestItems.map(item => item.id), address.id)
             let cartWarning = ""
-            for (const item of latestItems) {
+            for (const item of useSupabase ? [] : latestItems) {
                 try {
                     if (layCurrentUser()?.id !== userId) throw new Error("Tài khoản đã thay đổi.")
                     await deleteCartItem(item.id)

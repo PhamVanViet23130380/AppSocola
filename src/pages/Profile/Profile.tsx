@@ -1,3 +1,4 @@
+import { useSupabase } from "../../api/supabase";
 import "./Profile.css"
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react"
 import { Link } from "react-router"
@@ -235,7 +236,7 @@ function Profile() {
                                     {isEditing ? (
                                         <label className="profileLabel" htmlFor="profileEmail">Email</label>
                                     ) : (<span className="profileLabel">Email</span>)}
-                                    {isEditing ? (<input className="profileInput" id="profileEmail" type="email" name="email" value={thongTin.email} onChange={handleChange} disabled={saving} />) : (<p>{thongTin.email}</p>)}
+                                    {isEditing ? (<input className="profileInput" id="profileEmail" type="email" name="email" value={thongTin.email} onChange={handleChange} disabled={saving || useSupabase} />) : (<p>{thongTin.email}</p>)}
                                 </div>
                                 <div className="profileField">
                                     <span className="profileLabel">Giới tính</span>

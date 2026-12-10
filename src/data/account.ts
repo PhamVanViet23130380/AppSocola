@@ -1,3 +1,4 @@
+import { getSupabase, useSupabase } from "../api/supabase";
 import { API_BASE_URL, apiFetch } from "../api/apiConfig";
 import { capNhatPhienLogin, layCurrentUser, type User } from "./users";
 
@@ -45,7 +46,7 @@ export async function getProfile(): Promise<ProfileData> {
 
     let user: User;
     try {
-        const response = await apiFetch(`${API_BASE_URL}/users/${encodeURIComponent(currentUser.id)}`);
+        const response = await apiFetch(`${API_BASE_URL}/${useSupabase ? "profiles" : "users"}/${encodeURIComponent(currentUser.id)}`);
         if (!response.ok) {
             throw new Error();
         }
@@ -58,7 +59,7 @@ export async function getProfile(): Promise<ProfileData> {
         throw new Error("Vui lòng thử lại");
     }
 
-    return layThongTinProfile(user);
+    return layThongTinProfile(useSupabase ? { ...user, email: currentUser.email } : user);
 }
 
 export async function saveProfile(profile: ProfileData, avatarFile?: File): Promise<ProfileData> {
@@ -74,6 +75,17 @@ export async function saveProfile(profile: ProfileData, avatarFile?: File): Prom
         gender: profile.gender,
         birthday: profile.birthday,
     };
+
+    if (useSupabase) {
+        if (thongTinMoi.email !== currentUser.email.toLowerCase()) throw new Error("Chưa hỗ trợ đổi email đăng nhập.");
+        if (avatarFile && avatarFile.size > 2 * 1024 * 1024) throw new Error("Ảnh đại diện tối đa 2 MB.");
+        const avatar = avatarFile ? await docAnhDaiDien(avatarFile) : undefined;
+        const { fullName, phone, gender, birthday } = thongTinMoi;
+        const { data, error } = await getSupabase().from("profiles").update({ fullName, phone, gender, birthday: birthday || "", ...(avatar ? { avatar } : {}) }).eq("id", currentUser.id).select().single();
+        if (error) throw new Error(error.message);
+        capNhatPhienLogin({ ...currentUser, fullName });
+        return layThongTinProfile({ ...data, email: currentUser.email } as User);
+    }
 
     let users: User[];
     try {
@@ -120,6 +132,15 @@ export async function changePassword(
         throw new Error("Vui lòng đăng nhập để đổi mật khẩu");
     }
 
+    if (useSupabase) {
+        if (newPassword.length < 8) throw new Error("Mật khẩu mới phải có ít nhất 8 ký tự.");
+        const auth = getSupabase().auth;
+        const { error: loginError } = await auth.signInWithPassword({ email: currentUser.email, password: currentPassword });
+        if (loginError) throw new Error("Mật khẩu hiện tại không đúng hoặc không thể xác thực.");
+        const { error } = await auth.updateUser({ password: newPassword });
+        if (error) throw new Error(error.message);
+        return;
+    }
     const userUrl = `${API_BASE_URL}/users/${encodeURIComponent(currentUser.id)}`;
     const userResponse = await apiFetch(userUrl);
 
@@ -151,7 +172,7 @@ export async function changePassword(
 
 export interface AddressEntry {
     id: number;
-    userId: number;
+    userId: number | string;
     receiverName: string;
     receiverPhone: string;
     province: string;
@@ -176,7 +197,7 @@ function currentUserId() {
     return user.id;
 }
 
-function checkAddressUser(userId: number) {
+function checkAddressUser(userId: number | string) {
     if (layCurrentUser()?.id !== userId) {
         throw new Error("Phiên đăng nhập đã thay đổi. Vui lòng thử lại");
     }
@@ -188,7 +209,7 @@ async function addressRequest(path: string, errorMessage: string, options?: Requ
     return response;
 }
 
-async function getUserAddresses(userId: number): Promise<AddressEntry[]> {
+async function getUserAddresses(userId: number | string): Promise<AddressEntry[]> {
     checkAddressUser(userId);
     const response = await addressRequest(`?userId=${encodeURIComponent(userId)}`, "Không tải được danh sách địa chỉ");
     const addresses: AddressEntry[] = await response.json();
@@ -200,7 +221,7 @@ export async function getAddresses() {
     return getUserAddresses(currentUserId());
 }
 
-async function getOwnedAddress(id: number, userId: number): Promise<AddressEntry> {
+async function getOwnedAddress(id: number, userId: number | string): Promise<AddressEntry> {
     checkAddressUser(userId);
     const response = await addressRequest(`/${encodeURIComponent(id)}`, "Không tải được địa chỉ");
     const address: AddressEntry = await response.json();
@@ -215,7 +236,7 @@ export async function getAddress(id: number) {
     return getOwnedAddress(id, currentUserId());
 }
 
-async function patchAddress(id: number, data: Partial<AddressInput>, userId: number): Promise<AddressEntry> {
+async function patchAddress(id: number, data: Partial<AddressInput>, userId: number | string): Promise<AddressEntry> {
     checkAddressUser(userId);
     const response = await addressRequest(`/${encodeURIComponent(id)}`, "Không cập nhật được địa chỉ", {
         method: "PATCH",
@@ -225,7 +246,7 @@ async function patchAddress(id: number, data: Partial<AddressInput>, userId: num
     return response.json();
 }
 
-async function restoreDefaults(changed: AddressEntry[], userId: number) {
+async function restoreDefaults(changed: AddressEntry[], userId: number | string) {
     for (const address of changed) {
         if (layCurrentUser()?.id !== userId) return;
 
@@ -236,7 +257,7 @@ async function restoreDefaults(changed: AddressEntry[], userId: number) {
     }
 }
 
-async function changeDefault(addresses: AddressEntry[], id: number, userId: number) {
+async function changeDefault(addresses: AddressEntry[], id: number, userId: number | string) {
     const selected = addresses.find((address) => String(address.id) === String(id));
     if (!selected) throw new Error("Không tìm thấy địa chỉ của bạn");
 

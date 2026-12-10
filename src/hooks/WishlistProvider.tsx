@@ -35,7 +35,7 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
 }
 
 function AccountWishlist({userId, children,}: {
-    userId: number | null;
+    userId: number | string | null;
     children: ReactNode;
 }) {
     const [items, setItems] = useState<WishlistItem[] | null>(null);

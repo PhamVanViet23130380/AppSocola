@@ -1,3 +1,4 @@
+import { callRpc, useSupabase } from "../api/supabase";
 import { createOrder } from "../api/orderApi"
 import { changeOrderStock } from "./stock"
 import { apiRequest } from "../api/apiConfig"
@@ -13,7 +14,7 @@ export type OrderItem = {
 
 export type Order = {
     id: number
-    userId: number
+    userId: number | string
     date: string
     status: string
     items: OrderItem[]
@@ -56,6 +57,11 @@ export async function getMyOrder(id: string | number): Promise<Order> {
 }
 
 export async function cancelMyOrder(id: number): Promise<Order> {
+    if (useSupabase) {
+        const order = await callRpc<Order>("chocoluxe_cancel", { order_id: id });
+        window.dispatchEvent(new Event("stock-change"));
+        return order;
+    }
     const order = await getMyOrder(id)
     if (order.status !== "Chờ xác nhận") throw new Error("Chỉ được hủy đơn đang chờ xác nhận.")
     if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
@@ -79,7 +85,13 @@ export async function cancelMyOrder(id: number): Promise<Order> {
     }
 }
 
-export async function createOrderWithStock(order: Omit<Order, "id">): Promise<Order> {
+export async function createOrderWithStock(order: Omit<Order, "id">, cartIds?: number[], addressId?: number): Promise<Order> {
+    if (useSupabase) {
+        if (!cartIds?.length || !addressId) throw new Error("Thiếu giỏ hàng hoặc địa chỉ.");
+        const result = await callRpc<Order>("chocoluxe_checkout", { cart_ids: cartIds, address_id: addressId, voucher_code: order.voucherCode || "", order_note: order.note, expected_total: order.total });
+        window.dispatchEvent(new Event("stock-change"));
+        return result;
+    }
     if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
     await changeOrderStock(order.items, -1)
     try {
@@ -100,6 +112,7 @@ export function canConfirmReceived(order: Order) {
 }
 
 export async function confirmMyOrderReceived(id: number): Promise<Order> {
+    if (useSupabase) return callRpc<Order>("chocoluxe_receive", { order_id: id });
     const order = await getMyOrder(id)
     if (!canConfirmReceived(order)) throw new Error("Chỉ xác nhận nhận hàng đối với đơn COD đang giao.")
     if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")

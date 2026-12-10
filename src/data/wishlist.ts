@@ -2,15 +2,15 @@ import { apiRequest } from "../api/apiConfig";
 
 export type WishlistItem = {
     id: number;
-    userId: number;
+    userId: number | string;
     productId: number;
 };
 
-export function getWishlist(userId: number) {
+export function getWishlist(userId: number | string) {
     return apiRequest<WishlistItem[]>(`/wishlist?userId=${userId}`);
 }
 
-export function addWishlistItem(userId: number, productId: number) {
+export function addWishlistItem(userId: number | string, productId: number) {
     return apiRequest<WishlistItem>("/wishlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
