@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 import OrderDetail from "./OrderDetail"
-import ConfirmModal from "../../components/common/ConfirmModal"
-import NoticeModal from "../../components/common/NoticeModal"
-import { cancelMyOrder, getMyOrders, type Order } from "../../data/orders"
+import OrderActions from "./OrderActions"
+import { getMyOrders, type Order } from "../../data/orders"
 import { logout } from "../../data/users"
 import "./Profile.css"
 import "./Orders.css"
@@ -57,9 +56,6 @@ function OrdersList() {
     const [data, setData] = useState<Order[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
-    const [cancelId, setCancelId] = useState<number | null>(null)
-    const [notice, setNotice] = useState<{ title: string; message: string; type: "success" | "error" } | null>(null)
-    const [cancelling, setCancelling] = useState<number | null>(null)
     const [reload, setReload] = useState(0)
 
     useEffect(() => {
@@ -73,22 +69,6 @@ function OrdersList() {
         })
         return () => { active = false }
     }, [reload])
-
-    async function handleCancel() {
-        if (cancelId === null || cancelling !== null) return
-        const id = cancelId
-        setCancelling(id)
-        try {
-            const updated = await cancelMyOrder(id)
-            setData(orders => orders.map(order => order.id === id ? updated : order))
-            setNotice({ title: "Hủy đơn thành công", message: `Đơn hàng #${id} đã được hủy.`, type: "success" })
-        } catch (err) {
-            setNotice({ title: "Không thể hủy đơn", message: err instanceof Error ? err.message : "Vui lòng thử lại.", type: "error" })
-        } finally {
-            setCancelling(null)
-            setCancelId(null)
-        }
-    }
 
     const orders = data.slice().sort((first, second) => second.id - first.id)
     const locOrders = selectedStatus === "Tất cả" ? orders : orders.filter((order) => order.status === selectedStatus)
@@ -132,6 +112,7 @@ function OrdersList() {
                                     <div><strong>{item.productName}</strong><p>Số lượng: {item.quantity}</p></div>
                                 </div>)}
 
+                                <p className="orderDate">Thanh toán: {order.paymentStatus}</p>
                                 <div className="orderTotal">
                                     <span>Tổng tiền</span>
                                     <strong>{total.toLocaleString("vi-VN")} đ</strong>
@@ -139,7 +120,7 @@ function OrdersList() {
 
                                 <div className="orderCardActions">
                                     <Link to={`/profile/orders/${order.id}`} className="orderDetailsLink">Xem chi tiết</Link>
-                                    {order.status === "Chờ xác nhận" && <button type="button" className="orderCancelButton" disabled={cancelling !== null} onClick={() => setCancelId(order.id)}>{cancelling === order.id ? "Đang hủy..." : "Hủy đơn"}</button>}
+                                    <OrderActions order={order} onUpdated={updated => { setData(orders => orders.map(item => item.id === updated.id ? updated : item)); if (selectedStatus !== "Tất cả") setSelectedStatus(updated.status) }} />
                                 </div>
                             </article>
                         )
@@ -147,24 +128,6 @@ function OrdersList() {
                 </>
             )}
 
-            <ConfirmModal
-                open={cancelId !== null}
-                title="Xác nhận hủy đơn"
-                message={`Bạn có chắc muốn hủy đơn hàng #${cancelId ?? ""}?`}
-                confirmText="Hủy đơn"
-                cancelText="Quay lại"
-                onConfirm={handleCancel}
-                onCancel={() => { if (cancelling === null) setCancelId(null) }}
-                danger
-                loading={cancelling !== null}
-            />
-            <NoticeModal
-                open={notice !== null}
-                title={notice?.title ?? ""}
-                message={notice?.message ?? ""}
-                type={notice?.type ?? "info"}
-                onClose={() => setNotice(null)}
-            />
         </>
     )
 }

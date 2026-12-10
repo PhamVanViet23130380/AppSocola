@@ -1,9 +1,10 @@
 import { useState } from "react"
-import { Link } from "react-router"
-import ConfirmModal from "../../components/common/ConfirmModal"
+import { Link, useNavigate } from "react-router"
+import OrderActions from "./OrderActions"
+import { getProductById } from "../../api/productApi"
 import NoticeModal from "../../components/common/NoticeModal"
 import useAPI from "../../hooks/useAPI"
-import { cancelMyOrder, type Order } from "../../data/orders"
+import { type Order } from "../../data/orders"
 import { layCurrentUser } from "../../data/users"
 import { API_BASE_URL } from "../../api/apiConfig"
 import "./OrderDetail.css"
@@ -16,8 +17,8 @@ function OrderDetail({ id }: { id: string }) {
     const { data, loading, error } = useAPI<Order>(`${API_BASE_URL}/orders/${encodeURIComponent(id)}`)
     const userId = layCurrentUser()?.id
     const [updatedOrder, setUpdatedOrder] = useState<Order | null>(null)
-    const [cancelling, setCancelling] = useState(false)
-    const [showCancelModal, setShowCancelModal] = useState(false)
+    const navigate = useNavigate()
+    const [openingReview, setOpeningReview] = useState(false)
     const [notice, setNotice] = useState<{ title: string; message: string; type: "success" | "error" } | null>(null)
     const currentOrder = updatedOrder ?? data
     const order = userId !== undefined && currentOrder?.userId === userId && Array.isArray(currentOrder.items) ? currentOrder : null
@@ -26,18 +27,16 @@ function OrderDetail({ id }: { id: string }) {
     const highlightShipping = order?.status === "Đang giao" || highlightDelivered
     const highlightConfirmation = order?.status === "Chờ xác nhận" || highlightShipping
 
-    async function handleCancel() {
-        if (!order || order.status !== "Chờ xác nhận" || cancelling) return
-        setCancelling(true)
+    async function openReview(productId: number) {
+        if (openingReview) return
+        setOpeningReview(true)
         try {
-            const updated = await cancelMyOrder(order.id)
-            setUpdatedOrder(updated)
-            setNotice({ title: "Hủy đơn thành công", message: `Đơn hàng #${order.id} đã được hủy.`, type: "success" })
-        } catch (err) {
-            setNotice({ title: "Không thể hủy đơn", message: err instanceof Error ? err.message : "Vui lòng thử lại.", type: "error" })
+            const product = await getProductById(productId)
+            navigate(`/san-pham/${product.slug}?review=1#product-reviews`)
+        } catch {
+            setNotice({ title: "Không thể mở sản phẩm", message: "Sản phẩm không còn tồn tại hoặc API đang lỗi.", type: "error" })
         } finally {
-            setCancelling(false)
-            setShowCancelModal(false)
+            setOpeningReview(false)
         }
     }
 
@@ -106,6 +105,7 @@ function OrderDetail({ id }: { id: string }) {
                                     <dt>Ngày đặt</dt>
                                     <dd>{order.date}</dd>
                                 </div>
+                                {order.receivedAt && <div className="orderInfoRow"><dt>Ngày nhận</dt><dd>{new Date(order.receivedAt).toLocaleString("vi-VN")}</dd></div>}
                                 <div className="orderInfoRow">
                                     <dt>Trạng thái đơn</dt>
                                     <dd>{order.status}</dd>
@@ -120,6 +120,7 @@ function OrderDetail({ id }: { id: string }) {
                             <img src={item.productImage} alt={item.productName} />
                             <div className="orderProductName"><strong>{item.productName}</strong><p>Số lượng: {item.quantity}</p></div>
                             <strong>{formatPrice(item.unitPrice * item.quantity)}</strong>
+                            {order.status === "Đã giao" && <button className="orderDetailsLink" type="button" disabled={openingReview} onClick={() => openReview(item.productId)}>Đánh giá</button>}
                         </div>)}
                     </section>
 
@@ -139,27 +140,12 @@ function OrderDetail({ id }: { id: string }) {
                         </div>
                     </section>
 
-                    {order.status === "Chờ xác nhận" && (
-                        <div className="orderCardActions">
-                            <button type="button" className="orderCancelButton" disabled={cancelling} onClick={() => setShowCancelModal(true)}>
-                                {cancelling ? "Đang hủy..." : "Hủy đơn hàng"}
-                            </button>
-                        </div>
-                    )}
+                    <div className="orderCardActions">
+                        <OrderActions order={order} onUpdated={setUpdatedOrder} />
+                    </div>
                 </>
             )}
 
-            <ConfirmModal
-                open={showCancelModal && order?.status === "Chờ xác nhận"}
-                title="Xác nhận hủy đơn"
-                message={`Bạn có chắc muốn hủy đơn hàng #${order?.id ?? ""}?`}
-                confirmText="Hủy đơn"
-                cancelText="Quay lại"
-                onConfirm={handleCancel}
-                onCancel={() => { if (!cancelling) setShowCancelModal(false) }}
-                danger
-                loading={cancelling}
-            />
             <NoticeModal
                 open={notice !== null}
                 title={notice?.title ?? ""}

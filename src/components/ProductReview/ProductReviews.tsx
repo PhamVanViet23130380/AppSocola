@@ -1,24 +1,24 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { useSearchParams } from "react-router";
+import { createProductReview, checkReviewPermission, type Review } from "../../data/reviews";
+import { API_BASE_URL } from "../../api/apiConfig";
 import { layCurrentUser } from "../../data/users";
 import useAPI from "../../hooks/useAPI";
 import "./ProductReviews.css";
 
-const REVIEWS_URL = "http://localhost:3000/reviews";
+const REVIEWS_URL = `${API_BASE_URL}/reviews`;
 
 type ProductReviewsProps = {
     productId: number;
     productName: string;
 };
 
-type Review = {
-    id: number;
-    userName: string;
-    rating: number;
-    content: string;
-};
-
 function ProductReviews({ productId, productName }: ProductReviewsProps) {
+    const [params] = useSearchParams();
+    const fromOrder = params.get("review") === "1";
+    const sectionRef = useRef<HTMLElement>(null);
     const [showForm, setShowForm] = useState(false);
+    const [checking, setChecking] = useState(fromOrder);
     const [rating, setRating] = useState(0);
     const [content, setContent] = useState("");
     const [error, setError] = useState("");
@@ -28,7 +28,39 @@ function ProductReviews({ productId, productName }: ProductReviewsProps) {
     const { data, loading, error: loadError } = useAPI<Review[]>(
         `${REVIEWS_URL}?productId=${productId}&_sort=id&_order=desc`
     );
-    const reviews = [...newReviews, ...(data ?? [])];
+    const reviews = [...newReviews, ...(data ?? []).filter(review => !newReviews.some(saved => saved.id === review.id))];
+
+    useEffect(() => {
+        if (!fromOrder) return;
+        let active = true;
+        sectionRef.current?.scrollIntoView({ block: "start" });
+        checkReviewPermission(productId).then(() => {
+            if (active) setShowForm(true);
+        }).catch(err => {
+            if (active) setError(err instanceof Error ? err.message : "Không thể kiểm tra quyền đánh giá.");
+        }).finally(() => {
+            if (active) setChecking(false);
+        });
+        return () => { active = false; };
+    }, [fromOrder, productId]);
+
+    async function toggleForm() {
+        if (showForm) {
+            setShowForm(false);
+            setError("");
+            return;
+        }
+        setChecking(true);
+        setError("");
+        try {
+            await checkReviewPermission(productId);
+            setShowForm(true);
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "Không thể kiểm tra quyền đánh giá.");
+        } finally {
+            setChecking(false);
+        }
+    }
 
     const ratingLabels = [
         "Rất không hài lòng",
@@ -64,35 +96,20 @@ function ProductReviews({ productId, productName }: ProductReviewsProps) {
         setIsSubmitting(true);
 
         try {
-            const response = await fetch(REVIEWS_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    productId,
-                    userId: currentUser.id,
-                    userName: currentUser.fullName,
-                    rating,
-                    content: reviewContent,
-                    createdAt: new Date().toISOString(),
-                }),
-            });
-
-            if (!response.ok) throw new Error();
-
-            const savedReview: Review = await response.json();
+            const savedReview = await createProductReview(productId, rating, reviewContent);
             setNewReviews((previous) => [savedReview, ...previous]);
             setRating(0);
             setContent("");
             setShowForm(false);
-        } catch {
-            setError("Chưa lưu được đánh giá. Bạn thử lại nhé.");
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "Chưa lưu được đánh giá. Bạn thử lại nhé.");
         } finally {
             setIsSubmitting(false);
         }
     }
 
     return (
-        <section className="product-reviews">
+        <section className="product-reviews" id="product-reviews" ref={sectionRef}>
             <h2 className="product-reviews-title">
                 Đánh giá và bình luận
             </h2>
@@ -112,13 +129,15 @@ function ProductReviews({ productId, productName }: ProductReviewsProps) {
 
                     </div>
 
-                    <button type="button" className="product-reviews-write-button" aria-expanded={showForm} onClick={() => setShowForm(!showForm)} aria-controls="product-review-form">
+                    <button type="button" className="product-reviews-write-button" aria-expanded={showForm} onClick={toggleForm} disabled={checking || isSubmitting} aria-controls="product-review-form">
                         {showForm ? "Đóng form đánh giá" : "Viết đánh giá"}
                     </button>
                 </div>
 
+                {!showForm && error && <p className="product-review-error" role="alert">{error}</p>}
+
                 {showForm && (
-                    <form className="product-review-form" onSubmit={handleSubmit}>
+                    <form id="product-review-form" className="product-review-form" onSubmit={handleSubmit}>
                         <h3>Đánh giá {productName}</h3>
 
                         {error && (
