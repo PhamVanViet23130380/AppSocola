@@ -26,8 +26,8 @@ function Header() {
 
     const navigate = useNavigate()
 
-    function xulyLogout() {
-        logout()
+    async function xulyLogout() {
+        await logout()
         navigate("/", { replace: true })
     }
 

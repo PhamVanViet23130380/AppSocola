@@ -45,7 +45,7 @@ function Login() {
         setIsLoading(true);
 
         try {
-            const result = await login(email, matKhau);
+            const result = await login(email, matKhau, ghiNhoLogin);
             if (!result.success) {
                 setError(result.message);
                 return;

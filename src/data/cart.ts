@@ -9,7 +9,7 @@ export const MAX_CART_QUANTITY = 99;
 
 export type CartItem = {
     id: number;
-    userId: number;
+    userId: number | string;
     productId: number;
     name: string;
     slug: string;
@@ -26,7 +26,7 @@ function currentCartUserId() {
     return user.id;
 }
 
-function checkCartUser(userId: number) {
+function checkCartUser(userId: number | string) {
     if (layCurrentUser()?.id !== userId) {
         throw new Error("Tài khoản đã thay đổi. Vui lòng thử lại.");
     }
@@ -46,17 +46,17 @@ async function cartRequest<T>(path: string, message: string, options?: RequestIn
     }
 }
 
-export async function getCartItems(userId: number) {
+export async function getCartItems(userId: number | string) {
     checkCartUser(userId);
     const items = await cartRequest<CartItem[]>(
         `?userId=${encodeURIComponent(userId)}`,
-        "Không thể tải giỏ hàng. Hãy kiểm tra JSON Server."
+        "Không thể tải giỏ hàng. Vui lòng kiểm tra kết nối API."
     );
     checkCartUser(userId);
     return items.filter((item) => item.userId === userId);
 }
 
-async function getOwnedItem(id: number, userId: number) {
+async function getOwnedItem(id: number, userId: number | string) {
     checkCartUser(userId);
     const item = await cartRequest<CartItem>(`/${id}`, "Không thể tải sản phẩm trong giỏ hàng.");
     checkCartUser(userId);
@@ -64,7 +64,7 @@ async function getOwnedItem(id: number, userId: number) {
     return item;
 }
 
-async function patchQuantity(id: number, quantity: number, userId: number) {
+async function patchQuantity(id: number, quantity: number, userId: number | string) {
     checkQuantity(quantity);
     checkCartUser(userId);
     const item = await cartRequest<CartItem>(`/${id}`, "Không thể cập nhật số lượng.", {

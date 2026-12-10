@@ -1,3 +1,4 @@
+import { initializeAuth } from "./data/users";
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -13,12 +14,14 @@ if (!root) {
     throw new Error('Không tìm thấy #root trong index.html')
 }
 
-ReactDOM.createRoot(root).render(
-    <React.StrictMode>
-        <BrowserRouter>
-            <Provider store={store}>
-                <App />
-            </Provider>
-        </BrowserRouter>
-    </React.StrictMode>
-)
+void initializeAuth().then(() => {
+    ReactDOM.createRoot(root).render(
+        <React.StrictMode>
+            <BrowserRouter>
+                <Provider store={store}>
+                    <App />
+                </Provider>
+            </BrowserRouter>
+        </React.StrictMode>
+    )
+});

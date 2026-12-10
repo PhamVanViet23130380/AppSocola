@@ -12,7 +12,7 @@ export function formatAddress(address: AddressEntry) {
     return [address.detailAddress, address.ward, address.district, address.province].filter(Boolean).join(", ")
 }
 
-export async function getCheckoutItems(userId: number, ids: number[]): Promise<CartItem[]> {
+export async function getCheckoutItems(userId: number | string, ids: number[]): Promise<CartItem[]> {
     const uniqueIds = [...new Set(ids)]
     if (uniqueIds.length === 0) throw new Error("Chưa chọn sản phẩm cần thanh toán.")
     const [cart, products] = await Promise.all([getCartItems(userId), getProducts()])

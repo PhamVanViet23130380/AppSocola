@@ -6,7 +6,7 @@ import { layCurrentUser } from "../data/users";
 type CartState = {
     items: CartItem[];
     selectedIds: number[];
-    userId: number | null;
+    userId: number | string | null;
     status: "idle" | "loading" | "ready" | "error";
     saving: boolean;
     error: string;
@@ -26,7 +26,7 @@ const initialState: CartState = {
 type CartRoot = { cart: CartState };
 type CartThunkConfig = { state: CartRoot };
 
-export const loadCart = createAsyncThunk<CartItem[], number, CartThunkConfig>("cart/load", getCartItems, {
+export const loadCart = createAsyncThunk<CartItem[], number | string, CartThunkConfig>("cart/load", getCartItems, {
     condition(userId, { getState }) {
         const cart = getState().cart;
         return cart.userId === userId && cart.status !== "loading" && !cart.saving;
@@ -62,7 +62,7 @@ export const removeFromCart = createAsyncThunk<number, number, CartThunkConfig>(
 const cartSlice = createSlice({
     name: "cart", initialState,
     reducers: {
-        resetCart(_state, action: PayloadAction<number | null>) {
+        resetCart(_state, action: PayloadAction<number | string | null>) {
             return { ...initialState, userId: action.payload };
         },
         toggleItem(state, action: PayloadAction<number>) {

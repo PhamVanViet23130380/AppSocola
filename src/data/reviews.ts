@@ -1,3 +1,4 @@
+import { getSupabase, useSupabase } from "../api/supabase";
 import { apiRequest } from "../api/apiConfig"
 import { getMyOrders } from "./orders"
 import { layCurrentUser } from "./users"
@@ -5,7 +6,7 @@ import { layCurrentUser } from "./users"
 export type Review = {
     id: number
     productId: number
-    userId: number
+    userId: number | string
     userName: string
     rating: number
     content: string
@@ -30,6 +31,14 @@ export async function createProductReview(productId: number, rating: number, con
     const reviewContent = content.trim()
     if (!reviewContent || reviewContent.length > 1000) throw new Error("Nội dung đánh giá phải từ 1 đến 1000 ký tự.")
     const user = await checkReviewPermission(productId)
+    if (useSupabase) {
+        const { data: profile, error: profileError } = await getSupabase().from("profiles").select("fullName").eq("id", user.id).single();
+        if (profileError || !profile) throw new Error("Không thể tải hồ sơ tài khoản.");
+        if (layCurrentUser()?.id !== user.id) throw new Error("Tài khoản đã thay đổi.");
+        const { data, error } = await getSupabase().from("reviews").insert({ productId, userId: user.id, userName: profile.fullName, rating, content: reviewContent }).select().single();
+        if (error) throw new Error(error.message);
+        return data as Review;
+    }
     return apiRequest<Review>("/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
