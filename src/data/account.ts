@@ -8,6 +8,7 @@ export interface ProfileData {
     phone: string;
     gender: string;
     birthday: string;
+    avatar: string;
 }
 
 function layThongTinProfile(user: User): ProfileData {
@@ -17,7 +18,23 @@ function layThongTinProfile(user: User): ProfileData {
         phone: user.phone ?? "",
         gender: user.gender ?? "",
         birthday: user.birthday ?? "",
+        avatar: user.avatar ?? "",
     };
+}
+
+function docAnhDaiDien(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (typeof reader.result === "string") {
+                resolve(reader.result);
+            } else {
+                reject(new Error("Không thể đọc ảnh đại diện"));
+            }
+        };
+        reader.onerror = () => reject(new Error("Không thể đọc ảnh đại diện"));
+        reader.readAsDataURL(file);
+    });
 }
 
 export async function getProfile(): Promise<ProfileData> {
@@ -44,7 +61,7 @@ export async function getProfile(): Promise<ProfileData> {
     return layThongTinProfile(user);
 }
 
-export async function saveProfile(profile: ProfileData): Promise<ProfileData> {
+export async function saveProfile(profile: ProfileData, avatarFile?: File): Promise<ProfileData> {
     const currentUser = layCurrentUser();
     if (!currentUser) {
         throw new Error("Vui lòng đăng nhập để lưu thông tin cá nhân");
@@ -71,6 +88,7 @@ export async function saveProfile(profile: ProfileData): Promise<ProfileData> {
         throw new Error("Email này đã được tài khoản khác sử dụng");
     }
 
+    const avatar = avatarFile ? await docAnhDaiDien(avatarFile) : undefined;
     if (layCurrentUser()?.id !== currentUser.id) {
         throw new Error("Phiên đăng nhập đã thay đổi. Vui lòng thử lại");
     }
@@ -80,7 +98,7 @@ export async function saveProfile(profile: ProfileData): Promise<ProfileData> {
         const response = await fetch(`${API_URL}/users/${encodeURIComponent(currentUser.id)}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(thongTinMoi),
+            body: JSON.stringify({ ...thongTinMoi, avatar }),
         });
         if (!response.ok) throw new Error();
         user = await response.json();

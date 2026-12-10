@@ -118,6 +118,12 @@
 .products-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 .products-pagination button:focus-visible { outline: 2px solid #a76542; outline-offset: 2px; }
 
+.paginationDots {
+  width: 18px;
+  text-align: center;
+  color: #756258;
+}
+
 .products-count-search{
   margin-bottom: 20px;
 }
