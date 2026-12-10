@@ -9,6 +9,7 @@ export interface User {
     phone?: string;
     gender?: string;
     birthday?: string;
+    avatar?: string;
 }
 
 export interface CurrentUser {
