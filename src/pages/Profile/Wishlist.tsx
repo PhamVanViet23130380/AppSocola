@@ -1,3 +1,4 @@
+import { PRODUCTS_API } from "../../api/productApi";
 import { Link } from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import type { Product } from "../../data/products";
@@ -9,7 +10,7 @@ import { logout } from "../../data/users";
 function Wishlist() {
     const { favoriteIds, wishlistLoading, wishlistError } = useWishlist();
     const { data, loading, error } = useAPI<Product[]>(
-        "http://localhost:3000/products"
+        PRODUCTS_API
     );
 
     const favoriteProducts = (data ?? []).filter((product) =>

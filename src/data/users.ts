@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+import { API_BASE_URL, apiFetch } from "../api/apiConfig";
 const CURRENT_USER_KEY = "chocoluxe-current-user";
 
 export interface User {
@@ -24,7 +24,7 @@ export async function login(email: string, matKhau: string): Promise<LoginResult
     const emailChuanHoa = email.trim().toLowerCase();
 
     try {
-        const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(emailChuanHoa)}`);
+        const response = await apiFetch(`${API_BASE_URL}/users?email=${encodeURIComponent(emailChuanHoa)}`);
         if (!response.ok) {
             throw new Error("Không thể tải tài khoản");
         }
@@ -56,8 +56,8 @@ export async function register(
     const normalizedEmail = email.trim().toLowerCase();
 
     try {
-        const check = await fetch(
-            `${API_URL}/users?email=${encodeURIComponent(normalizedEmail)}`
+        const check = await apiFetch(
+            `${API_BASE_URL}/users?email=${encodeURIComponent(normalizedEmail)}`
         );
         if (!check.ok) throw new Error();
 
@@ -66,7 +66,7 @@ export async function register(
             return { success: false, message: "Email này đã được đăng ký." };
         }
 
-        const response = await fetch(`${API_URL}/users`, {
+        const response = await apiFetch(`${API_BASE_URL}/users`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ fullName, email: normalizedEmail, password }),
