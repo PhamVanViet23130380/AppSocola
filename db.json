@@ -25,7 +25,6 @@
       "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739119/chocoluxe/products/hop-qua-12-vien.jpg"
     }
   ],
-
   "products": [
     {
       "id": 1,
@@ -38,7 +37,7 @@
       "weightGrams": 80,
       "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg",
       "description": "GIỚI THIỆU\nSocola đen 70% mang đến vị cacao đậm cùng độ ngọt nhẹ, phù hợp với người yêu thích socola đen nhưng vẫn muốn sự cân bằng giữa ngọt và đắng. Thanh socola 80g thuận tiện để thưởng thức từng chút hoặc chia sẻ cùng người thân.\n\nHƯƠNG VỊ\nVị đắng đặc trưng của cacao xuất hiện trước, tiếp nối bằng vị ngọt nhẹ. Hương vị tập trung vào cacao, phù hợp với người muốn thưởng thức vị socola đen nguyên bản.\n\nGỢI Ý THƯỞNG THỨC\nBẻ thành từng miếng nhỏ và để socola tan chậm trong miệng. Có thể dùng cùng cà phê hoặc trà tùy sở thích.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt. Sau khi mở, bọc kín phần còn lại và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì.",
-      "stock": 47
+      "stock": 45
     },
     {
       "id": 2,
@@ -2906,6 +2905,15 @@
       "content": "Ăn ngon!",
       "createdAt": "2026-12-05T16:20:03.933Z",
       "id": 1
+    },
+    {
+      "productId": 4,
+      "userId": 3,
+      "userName": "Hoàng Lê Huy",
+      "rating": 4,
+      "content": "Khá ngọt!",
+      "createdAt": "2026-12-05T16:20:03.933Z",
+      "id": 1
     }
   ],
   "addresses": [
@@ -2920,6 +2928,18 @@
       "isDefault": true,
       "createdAt": "2026-12-08T11:42:18.870Z",
       "id": 1
+    },
+    {
+      "receiverName": "Hoàng Lê Huy",
+      "receiverPhone": "0329742945",
+      "province": "Bến Tre",
+      "district": "Huyện Chợ Lách",
+      "ward": "Xã Vĩnh Thành",
+      "detailAddress": "Đường Lý Giang đi thẳng.",
+      "userId": 4,
+      "isDefault": true,
+      "createdAt": "2026-12-10T07:50:50.930Z",
+      "id": 2
     }
   ],
   "wishlist": [
@@ -2929,7 +2949,20 @@
       "id": 2
     }
   ],
-  "cartItems": [],
+  "cartItems": [
+    {
+      "userId": 4,
+      "productId": 1,
+      "name": "Socola đen 70%",
+      "slug": "socola-den-70",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg",
+      "price": 116000,
+      "originalPrice": 145000,
+      "weightGrams": 80,
+      "quantity": 1,
+      "id": 1
+    }
+  ],
   "vouchers": [
     {
       "id": 1,

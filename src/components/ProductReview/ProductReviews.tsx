@@ -8,12 +8,21 @@ import "./ProductReviews.css";
 
 const REVIEWS_URL = `${API_BASE_URL}/reviews`;
 
+export type ReviewSummary = {
+    averageRating: number;
+    count: number;
+    loading: boolean;
+    error: string;
+};
+
 type ProductReviewsProps = {
     productId: number;
     productName: string;
+    onSummaryChange: (summary: ReviewSummary) => void;
 };
 
-function ProductReviews({ productId, productName }: ProductReviewsProps) {
+
+function ProductReviews({productId, productName, onSummaryChange,}: ProductReviewsProps) {
     const [params] = useSearchParams();
     const fromOrder = params.get("review") === "1";
     const sectionRef = useRef<HTMLElement>(null);
@@ -70,6 +79,16 @@ function ProductReviews({ productId, productName }: ProductReviewsProps) {
         "Rất hài lòng"
     ];
     const averageRating = reviews.length > 0 ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length : 0;
+
+    const reviewCount = reviews.length;
+
+    useEffect(() => {onSummaryChange({
+            averageRating,
+            count: reviewCount,
+            loading,
+            error: loadError,
+        });
+    }, [onSummaryChange, averageRating, reviewCount, loading, loadError]);
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
