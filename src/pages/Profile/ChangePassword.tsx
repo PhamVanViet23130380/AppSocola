@@ -3,6 +3,7 @@ import "./Profile.css"
 import "./ChangePassword.css"
 import { changePassword } from "../../data/account"
 import {FormEvent, useState} from "react";
+import { logout } from "../../data/users";
 
 function ChangePassword() {
 
@@ -74,7 +75,7 @@ function ChangePassword() {
                         <i className="fa-solid fa-lock" aria-hidden="true"></i>
                         <span>Đổi mật khẩu</span>
                     </Link>
-                    <button className="profileMenuLink profileLogout" type="button">
+                    <button className="profileMenuLink profileLogout" type="button" onClick={logout}>
                         <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                         <span>Đăng xuất</span>
                     </button>
