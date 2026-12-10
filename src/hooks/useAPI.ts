@@ -1,4 +1,4 @@
-import { API_BASE_URL, apiFetch } from "../api/apiConfig";
+import { apiFetch } from "../api/apiConfig";
 import { useEffect, useState } from "react";
 
 function useAPI<T>(url: string) {
@@ -27,8 +27,10 @@ function useAPI<T>(url: string) {
         setData(result);
         setError("");
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setError(API_BASE_URL ? "Không thể kết nối API" : "Chưa cấu hình VITE_API_URL");
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) {
+          setError(err instanceof Error ? err.message : "Không thể kết nối API");
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
