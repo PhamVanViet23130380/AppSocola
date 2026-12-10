@@ -4,6 +4,7 @@ import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
 import useWishlist from "../../hooks/useWishlist";
 import "../Products/Products.css";
+import { logout } from "../../data/users";
 
 function Wishlist() {
     const { favoriteIds, wishlistLoading, wishlistError } = useWishlist();
@@ -40,7 +41,7 @@ function Wishlist() {
                         <i className="fa-solid fa-lock" aria-hidden="true"></i>
                         <span>Đổi mật khẩu</span>
                     </Link>
-                    <button className="profileMenuLink profileLogout" type="button">
+                    <button className="profileMenuLink profileLogout" type="button" onClick={logout}>
                         <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                         <span>Đăng xuất</span>
                     </button>

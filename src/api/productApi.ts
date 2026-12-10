@@ -3,6 +3,15 @@ import { API_BASE_URL, apiRequest } from "./apiConfig";
 
 export const PRODUCTS_API = `${API_BASE_URL}/products`;
 
+export const CATEGORIES_API = `${API_BASE_URL}/categories`;
+
+export type Category = {
+    id: number;
+    slug: string;
+    name: string;
+    image: string;
+};
+
 export function getProductBySlugUrl(slug: string): string {
     return `${PRODUCTS_API}?slug=${encodeURIComponent(slug)}`;
 }

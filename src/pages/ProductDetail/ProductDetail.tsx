@@ -7,7 +7,7 @@ import type { Product } from "../../data/products";
 import useAddToCart from "../../hooks/useAddToCart";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
-import ProductReviews from "../../components/ProductReview/ProductReviews";
+import ProductReviews, {type ReviewSummary,} from "../../components/ProductReview/ProductReviews";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import "./ProductDetail.css"
 import useWishlist from "../../hooks/useWishlist";
@@ -35,6 +35,8 @@ function ProductDetailContent({ slug }: { slug: string }) {
 
     const { addProduct, cartBusy } = useAddToCart();
     const { favoriteIds, toggleFavorite } = useWishlist();
+
+    const [reviewSummary, setReviewSummary] = useState<ReviewSummary | null>(null);
 
     if (loading) {
         return (
@@ -121,11 +123,23 @@ function ProductDetailContent({ slug }: { slug: string }) {
 
 
                     <div className="product-detail-rating">
-                        <span className="product-detail-stars" aria-hidden="true">
-                            ☆☆☆☆☆
-                        </span>
-
-                        <span>Chưa có đánh giá</span>
+                        {!reviewSummary || reviewSummary.loading ? (
+                            <span>Đang tải đánh giá...</span>
+                        ) : reviewSummary.error ? (
+                            <span>Không thể tải đánh giá</span>
+                        ) : reviewSummary.count === 0 ? (
+                            <span>Chưa có đánh giá</span>
+                        ) : (
+                            <>
+                                <span className="product-detail-stars" aria-hidden="true">
+                                    {"★".repeat(Math.round(reviewSummary.averageRating))}
+                                    {"☆".repeat(5 - Math.round(reviewSummary.averageRating))}
+                                </span>
+                                <span>
+                                    {reviewSummary.averageRating.toFixed(1)}/5 · {reviewSummary.count} đánh giá
+                                </span>
+                            </>
+                        )}
                     </div>
 
                     <p className="product-detail-price">
@@ -263,9 +277,9 @@ function ProductDetailContent({ slug }: { slug: string }) {
             </section>
 
             <ProductReviews
-                key={product.id}
                 productId={product.id}
                 productName={product.name}
+                onSummaryChange={setReviewSummary}
             />
 
             <section className="product-detail-recommendations">

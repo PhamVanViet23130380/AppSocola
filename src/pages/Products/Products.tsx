@@ -1,6 +1,6 @@
 import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { productCategories, type Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
 import { getProductPrice } from "../../utils/productPrice";
@@ -11,7 +11,20 @@ import "./Products.css";
 function Products() {
   const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
   const products = data || [];
-  const [category, setCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get("category") ?? "all";
+
+  function setCategory(value: string) {
+    const params = new URLSearchParams(searchParams);
+    if (value === "all") {
+      params.delete("category");
+    } else {
+      params.set("category", value);
+    }
+    setSearchParams(params);
+  }
+
+
   const [priceRange, setPriceRange] = useState("all");
   const [sortBy, setSortBy] = useState("default");
   const [page, setPage] = useState(1);
