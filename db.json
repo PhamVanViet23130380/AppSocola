@@ -1,4 +1,31 @@
 {
+  "categories": [
+    {
+      "id": 1,
+      "slug": "dark",
+      "name": "Socola đen",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg"
+    },
+    {
+      "id": 2,
+      "slug": "milk",
+      "name": "Socola sữa",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-truyen-thong.jpg"
+    },
+    {
+      "id": 3,
+      "slug": "nuts",
+      "name": "Socola hạt",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739116/chocoluxe/products/socola-hanh-nhan.jpg"
+    },
+    {
+      "id": 4,
+      "slug": "gift",
+      "name": "Hộp quà socola",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739119/chocoluxe/products/hop-qua-12-vien.jpg"
+    }
+  ],
+
   "products": [
     {
       "id": 1,

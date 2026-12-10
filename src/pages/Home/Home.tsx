@@ -1,4 +1,4 @@
-import { PRODUCTS_API } from "../../api/productApi";
+import { CATEGORIES_API, PRODUCTS_API, type Category } from "../../api/productApi";
 import {Link} from "react-router";
 import "./Home.css";
 import type { Product } from "../../data/products";
@@ -11,32 +11,12 @@ const bannerHome = websiteImages.homeBanner;
 
 const bestSellerIds = [4, 1, 7, 10, 12];
 
-const categories = [
-    {
-        id: "dark",
-        name: "Socola đen",
-        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg"
-    },
-    {
-        id: "milk",
-        name: "Socola sữa",
-        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-truyen-thong.jpg"
-    },
-    {
-        id: "nuts",
-        name: "Socola hạt",
-        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739116/chocoluxe/products/socola-hanh-nhan.jpg"
-    },
-    {
-        id: "gift",
-        name: "Hộp quà socola",
-        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739119/chocoluxe/products/hop-qua-12-vien.jpg"
-    }
-];
-
 
 function Home() {
     const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
+
+    const {data: categories, loading: categoriesLoading, error: categoriesError,} = useAPI<Category[]>(CATEGORIES_API);
+
     const products = data || [];
     const flashSaleProducts = products.filter((product) => getDiscountPercent(product) > 0).slice(0, 5);
     const newProducts = products.slice(5, 10);
@@ -87,19 +67,21 @@ function Home() {
                 </div>
 
                 <div className="category-grid">
-                    {categories.map((category) => (
-                        <article className="category-card" key={category.id}>
-                            <div className="category-image">
-                                <img
-                                    src={category.image}
-                                    alt={category.name}
-                                />
-                            </div>
-
-                            <h3>{category.name}</h3>
-                            <span>Khám phá danh mục</span>
-                        </article>
-                    ))}
+                    {categoriesLoading ? (
+                        <p>Đang tải danh mục...</p>
+                    ) : categoriesError ? (
+                        <p role="alert">Không thể tải danh mục sản phẩm.</p>
+                    ) : (
+                        (categories ?? []).map((category) => (
+                            <Link key={category.id} to={`/san-pham?category=${encodeURIComponent(category.slug)}`} className="category-card">
+                                <div className="category-image">
+                                    <img src={category.image} alt="" />
+                                </div>
+                                <h3>{category.name}</h3>
+                                <span>Khám phá danh mục</span>
+                            </Link>
+                        ))
+                    )}
                 </div>
 
                 <div className="category-all">
