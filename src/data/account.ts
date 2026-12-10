@@ -1,6 +1,6 @@
+import { API_BASE_URL, apiFetch } from "../api/apiConfig";
 import { capNhatPhienLogin, layCurrentUser, type User } from "./users";
 
-const API_URL = "http://localhost:3000";
 
 export interface ProfileData {
     fullName: string;
@@ -45,7 +45,7 @@ export async function getProfile(): Promise<ProfileData> {
 
     let user: User;
     try {
-        const response = await fetch(`${API_URL}/users/${encodeURIComponent(currentUser.id)}`);
+        const response = await apiFetch(`${API_BASE_URL}/users/${encodeURIComponent(currentUser.id)}`);
         if (!response.ok) {
             throw new Error();
         }
@@ -77,7 +77,7 @@ export async function saveProfile(profile: ProfileData, avatarFile?: File): Prom
 
     let users: User[];
     try {
-        const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(thongTinMoi.email)}`);
+        const response = await apiFetch(`${API_BASE_URL}/users?email=${encodeURIComponent(thongTinMoi.email)}`);
         if (!response.ok) throw new Error();
         users = await response.json();
     } catch {
@@ -95,7 +95,7 @@ export async function saveProfile(profile: ProfileData, avatarFile?: File): Prom
 
     let user: User;
     try {
-        const response = await fetch(`${API_URL}/users/${encodeURIComponent(currentUser.id)}`, {
+        const response = await apiFetch(`${API_BASE_URL}/users/${encodeURIComponent(currentUser.id)}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ ...thongTinMoi, avatar }),
@@ -120,8 +120,8 @@ export async function changePassword(
         throw new Error("Vui lòng đăng nhập để đổi mật khẩu");
     }
 
-    const userUrl = `${API_URL}/users/${encodeURIComponent(currentUser.id)}`;
-    const userResponse = await fetch(userUrl);
+    const userUrl = `${API_BASE_URL}/users/${encodeURIComponent(currentUser.id)}`;
+    const userResponse = await apiFetch(userUrl);
 
     if (!userResponse.ok) {
         throw new Error("Không thể tải thông tin tài khoản.");
@@ -137,7 +137,7 @@ export async function changePassword(
         throw new Error("Phiên đăng nhập đã thay đổi. Vui lòng thử lại.");
     }
 
-    const updateResponse = await fetch(userUrl, {
+    const updateResponse = await apiFetch(userUrl, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: newPassword }),
@@ -183,7 +183,7 @@ function checkAddressUser(userId: number) {
 }
 
 async function addressRequest(path: string, errorMessage: string, options?: RequestInit) {
-    const response = await fetch(`${API_URL}/addresses${path}`, options).catch(() => null);
+    const response = await apiFetch(`${API_BASE_URL}/addresses${path}`, options).catch(() => null);
     if (!response?.ok) throw new Error(errorMessage);
     return response;
 }

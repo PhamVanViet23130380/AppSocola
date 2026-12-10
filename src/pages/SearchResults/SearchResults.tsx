@@ -1,3 +1,4 @@
+import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
 import {Link, useSearchParams} from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
@@ -12,7 +13,7 @@ function SearchResults() {
     const [searchParams] = useSearchParams();
     const keyword = searchParams.get("search")?.trim() ?? "";
     const [page, setPage] = useState(1);
-    const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products");
+    const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
 
     const searchTerm = keyword.toLowerCase();
     const products = (data ?? []).filter((product) =>

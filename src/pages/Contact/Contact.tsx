@@ -1,3 +1,4 @@
+import { API_BASE_URL, apiFetch } from "../../api/apiConfig";
 import { websiteImages } from "../../data/websiteImages";
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import "./Contact.css";
@@ -50,7 +51,7 @@ function Contact() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:3000/contact", {
+      const response = await apiFetch(`${API_BASE_URL}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

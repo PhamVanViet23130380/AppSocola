@@ -1,3 +1,4 @@
+import { PRODUCTS_API } from "../../api/productApi";
 import "@fortawesome/fontawesome-free/css/all.min.css"
 import "./Header.css"
 import { useEffect, useState } from "react"
@@ -16,7 +17,7 @@ function Header() {
     const [isHeaderHidden, setIsHeaderHidden] = useState(false)
     const [searchText, setSearchText] = useState("")
     const [currentUser, setCurrentUser] = useState(layCurrentUser)
-    const { data, loading, error } = useAPI<Product[]>("http://localhost:3000/products")
+    const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API)
     const products = data ?? []
     const cartQuantity = useSelector((state: RootState) =>
         state.cart.items.reduce((total, item) => total + item.quantity, 0)
