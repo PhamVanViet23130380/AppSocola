@@ -5,6 +5,7 @@ import { productCategories, type Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
 import { getProductPrice } from "../../utils/productPrice";
 import ProductCard from "../../components/ProductCard/ProductCard";
+import Pagination from "../../components/common/Pagination";
 import "./Products.css";
 
 function Products() {
@@ -19,9 +20,9 @@ function Products() {
     const matchCategory = category === "all" || product.category === category;
     const price = getProductPrice(product);
     const matchPrice = priceRange === "all"
-      || (priceRange === "under-150" && price < 150000)
-      || (priceRange === "150-250" && price >= 150000 && price < 250000)
-      || (priceRange === "over-250" && price >= 250000);
+        || (priceRange === "under-150" && price < 150000)
+        || (priceRange === "150-250" && price >= 150000 && price < 250000)
+        || (priceRange === "over-250" && price >= 250000);
     return matchCategory && matchPrice;
   });
 
@@ -114,23 +115,7 @@ function Products() {
             <p className="products-empty">Không có sản phẩm phù hợp. Bạn hãy chọn lại bộ lọc.</p>
           )}
 
-          {totalPages > 1 && (
-            <nav className="products-pagination" aria-label="Phân trang sản phẩm">
-              <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Trước</button>
-              {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
-                <button
-                  type="button"
-                  key={number}
-                  className={currentPage === number ? "is-active" : ""}
-                  aria-current={currentPage === number ? "page" : undefined}
-                  onClick={() => setPage(number)}
-                >
-                  {number}
-                </button>
-              ))}
-              <button type="button" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Sau</button>
-            </nav>
-          )}
+            <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} label="Phân trang sản phẩm" />
         </section>
       </div>
     </main>

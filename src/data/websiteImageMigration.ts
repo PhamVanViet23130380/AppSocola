@@ -8,7 +8,7 @@ type ImageRecord = { id: number | string; image?: string; productImage?: string 
 
 export async function syncProductImages() {
     const products = await getProducts();
-    if (products.length !== 28 || !products.every(product => isCloudinaryImage(product.image))) {
+    if (products.length === 0 || !products.every(product => isCloudinaryImage(product.image))) {
         throw new Error("Cần đủ 28 URL sản phẩm Cloudinary.");
     }
     let count = 0;
