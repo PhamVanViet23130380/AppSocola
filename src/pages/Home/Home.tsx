@@ -1,3 +1,4 @@
+import PersonalizedProducts from "../../components/PersonalizedProducts/PersonalizedProducts";
 import { CATEGORIES_API, PRODUCTS_API, type Category } from "../../api/productApi";
 import {Link} from "react-router";
 import "./Home.css";
@@ -162,6 +163,7 @@ function Home() {
                 )}
             </section>
 
+            <PersonalizedProducts products={products} loading={loading} error={error} />
         </main>
     )
 }

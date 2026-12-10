@@ -278,3 +278,24 @@ html:has(.cartOverlay) {
 }
 
 .cartError { padding: 0 20px; color: #a23b2a; }
+
+.cartRecommendations {
+    margin: 16px 0;
+    padding: 14px 0;
+    border-top: 1px solid #e5d6c9;
+}
+.cartRecommendations h3 {
+    font-size: 16px;
+    color: #633b26;
+    margin: 0 0 12px;
+}
+.cartRecommendations a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+    text-decoration: none;
+    color: #3d241c;
+}
+.cartRecommendations img { width: 48px; height: 48px; object-fit: cover; }
+.cartRecommendations small { display: block; margin-top: 4px; color: #8c4930; }

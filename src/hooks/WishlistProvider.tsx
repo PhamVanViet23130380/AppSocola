@@ -1,3 +1,4 @@
+import { recordProduct } from "../data/behavior";
 import {useEffect, useRef, useState, useSyncExternalStore, type ReactNode,} from "react";
 import { useLocation, useNavigate } from "react-router";
 import { layCurrentUser } from "../data/users";
@@ -92,6 +93,7 @@ function AccountWishlist({userId, children,}: {
                 );
             } else {
                 const newItem = await addWishlistItem(userId, productId);
+                if (getUserId() === userId) recordProduct("favorite", productId);
                 setItems((current) => [...(current ?? []), newItem]);
             }
         } catch {

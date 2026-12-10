@@ -1,5 +1,8 @@
+import { searchCategory } from "../../ai/personalization";
+import { recordSearch } from "../../data/behavior";
+import useBehavior from "../../hooks/useBehavior";
 import { PRODUCTS_API } from "../../api/productApi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {Link, useSearchParams} from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import Pagination from "../../components/common/Pagination";
@@ -19,6 +22,11 @@ function SearchResults() {
     const products = (data ?? []).filter((product) =>
         product.name.toLowerCase().includes(searchTerm)
     );
+    const behavior = useBehavior();
+    const category = searchCategory(products);
+    useEffect(() => {
+        if (keyword && category && !loading && !error && behavior.enabled && !behavior.busy) recordSearch(category);
+    }, [keyword, category, loading, error, behavior.scope, behavior.enabled, behavior.busy]);
     const totalPages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
     const currentPage = Math.min(page, totalPages);
     const startIndex = (currentPage - 1) * PAGE_SIZE;

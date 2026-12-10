@@ -1,3 +1,4 @@
+import { startBehavior } from "./data/behavior";
 import "./App.css";
 import { useEffect } from "react";
 import AppRoutes from "./routes/AppRoutes";
@@ -7,6 +8,7 @@ import { loadCart, resetCart } from "./store/cartSlice";
 import { store } from "./store/store";
 
 function App() {
+    useEffect(() => startBehavior(), []);
     useEffect(() => {
         function syncCart() {
             const userId = layCurrentUser()?.id ?? null;
