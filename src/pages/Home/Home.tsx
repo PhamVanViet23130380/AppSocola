@@ -5,7 +5,9 @@ import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent } from "../../utils/productPrice";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
-import bannerHome from "../../assets/banners/banner-trang-chu.jpg";
+import { websiteImages } from "../../data/websiteImages";
+
+const bannerHome = websiteImages.homeBanner;
 
 const bestSellerIds = [4, 1, 7, 10, 12];
 
@@ -13,22 +15,22 @@ const categories = [
     {
         id: "dark",
         name: "Socola đen",
-        image: "/images/products/socola-den-70.jpg"
+        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg"
     },
     {
         id: "milk",
         name: "Socola sữa",
-        image: "/images/products/socola-sua-truyen-thong.jpg"
+        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-truyen-thong.jpg"
     },
     {
         id: "nuts",
         name: "Socola hạt",
-        image: "/images/products/socola-hanh-nhan.jpg"
+        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739116/chocoluxe/products/socola-hanh-nhan.jpg"
     },
     {
         id: "gift",
         name: "Hộp quà socola",
-        image: "/images/products/hop-qua-12-vien.jpg"
+        image: "https://res.cloudinary.com/oudlwfka/image/upload/v1796739119/chocoluxe/products/hop-qua-12-vien.jpg"
     }
 ];
 

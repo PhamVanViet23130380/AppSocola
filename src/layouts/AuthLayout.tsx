@@ -1,3 +1,4 @@
+import { websiteImages } from "../data/websiteImages";
 import { Outlet, useMatch } from "react-router";
 import "../pages/Login/Login.css";
 import "./AuthLayout.css";
@@ -10,12 +11,12 @@ function AuthLayout() {
             <div className="login-img auth-visual" aria-hidden="true">
                 <img
                     className="auth-image-login"
-                    src="/images/login-chocolate.png"
+                    src={websiteImages.login}
                     alt=""
                 />
                 <img
                     className="auth-image-register"
-                    src="/images/register-chocolate.png"
+                    src={websiteImages.register}
                     alt=""
                 />
             </div>

@@ -23,3 +23,25 @@ select,
 textarea {
   font-family: inherit;
 }
+
+.stock-status {
+    margin: 6px 0 12px;
+    font-size: 13px;
+    color: #28743b;
+}
+
+.stock-low {
+    color: #a36017;
+}
+
+.stock-empty {
+    color: #a23b2a;
+}
+
+.product-card-button:disabled,
+.product-detail-add-button:disabled,
+.product-detail-quantity-control button:disabled,
+.collections-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

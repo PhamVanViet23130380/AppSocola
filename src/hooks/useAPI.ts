@@ -5,6 +5,15 @@ function useAPI<T>(url: string) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    if (!url.includes("/products")) return;
+    const refresh = () => setReload(value => value + 1);
+    window.addEventListener("stock-change", refresh);
+    return () => window.removeEventListener("stock-change", refresh);
+  }, [url]);
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -13,7 +22,10 @@ function useAPI<T>(url: string) {
         if (!response.ok) throw new Error("Không thể tải dữ liệu");
         return response.json() as Promise<T>;
       })
-      .then((result) => setData(result))
+      .then((result) => {
+        setData(result);
+        setError("");
+      })
       .catch(() => {
         if (!controller.signal.aborted) setError("Không thể kết nối API");
       })
@@ -22,7 +34,7 @@ function useAPI<T>(url: string) {
       });
 
     return () => controller.abort();
-  }, [url]);
+  }, [url, reload]);
 
   return { data, loading, error };
 }

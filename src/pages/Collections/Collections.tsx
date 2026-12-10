@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { collectionCategories } from "./collectionsData";
 import type { Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
+import { getStockText, getStockClass } from "../../data/stock";
 import useAddToCart from "../../hooks/useAddToCart";
 import { getProductPrice } from "../../utils/productPrice";
 import "./Collections.css";
@@ -138,6 +139,7 @@ function Collections() {
                         <>
                           <strong>{product.name}</strong>
                           <span className="collections-product-price">{formatPrice(getProductPrice(product))}</span>
+                          <span className={getStockClass(product.stock)}>{getStockText(product.stock)}</span>
                         </>
                       ) : (
                         <span>{productsLoading ? "Đang tải sản phẩm..." : "Chưa có sản phẩm phù hợp"}</span>
@@ -152,9 +154,9 @@ function Collections() {
                           type="button"
                           className="collections-add-button"
                           onClick={() => handleAddToCart(product, collection.id)}
-                          disabled={cartBusy}
+                          disabled={cartBusy || !Number.isInteger(product.stock) || product.stock <= 0}
                         >
-                          Thêm vào giỏ hàng
+                          {!Number.isInteger(product.stock) || product.stock <= 0 ? "Hết hàng" : "Thêm vào giỏ hàng"}
                         </button>
                       </div>
                     )}

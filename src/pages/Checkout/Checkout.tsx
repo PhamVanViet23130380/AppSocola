@@ -1,206 +1,252 @@
 import { useEffect, useRef, useState } from "react"
-import { Link } from "react-router"
-import { products } from "../../data/products"
-import "../Profile/Address.css"
+import { Link, useLocation, useNavigate } from "react-router"
+import { useDispatch } from "react-redux"
+import type { AppDispatch } from "../../store/store"
+import { loadCart } from "../../store/cartSlice"
+import { deleteCartItem } from "../../data/cart"
+import { createOrderWithStock } from "../../data/orders"
+import { getAddresses, type AddressEntry } from "../../data/account"
+import { layCurrentUser } from "../../data/users"
+import { getCheckoutItems, formatAddress, formatPrice } from "../../data/checkout"
+import type { CartItem } from "../../data/cart"
+import { calculateVoucher, getVoucher, type Voucher } from "../../data/vouchers"
 import "./Checkout.css"
 
-const sampleAddresses = [
-    {
-        id: 1,
-        name: "Nguyễn Văn A",
-        phone: "0901234567",
-        address: "123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh"
-    },
-    {
-        id: 2,
-        name: "Nguyễn Văn A",
-        phone: "0901234567",
-        address: "25 Đường số 7, Bình Chánh, TP. Hồ Chí Minh"
-    }
-]
-
-function formatPrice(price: number) {
-    return price.toLocaleString("vi-VN") + " đ"
-}
-
 function Checkout() {
-    const [selectedAddress, setSelectedAddress] = useState(sampleAddresses[0])
+    const user = layCurrentUser()
+    const userId = user?.id
+    const location = useLocation()
+    const navigate = useNavigate()
+    const dispatch = useDispatch<AppDispatch>()
+    const submitting = useRef(false)
+    const [saving, setSaving] = useState(false)
+    const [submitError, setSubmitError] = useState("")
+    const selection = location.state as { userId?: number; cartItemIds?: number[] } | null
+    const idsKey = selection?.userId === userId && Array.isArray(selection?.cartItemIds)
+        ? selection.cartItemIds.filter(Number.isInteger).join(",") : ""
+    const [items, setItems] = useState<CartItem[]>([])
+    const [addresses, setAddresses] = useState<AddressEntry[]>([])
+    const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
     const [showAddresses, setShowAddresses] = useState(false)
-    const addressDialog = useRef<HTMLDialogElement>(null)
+    const [note, setNote] = useState("")
+    const [voucherInput, setVoucherInput] = useState("")
+    const [voucher, setVoucher] = useState<Voucher | null>(null)
+    const [voucherError, setVoucherError] = useState("")
+    const [applyingVoucher, setApplyingVoucher] = useState(false)
+    const applying = useRef(false)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState("")
+    const [reload, setReload] = useState(0)
 
-    const product = products.find((item) => item.slug === "socola-hanh-nhan")
-    const productTotal = product ? product.price : 0
-    const shippingFee = product ? 30000 : 0
-    const total = productTotal + shippingFee
+    useEffect(() => { window.scrollTo(0, 0) }, [])
 
-    useEffect(() => {window.scrollTo(0, 0)}, [])
+    useEffect(() => {
+        let active = true
+        async function load() {
+            setLoading(true)
+            setError("")
+            setVoucher(null)
+            setVoucherInput("")
+            setVoucherError("")
+            try {
+                if (userId === undefined || !idsKey) throw new Error("Vui lòng chọn sản phẩm trong giỏ hàng trước khi thanh toán.")
+                const [cart, savedAddresses] = await Promise.all([
+                    getCheckoutItems(userId, idsKey.split(",").map(Number)),
+                    getAddresses()
+                ])
+                if (!active) return
+                setItems(cart)
+                setAddresses(savedAddresses)
+                setSelectedAddressId((savedAddresses.find(item => item.isDefault) ?? savedAddresses[0])?.id ?? null)
+            } catch (err) {
+                if (active) setError(err instanceof Error ? err.message : "Không thể tải thông tin thanh toán.")
+            } finally {
+                if (active) setLoading(false)
+            }
+        }
+        void load()
+        return () => { active = false }
+    }, [userId, idsKey, reload])
+
+    const selectedAddress = addresses.find(item => item.id === selectedAddressId)
+    const productTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+    const baseShippingFee = items.length > 0 ? 30000 : 0
+    const validVoucher = voucher && productTotal >= voucher.minSubtotal ? voucher : null
+    const amounts = validVoucher ? calculateVoucher(validVoucher, productTotal, baseShippingFee) : { discount: 0, shippingFee: baseShippingFee }
+    const { discount, shippingFee } = amounts
+    const total = productTotal + shippingFee - discount
+
+    async function handleApplyVoucher() {
+        if (applying.current || submitting.current) return
+        applying.current = true
+        setApplyingVoucher(true)
+        setVoucherError("")
+        setVoucher(null)
+        try {
+            const result = await getVoucher(voucherInput)
+            calculateVoucher(result, productTotal, baseShippingFee)
+            setVoucher(result)
+            setVoucherInput(result.code)
+        } catch (err) {
+            setVoucherError(err instanceof Error ? err.message : "Không thể áp dụng mã giảm giá.")
+        } finally {
+            applying.current = false
+            setApplyingVoucher(false)
+        }
+    }
+
+    function removeVoucher() {
+        setVoucher(null)
+        setVoucherInput("")
+        setVoucherError("")
+    }
+
+    async function handleOrder() {
+        if (submitting.current || applying.current || userId === undefined || !selectedAddress || items.length === 0) return
+        submitting.current = true
+        setSaving(true)
+        setSubmitError("")
+        try {
+            const [latestItems, latestAddresses] = await Promise.all([
+                getCheckoutItems(userId, items.map(item => item.id)), getAddresses()
+            ])
+            const address = latestAddresses.find(item => item.id === selectedAddress.id)
+            if (!address) throw new Error("Địa chỉ đã thay đổi. Vui lòng tải lại trang.")
+            if (latestItems.some((item, index) => item.quantity !== items[index].quantity || item.price !== items[index].price)) {
+                setItems(latestItems)
+                setVoucher(null)
+                setVoucherError("Vui lòng áp dụng lại mã giảm giá.")
+                throw new Error("Giá hoặc số lượng đã thay đổi. Vui lòng kiểm tra lại trước khi đặt hàng.")
+            }
+            if (voucher) {
+                try {
+                    const latestVoucher = await getVoucher(voucher.code)
+                    const latestAmounts = calculateVoucher(latestVoucher, productTotal, baseShippingFee)
+                    if (latestAmounts.discount !== discount || latestAmounts.shippingFee !== shippingFee) {
+                        throw new Error("Điều kiện mã giảm giá đã thay đổi.")
+                    }
+                } catch (err) {
+                    setVoucher(null)
+                    setVoucherError(err instanceof Error ? err.message : "Không thể kiểm tra mã giảm giá.")
+                    throw new Error("Vui lòng kiểm tra lại mã giảm giá trước khi đặt hàng.")
+                }
+            }
+            if (layCurrentUser()?.id !== userId) throw new Error("Tài khoản đã thay đổi.")
+            const order = await createOrderWithStock({
+                userId,
+                date: new Date().toLocaleDateString("vi-VN"),
+                status: "Chờ xác nhận",
+                items: latestItems.map(item => ({ productId: item.productId, productName: item.name, productImage: item.image, unitPrice: item.price, quantity: item.quantity })),
+                subtotal: productTotal,
+                shippingFee,
+                discount,
+                voucherCode: validVoucher?.code ?? "",
+                total,
+                recipient: address.receiverName,
+                phone: address.receiverPhone,
+                address: formatAddress(address),
+                deliveryDate: "Dự kiến 1–2 ngày làm việc",
+                paymentMethod: "Thanh toán khi nhận hàng (COD)",
+                paymentStatus: "Chưa thanh toán",
+                note: note.trim()
+            })
+            let cartWarning = ""
+            for (const item of latestItems) {
+                try {
+                    if (layCurrentUser()?.id !== userId) throw new Error("Tài khoản đã thay đổi.")
+                    await deleteCartItem(item.id)
+                } catch {
+                    cartWarning = "Đơn hàng đã được lưu nhưng một số sản phẩm chưa xóa khỏi giỏ. Vui lòng kiểm tra giỏ hàng, không đặt lại đơn này."
+                }
+            }
+            if (layCurrentUser()?.id === userId) {
+                const result = await dispatch(loadCart(userId))
+                if (!loadCart.fulfilled.match(result)) cartWarning = "Đơn hàng đã lưu. Vui lòng tải lại giỏ hàng để đồng bộ dữ liệu."
+                navigate(`/order/success?id=${order.id}`, { replace: true, state: { cartWarning } })
+            }
+        } catch (err) {
+            setSubmitError(err instanceof Error ? err.message : "Không thể đặt hàng. Vui lòng kiểm tra lịch sử đơn hàng trước khi thử lại.")
+            submitting.current = false
+            setSaving(false)
+        }
+    }
 
     return (
         <main className="checkoutPage">
             <div className="checkoutLayout">
+                {loading ? <p role="status">Đang tải thông tin thanh toán...</p> : error ? (
+                    <section className="checkoutDelivery">
+                        <p role="alert">{error}</p>
+                        {idsKey && <button className="checkoutAddAddress" onClick={() => setReload(value => value + 1)}>Thử lại</button>}
+                        <Link to="/san-pham">Quay lại mua sắm</Link>
+                    </section>
+                ) : <>
                 <section className="checkoutDelivery">
                     <h1>Thông tin giao hàng</h1>
-
                     <div className="checkoutBox checkoutAccount">
-                        <span className="checkoutAvatar" aria-hidden="true">A</span>
-                        <span>nguyenvana@example.com</span>
+                        <span className="checkoutAvatar" aria-hidden="true">{user?.fullName.charAt(0).toUpperCase()}</span>
+                        <span>{user?.email}</span>
                     </div>
-
                     <div className="checkoutBox">
                         <button className="checkoutAddressToggle" type="button" onClick={() => setShowAddresses(!showAddresses)} aria-expanded={showAddresses}>
                             Vận chuyển đến
                             <i className={showAddresses ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down"} aria-hidden="true"></i>
                         </button>
-
-                        {showAddresses ? (
-                            <div className="checkoutAddressList">
-                                {sampleAddresses.map((item) => (
-                                    <label className={selectedAddress.id === item.id ? "checkoutAddressOption checkoutAddressSelected" : "checkoutAddressOption"} key={item.id}>
-                                        <input type="radio" name="deliveryAddress" checked={selectedAddress.id === item.id} onChange={() => setSelectedAddress(item)}/>
-                                        <span>
-                                            <strong>{item.name} · {item.phone}</strong>
-                                            <span className="checkoutAddressText">{item.address}</span>
-                                            {item.id === sampleAddresses[0].id && <span className="checkoutAddressDefault">Mặc định</span>}
-                                        </span>
-                                    </label>
-                                ))}
-
-                                <button className="checkoutAddAddress" type="button" onClick={() => addressDialog.current?.showModal()}>
-                                    <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                                    Sử dụng địa chỉ khác
-                                </button>
-                            </div>
-                        ) : (<div><strong>{selectedAddress.name} · {selectedAddress.phone}</strong><p className="checkoutNote">{selectedAddress.address}</p></div>
-                        )}
-
-                        <input className="checkoutInput" type="text" placeholder="Nhập ghi chú (nếu có)" aria-label="Ghi chú giao hàng" />
+                        {showAddresses && <div className="checkoutAddressList">
+                            {addresses.map(item => (
+                                <label className={selectedAddressId === item.id ? "checkoutAddressOption checkoutAddressSelected" : "checkoutAddressOption"} key={item.id}>
+                                    <input type="radio" name="deliveryAddress" checked={selectedAddressId === item.id} disabled={saving} onChange={() => setSelectedAddressId(item.id)} />
+                                    <span><strong>{item.receiverName} · {item.receiverPhone}</strong>
+                                        <span className="checkoutAddressText">{formatAddress(item)}</span>
+                                        {item.isDefault && <span className="checkoutAddressDefault">Mặc định</span>}
+                                    </span>
+                                </label>
+                            ))}
+                        </div>}
+                        {!showAddresses && selectedAddress && <div><strong>{selectedAddress.receiverName} · {selectedAddress.receiverPhone}</strong><p className="checkoutNote">{formatAddress(selectedAddress)}</p></div>}
+                        {!selectedAddress && <p role="alert">Bạn chưa có địa chỉ giao hàng. Hãy thêm địa chỉ trước khi đặt hàng.</p>}
+                        <Link className="checkoutAddAddress" to="/profile/address">Quản lý địa chỉ giao hàng</Link>
+                        <input className="checkoutInput" type="text" placeholder="Nhập ghi chú (nếu có)" aria-label="Ghi chú giao hàng" value={note} onChange={event => setNote(event.target.value)} maxLength={300} disabled={saving} />
                     </div>
-
                     <div className="checkoutBox">
                         <h2>Phương thức vận chuyển</h2>
-                        <div className="checkoutShipping">
-                            <div>
-                                <strong>Giao hàng nhanh</strong>
-                                <p className="checkoutNote">Dự kiến 1–2 ngày làm việc</p>
-                            </div>
-                            <strong className="checkoutPrice">{formatPrice(shippingFee)}</strong>
-                        </div>
+                        <div className="checkoutShipping"><div><strong>Giao hàng nhanh</strong><p className="checkoutNote">Dự kiến 1–2 ngày làm việc</p></div><strong className="checkoutPrice">{formatPrice(shippingFee)}</strong></div>
                     </div>
-
                     <fieldset className="checkoutBox checkoutPayment">
                         <legend>Thanh toán</legend>
-                        <label>
-                            <input type="radio" name="payment" value="vnpay" />
-                            Thanh toán online qua VNPay
-                        </label>
-                        <label>
-                            <input type="radio" name="payment" value="momo" />
-                            Thanh toán online qua Momo
-                        </label>
-                        <label>
-                            <input type="radio" name="payment" value="cod" defaultChecked />
-                            Thanh toán khi nhận hàng (COD)
-                        </label>
+                        <label><input type="radio" name="payment" value="cod" checked readOnly />Thanh toán khi nhận hàng (COD)</label>
                     </fieldset>
                 </section>
-
                 <aside className="checkoutOrder">
                     <h2>Đơn hàng của bạn</h2>
-                    <p className="checkoutNote">Đơn hàng mẫu</p>
-
-                    {product && (
-                        <div className="checkoutProduct">
-                            <img src={product.image} alt="" />
-                            <div>
-                                <strong>{product.name}</strong>
-                                <p className="checkoutNote">Số lượng: 1</p>
-                            </div>
-                            <strong className="checkoutPrice">{formatPrice(product.price)}</strong>
+                    <p className="checkoutNote">{items.reduce((sum, item) => sum + item.quantity, 0)} sản phẩm</p>
+                    {items.map(item => <div className="checkoutProduct" key={item.id}>
+                        <img src={item.image} alt={item.name} />
+                        <div><strong>{item.name}</strong><p className="checkoutNote">Số lượng: {item.quantity}</p></div>
+                        <strong className="checkoutPrice">{formatPrice(item.price * item.quantity)}</strong>
+                    </div>)}
+                    <div className="checkoutBox checkoutDiscount">
+                        <h3>Mã giảm giá</h3>
+                        <div className="checkoutVoucherRow">
+                            <input className="checkoutInput" placeholder="Nhập mã giảm giá" aria-label="Mã giảm giá" value={voucherInput} disabled={saving || applyingVoucher || !!voucher} onChange={event => { setVoucherInput(event.target.value); setVoucherError("") }} />
+                            <button type="button" className="checkoutVoucherButton" disabled={saving || applyingVoucher || !voucherInput.trim()} onClick={voucher ? removeVoucher : handleApplyVoucher}>{voucher ? "Bỏ mã" : applyingVoucher ? "Đang kiểm tra..." : "Áp dụng"}</button>
                         </div>
-                    )}
+                        {voucherError && <p className="checkoutVoucherError" role="alert">{voucherError}</p>}
+                        {validVoucher && <p className="checkoutVoucherSuccess" role="status">Đã áp dụng {validVoucher.code}</p>}
 
-                    <div className="checkoutDiscount">
-                        <input className="checkoutInput" type="text" placeholder="Mã giảm giá sản phẩm" aria-label="Mã giảm giá sản phẩm" />
-                        <input className="checkoutInput" type="text" placeholder="Mã giảm phí vận chuyển" aria-label="Mã giảm phí vận chuyển" />
-                        <button className="checkoutButton checkoutApply" type="button" disabled>Áp dụng mã giảm giá</button>
                     </div>
-
                     <div className="checkoutBox checkoutTotals">
                         <h3>Chi tiết thanh toán</h3>
-                        <div className="checkoutAmount">
-                            <span>Tổng tiền sản phẩm</span>
-                            <span>{formatPrice(productTotal)}</span>
-                        </div>
-                        <div className="checkoutAmount">
-                            <span>Phí vận chuyển</span>
-                            <span>{formatPrice(shippingFee)}</span>
-                        </div>
-                        <div className="checkoutAmount checkoutTotal">
-                            <strong>Tổng thanh toán</strong>
-                            <strong className="checkoutPrice">{formatPrice(total)}</strong>
-                        </div>
+                        <div className="checkoutAmount"><span>Tổng tiền sản phẩm</span><span>{formatPrice(productTotal)}</span></div>
+                        <div className="checkoutAmount"><span>Phí vận chuyển</span><span>{formatPrice(shippingFee)}</span></div>
+                        {validVoucher && <div className="checkoutAmount"><span>Giảm giá ({validVoucher.code})</span><span>{discount > 0 ? "−" + formatPrice(discount) : "Miễn phí vận chuyển"}</span></div>}
+                        <div className="checkoutAmount checkoutTotal"><strong>Tổng thanh toán</strong><strong className="checkoutPrice">{formatPrice(total)}</strong></div>
                     </div>
-
-                    <Link className="checkoutButton" to="/order/success">
-                        XÁC NHẬN THANH TOÁN
-                    </Link>
+                    {submitError && <p role="alert" className="checkoutNote">{submitError}</p>}
+                    <button className="checkoutButton" type="button" disabled={saving || applyingVoucher || !selectedAddress || !items.length} onClick={handleOrder}>{saving ? "ĐANG ĐẶT HÀNG..." : "XÁC NHẬN ĐẶT HÀNG"}</button>
                 </aside>
+                </>}
             </div>
-
-            <dialog className="addressFormPanel checkoutAddressDialog" ref={addressDialog} aria-labelledby="checkoutAddressTitle">
-                <div className="addressFormHeader">
-                    <h2 id="checkoutAddressTitle">Thêm địa chỉ mới</h2>
-                    <button type="button" aria-label="Đóng" onClick={() => addressDialog.current?.close()}>
-                        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <div className="addressFormContent">
-                    <label className="addressFormField">Họ và tên người nhận <span>*</span><input type="text" />
-                    </label>
-                    <label className="addressFormField">Số điện thoại <span>*</span><input type="tel" />
-                    </label>
-                    <label className="addressFormField">Tỉnh / Thành phố <span>*</span>
-                        <select>
-                            <option value="">-- Chọn Tỉnh / Thành phố --</option>
-                            <option value="hanoi">Hà Nội</option>
-                            <option value="hochiminh">TP. Hồ Chí Minh</option>
-                            <option value="danang">Đà Nẵng</option>
-                        </select>
-                    </label>
-                    <label className="addressFormField">Quận / Huyện <span>*</span>
-                        <select>
-                            <option value="">-- Chọn Quận / Huyện --</option>
-                            <option value="quan-1">Quận 1</option>
-                            <option value="quan-3">Quận 3</option>
-                            <option value="binh-thanh">Bình Thạnh</option>
-                            <option value="binh-chanh">Bình Chánh</option>
-                            <option value="dong-da">Đống Đa</option>
-                        </select>
-                    </label>
-                    <label className="addressFormField">Phường / Xã <span>*</span>
-                        <select>
-                            <option value="">-- Chọn Phường / Xã --</option>
-                            <option value="ben-nghe">Bến Nghé</option>
-                            <option value="ben-thanh">Bến Thành</option>
-                            <option value="thao-dien">Thảo Điền</option>
-                            <option value="linh-trung">Linh Trung</option>
-                            <option value="binh-chanh">Bình Chánh</option>
-                            <option value="lang-ha">Láng Hạ</option>
-                        </select>
-                    </label>
-                    <label className="addressFormField">Địa chỉ chi tiết <span>*</span><textarea />
-                    </label>
-                    <label className="addressDefaultCheck">
-                        <input type="checkbox" />Đặt làm địa chỉ mặc định
-                    </label>
-                </div>
-
-                <div className="addressFormFooter">
-                    <button className="addressCancelButton" type="button" onClick={() => addressDialog.current?.close()}>Hủy</button>
-                    <button className="addressSaveButton" type="button" disabled>Lưu địa chỉ</button>
-                </div>
-            </dialog>
         </main>
     )
 }

@@ -49,7 +49,7 @@ function Offers() {
             </div>
           </div>
           <div className="offers-hero-image">
-            <img src="/images/products/socola-den-70.jpg" alt="Socola đen ChocoLuxe" />
+            <img src="https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg" alt="Socola đen ChocoLuxe" />
             <span className="offers-image-label">CHOCOLUXE SPECIAL</span>
           </div>
         </section>

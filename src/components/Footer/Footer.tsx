@@ -1,3 +1,4 @@
+import { websiteImages } from "../../data/websiteImages";
 import { useMatch } from "react-router"
 import "./Footer.css"
 
@@ -30,12 +31,12 @@ function Footer() {
                 <div className="footerColumn">
                     <h2>GALLERY</h2>
                     <div className="gallery">
-                        <img src="https://janeandsuechocolate.com/cdn/shop/files/sliders1-desktop.jpg?v=1668013071&width=1500" alt="Chocolate 1"/>
-                        <img src="https://i.shgcdn.com/7a12ef6b-37f7-43a8-99f5-8bcb643a8625/-/format/auto/-/quality/normal/" alt="Chocolate 2"/>
-                        <img src="https://www.callebaut.com/sites/default/files/styles/lightbox/public/2025-10/photo1700481376.jpeg?itok=DeISdrKj" alt="Chocolate 3"/>
-                        <img src="https://boematelier.ro/cdn/shop/files/image-of-a-various-gourmet-chocolate-products-made-in-a-artisanal-patisserie-chocolaterie_b6e69752-0353-44db-b14b-075371f3bf4b.png?v=1762420091" alt="Chocolate 4"/>
-                        <img src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=1000&q=80" alt="Chocolate 5"/>
-                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=80" alt="Chocolate 6"/>
+                        <img src={websiteImages.footer1} alt="Chocolate 1"/>
+                        <img src={websiteImages.footer2} alt="Chocolate 2"/>
+                        <img src={websiteImages.footer3} alt="Chocolate 3"/>
+                        <img src={websiteImages.footer4} alt="Chocolate 4"/>
+                        <img src={websiteImages.footer5} alt="Chocolate 5"/>
+                        <img src={websiteImages.footer6} alt="Chocolate 6"/>
                     </div>
                 </div>
 
