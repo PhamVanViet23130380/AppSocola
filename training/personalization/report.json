@@ -1,0 +1,42 @@
+{
+  "source": "synthetic independent simulated histories and next interactions",
+  "train": 1920,
+  "test": 480,
+  "accuracy": 0.5,
+  "macro_f1": 0.4992554172897506,
+  "classes": [
+    "dark",
+    "gift",
+    "milk",
+    "nuts"
+  ],
+  "confusion_matrix": [
+    [
+      63,
+      22,
+      20,
+      10
+    ],
+    [
+      28,
+      51,
+      20,
+      24
+    ],
+    [
+      16,
+      20,
+      68,
+      17
+    ],
+    [
+      23,
+      20,
+      20,
+      58
+    ]
+  ],
+  "dominant_category_baseline_accuracy": 0.5020833333333333,
+  "depth": 5,
+  "nodes": 53
+}

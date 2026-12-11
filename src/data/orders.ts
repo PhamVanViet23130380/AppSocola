@@ -1,3 +1,4 @@
+import { recordProduct } from "./behavior";
 import { callRpc, useSupabase } from "../api/supabase";
 import { createOrder } from "../api/orderApi"
 import { changeOrderStock } from "./stock"
@@ -112,15 +113,28 @@ export function canConfirmReceived(order: Order) {
 }
 
 export async function confirmMyOrderReceived(id: number): Promise<Order> {
-    if (useSupabase) return callRpc<Order>("chocoluxe_receive", { order_id: id });
+    const userId = currentOrderUser();
+    if (useSupabase) {
+        const received = await callRpc<Order>("chocoluxe_receive", { order_id: id });
+        recordReceived(received, userId);
+        return received;
+    }
     const order = await getMyOrder(id)
     if (!canConfirmReceived(order)) throw new Error("Chỉ xác nhận nhận hàng đối với đơn COD đang giao.")
     if (currentOrderUser() !== order.userId) throw new Error("Tài khoản đã thay đổi.")
-    return apiRequest<Order>(`/orders/${encodeURIComponent(id)}`, {
+    const received = await apiRequest<Order>(`/orders/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: "Đã giao", paymentStatus: "Đã thanh toán", receivedAt: new Date().toISOString() })
-    })
+    });
+    recordReceived(received, userId);
+    return received;
+}
+
+function recordReceived(order: Order, userId: number | string) {
+    if (layCurrentUser()?.id === userId && order.userId === userId && order.status === "Đã giao" && Array.isArray(order.items)) {
+        for (const item of order.items) recordProduct("purchase", item.productId, order.id);
+    }
 }
 
 export function canBuyAgain(order: Order) {

@@ -1,0 +1,641 @@
+{
+  "source": "Synthetic template-based data; not real customer messages",
+  "sklearn_version": "1.8.0",
+  "split": {
+    "train": 2880,
+    "validation": 360,
+    "test": 360
+  },
+  "features": 6179,
+  "threshold": 0.45,
+  "validation_thresholds": [
+    {
+      "threshold": 0.35,
+      "coverage": 0.7361111111111112,
+      "precision": 0.909433962264151,
+      "correct_coverage": 0.7303030303030303
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.6722222222222223,
+      "precision": 0.9380165289256198,
+      "correct_coverage": 0.6878787878787879
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.625,
+      "precision": 0.9333333333333333,
+      "correct_coverage": 0.6363636363636364
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.6222222222222222,
+      "precision": 0.9330357142857143,
+      "correct_coverage": 0.6333333333333333
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.6027777777777777,
+      "precision": 0.9493087557603687,
+      "correct_coverage": 0.6242424242424243
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.5916666666666667,
+      "precision": 0.9577464788732394,
+      "correct_coverage": 0.6181818181818182
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.55,
+      "precision": 0.9949494949494949,
+      "correct_coverage": 0.5969696969696969
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.5111111111111111,
+      "precision": 1.0,
+      "correct_coverage": 0.5575757575757576
+    }
+  ],
+  "validation_model_selection": [
+    {
+      "char_ngrams": false,
+      "C": 1,
+      "validation_macro_f1": 0.6636040615593902,
+      "validation_accuracy": 0.7138888888888889
+    },
+    {
+      "char_ngrams": false,
+      "C": 4,
+      "validation_macro_f1": 0.6717963725944661,
+      "validation_accuracy": 0.7194444444444444
+    },
+    {
+      "char_ngrams": false,
+      "C": 10,
+      "validation_macro_f1": 0.6722310905854703,
+      "validation_accuracy": 0.7166666666666667
+    },
+    {
+      "char_ngrams": true,
+      "C": 1,
+      "validation_macro_f1": 0.7912448227030394,
+      "validation_accuracy": 0.8111111111111111
+    },
+    {
+      "char_ngrams": true,
+      "C": 4,
+      "validation_macro_f1": 0.7988144984143416,
+      "validation_accuracy": 0.8194444444444444
+    },
+    {
+      "char_ngrams": true,
+      "C": 10,
+      "validation_macro_f1": 0.7889504326692395,
+      "validation_accuracy": 0.8111111111111111
+    }
+  ],
+  "selected_C": 4,
+  "char_ngrams": true,
+  "validation": {
+    "accuracy": 0.8194444444444444,
+    "macro_f1": 0.7988144984143416,
+    "accepted": 225,
+    "accepted_accuracy": 0.9333333333333333,
+    "classification_report": {
+      "COCOA_INFO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "GREETING": {
+        "precision": 1.0,
+        "recall": 0.43333333333333335,
+        "f1-score": 0.6046511627906976,
+        "support": 30.0
+      },
+      "ORDER_HELP": {
+        "precision": 0.6052631578947368,
+        "recall": 0.7666666666666667,
+        "f1-score": 0.6764705882352942,
+        "support": 30.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.2857142857142857,
+        "support": 30.0
+      },
+      "PAYMENT_HELP": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 30.0
+      },
+      "PRICE_QUERY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "PROMOTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "RECOMMEND_PRODUCT": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9830508474576272,
+        "support": 30.0
+      },
+      "SEARCH_PRODUCT": {
+        "precision": 0.5625,
+        "recall": 0.6,
+        "f1-score": 0.5806451612903226,
+        "support": 30.0
+      },
+      "SHIPPING_HELP": {
+        "precision": 0.8823529411764706,
+        "recall": 1.0,
+        "f1-score": 0.9375,
+        "support": 30.0
+      },
+      "STOCK_QUERY": {
+        "precision": 0.6428571428571429,
+        "recall": 0.9,
+        "f1-score": 0.75,
+        "support": 30.0
+      },
+      "STORAGE_INFO": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 30.0
+      },
+      "accuracy": 0.8194444444444444,
+      "macro avg": {
+        "precision": 0.858094992382918,
+        "recall": 0.8194444444444445,
+        "f1-score": 0.7988144984143416,
+        "support": 360.0
+      },
+      "weighted avg": {
+        "precision": 0.8580949923829181,
+        "recall": 0.8194444444444444,
+        "f1-score": 0.7988144984143416,
+        "support": 360.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        23,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        15,
+        5,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        29,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        27,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6597658198117818,
+    "accepted": 195,
+    "accepted_accuracy": 0.9230769230769231,
+    "classification_report": {
+      "COCOA_INFO": {
+        "precision": 0.7692307692307693,
+        "recall": 1.0,
+        "f1-score": 0.8695652173913043,
+        "support": 30.0
+      },
+      "GREETING": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1-score": 0.8235294117647058,
+        "support": 30.0
+      },
+      "ORDER_HELP": {
+        "precision": 0.45454545454545453,
+        "recall": 0.5,
+        "f1-score": 0.47619047619047616,
+        "support": 30.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 0.625,
+        "recall": 0.5,
+        "f1-score": 0.5555555555555556,
+        "support": 30.0
+      },
+      "PAYMENT_HELP": {
+        "precision": 0.6521739130434783,
+        "recall": 1.0,
+        "f1-score": 0.7894736842105263,
+        "support": 30.0
+      },
+      "PRICE_QUERY": {
+        "precision": 0.7142857142857143,
+        "recall": 0.5,
+        "f1-score": 0.5882352941176471,
+        "support": 30.0
+      },
+      "PROMOTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "RECOMMEND_PRODUCT": {
+        "precision": 0.46875,
+        "recall": 0.5,
+        "f1-score": 0.4838709677419355,
+        "support": 30.0
+      },
+      "SEARCH_PRODUCT": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1-score": 0.46153846153846156,
+        "support": 30.0
+      },
+      "SHIPPING_HELP": {
+        "precision": 0.7714285714285715,
+        "recall": 0.9,
+        "f1-score": 0.8307692307692308,
+        "support": 30.0
+      },
+      "STOCK_QUERY": {
+        "precision": 0.6818181818181818,
+        "recall": 0.5,
+        "f1-score": 0.5769230769230769,
+        "support": 30.0
+      },
+      "STORAGE_INFO": {
+        "precision": 0.375,
+        "recall": 0.6,
+        "f1-score": 0.46153846153846156,
+        "support": 30.0
+      },
+      "accuracy": 0.6666666666666666,
+      "macro avg": {
+        "precision": 0.7093527170293474,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6597658198117818,
+        "support": 360.0
+      },
+      "weighted avg": {
+        "precision": 0.7093527170293474,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6597658198117818,
+        "support": 360.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        21,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        15,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        8,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        6,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        27,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        18
+      ]
+    ]
+  },
+  "classes": [
+    "COCOA_INFO",
+    "GREETING",
+    "ORDER_HELP",
+    "OUT_OF_SCOPE",
+    "PAYMENT_HELP",
+    "PRICE_QUERY",
+    "PROMOTION",
+    "RECOMMEND_PRODUCT",
+    "SEARCH_PRODUCT",
+    "SHIPPING_HELP",
+    "STOCK_QUERY",
+    "STORAGE_INFO"
+  ]
+}

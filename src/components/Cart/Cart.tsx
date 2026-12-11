@@ -1,3 +1,6 @@
+import { rankProducts } from "../../ai/personalization";
+import useBehavior from "../../hooks/useBehavior";
+import { getProductPrice } from "../../utils/productPrice";
 import { useEffect, useRef } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { Link, useLocation } from "react-router"
@@ -25,6 +28,10 @@ function Cart({ onClose }: CartProps) {
     const selectAllRef = useRef<HTMLInputElement>(null);
     const selectedItems = items.filter((item) => selectedIds.includes(item.id));
     const { data: products, loading: stockLoading, error: stockError } = useAPI<Product[]>(PRODUCTS_API);
+    const behavior = useBehavior();
+    const cartProductIds = items.map(item => item.productId);
+    const context = (products ?? []).filter(product => cartProductIds.includes(product.id));
+    const suggested = rankProducts(products ?? [], behavior.enabled ? behavior.events : [], context, cartProductIds, 2);
     function getStock(productId: number) {
         const stock = products?.find(product => product.id === productId)?.stock;
         return Number.isInteger(stock) && stock !== undefined ? Math.max(0, stock) : 0;
@@ -121,6 +128,17 @@ function Cart({ onClose }: CartProps) {
                                     <button type="button" className="cartItemRemove" aria-disabled={saving || undefined} onClick={() => {if (!saving) dispatch(removeFromCart(item.id));}} aria-label={`Xóa ${item.name} khỏi giỏ hàng`}><i className="fa-solid fa-trash" aria-hidden="true"></i></button>
                                 </article>
                             ))}
+                            {!stockLoading && !stockError && suggested.length > 0 && (
+                                <section className="cartRecommendations">
+                                    <h3>Gợi ý mua thêm</h3>
+                                    {suggested.map(product => (
+                                        <Link key={product.id} to={`/san-pham/${product.slug}`} onClick={onClose}>
+                                            <img src={product.image} alt="" loading="lazy" />
+                                            <span>{product.name}<small>{formatPrice(getProductPrice(product))}</small></span>
+                                        </Link>
+                                    ))}
+                                </section>
+                            )}
                         </div>
                         <div className="cartSummary">
                             <div className="cartSubtotal">

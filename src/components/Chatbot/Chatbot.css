@@ -1,0 +1,114 @@
+.chocobot {
+    position: fixed;
+    right: 26px;
+    bottom: 24px;
+    z-index: 100;
+    font-family: inherit;
+    color: #45291c;
+    font-size: 14px;
+}
+.chocobot-toggle {
+    position: relative;
+    float: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #633b26;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 16px #3e231b33;
+    transition: background 0.2s, transform 0.2s;
+}
+.chocobot-toggle svg {
+    width: 30px;
+    height: 30px;
+}
+.chocobot-toggle:hover {
+    background: #74462e;
+    transform: translateY(-2px);
+}
+.chocobot-toggle:focus-visible {
+    outline: 2px solid #633b26;
+    outline-offset: 4px;
+}
+.chocobot-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #45291c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.chocobot-tooltip::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-left-color: #45291c;
+}
+.chocobot-toggle:hover .chocobot-tooltip,
+.chocobot-toggle:focus-visible .chocobot-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .chocobot-toggle, .chocobot-tooltip { transition: none; }
+}
+.chocobot-panel {
+    display: flex;
+    flex-direction: column;
+    width: 370px;
+    height: 530px;
+    max-width: calc(100vw - 52px);
+    max-height: calc(100vh - 110px);
+    margin-bottom: 12px;
+    background: #fffaf5;
+    border: 1px solid #ddc9b9;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px #3e231b30;
+}
+.chocobot-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #633b26;
+    color: #fff;
+}
+.chocobot-header div { flex: 1; }
+.chocobot-header strong { display: block; font-size: 18px; }
+.chocobot-header span { display: block; font-size: 12px; margin-top: 3px; }
+.chocobot-header button { border: 0; background: transparent; color: #fff; font-size: 24px; cursor: pointer; }
+.chocobot-messages { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.chocobot-message { padding: 10px 12px; border-radius: 12px; max-width: 92%; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.chocobot-bot { align-self: flex-start; background: #f2e5d7; }
+.chocobot-user { align-self: flex-end; background: #74462e; color: #fff; }
+.chocobot-product { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding: 7px; border-radius: 8px; background: #fff; text-decoration: none; color: #45291c; }
+.chocobot-product img { width: 48px; height: 48px; object-fit: cover; border-radius: 5px; }
+.chocobot-product small { display: block; color: #9b492e; }
+.chocobot-link { display: block; color: #663921; text-decoration: underline; margin-top: 6px; font-weight: 600; }
+.chocobot-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+.chocobot-suggestions button { background: #fff; border: 1px solid #c9a78e; color: #633b26; padding: 6px 8px; border-radius: 14px; cursor: pointer; font-size: 12px; }
+.chocobot-form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #e8d9cc; }
+.chocobot-form input { flex: 1; min-width: 0; border: 1px solid #d3b8a4; border-radius: 8px; padding: 9px; font: inherit; }
+.chocobot-form button { border: 0; border-radius: 8px; background: #633b26; color: #fff; padding: 0 14px; font-weight: 600; cursor: pointer; }
+.chocobot button:disabled { opacity: .5; cursor: not-allowed; }
+.chocobot-note { color: #776252; font-size: 11px; text-align: center; padding: 0 8px 8px; }

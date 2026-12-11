@@ -1,0 +1,44 @@
+.personalized-products {
+    padding: 70px 10%;
+    background: #fff9f4;
+    color: #3d241c;
+}
+.personalized-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.personalized-header h2 {
+    margin: 10px 0;
+    font-family: var(--font-site);
+    font-size: 42px;
+}
+.personalized-header p {
+    margin: 10px 0;
+    color: #756258;
+}
+.personalized-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+}
+.personalized-controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+.personalized-controls input {
+    accent-color: #633b26;
+}
+.personalized-controls button {
+    background: transparent;
+    border: 1px solid #a88b78;
+    color: #633b26;
+    padding: 7px 12px;
+    cursor: pointer;
+    font: inherit;
+}
+.personalized-controls button:disabled { opacity: .5; cursor: default; }
+.personalized-header .personalized-note { font-size: 13px; }

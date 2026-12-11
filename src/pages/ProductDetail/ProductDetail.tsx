@@ -1,6 +1,9 @@
+import { recordProduct } from "../../data/behavior";
+import useBehavior from "../../hooks/useBehavior";
+import { rankProducts } from "../../ai/personalization";
 import { PRODUCTS_API, getProductBySlugUrl } from "../../api/productApi";
 import {Link, useParams} from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MAX_CART_QUANTITY } from "../../data/cart";
 import { getStockText, getStockClass } from "../../data/stock";
 import type { Product } from "../../data/products";
@@ -37,6 +40,12 @@ function ProductDetailContent({ slug }: { slug: string }) {
     const { favoriteIds, toggleFavorite } = useWishlist();
 
     const [reviewSummary, setReviewSummary] = useState<ReviewSummary | null>(null);
+
+    const behavior = useBehavior();
+    const productId = product?.id;
+    useEffect(() => {
+        if (!loading && !error && productId && behavior.enabled && !behavior.busy) recordProduct("view", productId);
+    }, [productId, loading, error, behavior.scope, behavior.enabled, behavior.busy]);
 
     if (loading) {
         return (
@@ -83,15 +92,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
         if (message) setCartNotice({ slug: product.slug, message });
     };
 
-    const sameCategoryProducts = (productsData || []).filter(
-        (item) => item.category === product.category && item.id !== product.id
-    );
-
-    const otherCategoryProducts = (productsData || []).filter(
-        (item) => item.category !== product.category && item.id !== product.id
-    );
-
-    const recommendedProducts = [...sameCategoryProducts, ...otherCategoryProducts,].slice(0, 5);
+    const recommendedProducts = rankProducts(productsData || [], behavior.enabled ? behavior.events : [], [product], [], 5);
 
     return (
         <main className="product-detail">
@@ -293,8 +294,11 @@ function ProductDetailContent({ slug }: { slug: string }) {
                     <p>Đang tải sản phẩm đề xuất...</p>
                 ) : recommendationsError ? (
                     <p>Không thể tải sản phẩm đề xuất.</p>
+                ) : recommendedProducts.length === 0 ? (
+                    <p>Hiện chưa có sản phẩm đề xuất còn hàng.</p>
                 ) : (
                     <ProductCarousel
+                        key={recommendedProducts.map(p => p.id).join("-")}
                         products={recommendedProducts}
                         variant="recommend"
                         showAddButton={false}

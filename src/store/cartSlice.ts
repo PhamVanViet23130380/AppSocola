@@ -1,3 +1,4 @@
+import { recordProduct } from "../data/behavior";
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { addCartItem, deleteCartItem, getCartItems, updateCartQuantity, type CartItem } from "../data/cart";
 import type { Product } from "../data/products";
@@ -45,7 +46,12 @@ type ChangeQuantityArgs = { id: number; quantity: number };
 
 export const addToCart = createAsyncThunk<CartItem, AddToCartArgs, CartThunkConfig>(
     "cart/add",
-    ({ product, quantity }) => addCartItem(product, quantity),
+    async ({ product, quantity }) => {
+        const userId = layCurrentUser()?.id;
+        const item = await addCartItem(product, quantity);
+        if (userId !== undefined && layCurrentUser()?.id === userId) recordProduct("cart", product.id);
+        return item;
+    },
     saveOptions
 );
 

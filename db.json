@@ -11,7 +11,7 @@
       "weightGrams": 80,
       "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg",
       "description": "GIỚI THIỆU\nSocola đen 70% mang đến vị cacao đậm cùng độ ngọt nhẹ, phù hợp với người yêu thích socola đen nhưng vẫn muốn sự cân bằng giữa ngọt và đắng. Thanh socola 80g thuận tiện để thưởng thức từng chút hoặc chia sẻ cùng người thân.\n\nHƯƠNG VỊ\nVị đắng đặc trưng của cacao xuất hiện trước, tiếp nối bằng vị ngọt nhẹ. Hương vị tập trung vào cacao, phù hợp với người muốn thưởng thức vị socola đen nguyên bản.\n\nGỢI Ý THƯỞNG THỨC\nBẻ thành từng miếng nhỏ và để socola tan chậm trong miệng. Có thể dùng cùng cà phê hoặc trà tùy sở thích.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt. Sau khi mở, bọc kín phần còn lại và tránh để gần thực phẩm có mùi mạnh. Tham khảo hướng dẫn cụ thể trên bao bì.",
-      "stock": 47
+      "stock": 46
     },
     {
       "id": 2,
@@ -2796,7 +2796,7 @@
     {
       "userId": 1,
       "date": "9/12/2026",
-      "status": "Đang giao",
+      "status": "Đã giao",
       "items": [
         {
           "productId": 1,
@@ -2816,15 +2816,16 @@
       "address": "hehe, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh",
       "deliveryDate": "Dự kiến 1–2 ngày làm việc",
       "paymentMethod": "Thanh toán khi nhận hàng (COD)",
-      "paymentStatus": "Chưa thanh toán",
+      "paymentStatus": "Đã thanh toán",
       "note": "",
       "stockDeducted": true,
-      "id": 7
+      "id": 7,
+      "receivedAt": "2026-12-10T17:16:04.252Z"
     },
     {
       "userId": 1,
       "date": "10/12/2026",
-      "status": "Chờ xác nhận",
+      "status": "Đang giao",
       "items": [
         {
           "productId": 4,
@@ -2848,6 +2849,34 @@
       "note": "",
       "stockDeducted": true,
       "id": 8
+    },
+    {
+      "userId": 1,
+      "date": "11/12/2026",
+      "status": "Chờ xác nhận",
+      "items": [
+        {
+          "productId": 1,
+          "productName": "Socola đen 70%",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739109/chocoluxe/products/socola-den-70.jpg",
+          "unitPrice": 116000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 116000,
+      "shippingFee": 30000,
+      "discount": 0,
+      "voucherCode": "",
+      "total": 146000,
+      "recipient": "Nguyễn Văn b",
+      "phone": "0123456789",
+      "address": "hehe, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh",
+      "deliveryDate": "Dự kiến 1–2 ngày làm việc",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "paymentStatus": "Chưa thanh toán",
+      "note": "",
+      "stockDeducted": true,
+      "id": 9
     }
   ],
   "users": [
@@ -2881,6 +2910,12 @@
       "email": "23130115@st.hcmuaf.edu.vn",
       "password": "cloud150305",
       "id": 4
+    },
+    {
+      "fullName": "a",
+      "email": "pduc@gmail.com",
+      "password": "User123",
+      "id": 5
     }
   ],
   "contact": [
@@ -2924,9 +2959,32 @@
       "userId": 3,
       "productId": 3,
       "id": 2
+    },
+    {
+      "userId": 1,
+      "productId": 1,
+      "id": 3
+    },
+    {
+      "userId": 1,
+      "productId": 9,
+      "id": 4
     }
   ],
-  "cartItems": [],
+  "cartItems": [
+    {
+      "userId": 1,
+      "productId": 9,
+      "name": "Socola hạt phỉ",
+      "slug": "socola-hat-phu-de",
+      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739118/chocoluxe/products/socola-hat-phu-de.jpg",
+      "price": 185000,
+      "originalPrice": 185000,
+      "weightGrams": 100,
+      "quantity": 1,
+      "id": 1
+    }
+  ],
   "vouchers": [
     {
       "id": 1,
