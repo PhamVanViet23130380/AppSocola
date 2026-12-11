@@ -20,6 +20,7 @@ export interface Product {
   weightGrams: number
   image: string
   description: string
+  createdAt?: string;
 }
 
 export const products: Product[] = [
