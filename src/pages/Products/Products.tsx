@@ -1,5 +1,4 @@
 import { PRODUCTS_API } from "../../api/productApi";
-import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { productCategories, type Product } from "../../data/products";
 import useAPI from "../../hooks/useAPI";
@@ -12,22 +11,40 @@ function Products() {
   const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
   const products = data || [];
   const [searchParams, setSearchParams] = useSearchParams();
-  const category = searchParams.get("category") ?? "all";
 
-  function setCategory(value: string) {
+  const category = searchParams.get("category") ?? "all";
+  const priceRange = searchParams.get("price") ?? "all";
+  const sortBy = searchParams.get("sort") ?? "default";
+
+  const requestedPage = Number(searchParams.get("page") ?? "1");
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+  function setPage(value: number) {
     const params = new URLSearchParams(searchParams);
-    if (value === "all") {
-      params.delete("category");
+
+    if (value === 1) {
+      params.delete("page");
     } else {
-      params.set("category", value);
+      params.set("page", String(value));
     }
+
     setSearchParams(params);
   }
 
+  function updateFilters(values: Record<string, string>) {
+    const params = new URLSearchParams(searchParams);
 
-  const [priceRange, setPriceRange] = useState("all");
-  const [sortBy, setSortBy] = useState("default");
-  const [page, setPage] = useState(1);
+    for (const [key, value] of Object.entries(values)) {
+      if (value === "all" || value === "default") {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    }
+
+    params.delete("page");
+    setSearchParams(params);
+  }
 
   const filteredProducts = products.filter((product) => {
     const matchCategory = category === "all" || product.category === category;
@@ -66,7 +83,7 @@ function Products() {
         <section className="products-toolbar" aria-label="Bộ lọc sản phẩm">
           <label className="products-filter">
             <span>Danh mục</span>
-            <select value={category} onChange={(event) => { setCategory(event.target.value); setPage(1); }}>
+            <select value={category} onChange={(event) => updateFilters({ category: event.target.value })}>
               {productCategories.map((item) => (
                 <option key={item.id} value={item.id}>{item.name}</option>
               ))}
@@ -75,7 +92,7 @@ function Products() {
 
           <label className="products-filter">
             <span>Khoảng giá</span>
-            <select value={priceRange} onChange={(event) => { setPriceRange(event.target.value); setPage(1); }}>
+            <select value={priceRange} onChange={(event) => updateFilters({ price: event.target.value })}>
               <option value="all">Tất cả mức giá</option>
               <option value="under-150">Dưới 150.000đ</option>
               <option value="150-250">Từ 150.000đ đến dưới 250.000đ</option>
@@ -85,7 +102,7 @@ function Products() {
 
           <label className="products-filter">
             <span>Sắp xếp theo</span>
-            <select value={sortBy} onChange={(event) => { setSortBy(event.target.value); setPage(1); }}>
+            <select value={sortBy} onChange={(event) => updateFilters({ sort: event.target.value })}>
               <option value="default">Mặc định</option>
               <option value="price-asc">Giá thấp đến cao</option>
               <option value="price-desc">Giá cao đến thấp</option>
@@ -93,11 +110,7 @@ function Products() {
           </label>
 
           {(category !== "all" || priceRange !== "all") && (
-            <button
-              type="button"
-              className="products-clear-filters"
-              onClick={() => { setCategory("all"); setPriceRange("all"); setPage(1); }}
-            >
+            <button type="button" className="products-clear-filters" onClick={() => updateFilters({ category: "all", price: "all" })}>
               Xóa bộ lọc
             </button>
           )}

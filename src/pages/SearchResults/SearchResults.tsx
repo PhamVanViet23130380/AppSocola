@@ -2,7 +2,7 @@ import { searchCategory } from "../../ai/personalization";
 import { recordSearch } from "../../data/behavior";
 import useBehavior from "../../hooks/useBehavior";
 import { PRODUCTS_API } from "../../api/productApi";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {Link, useSearchParams} from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import Pagination from "../../components/common/Pagination";
@@ -13,9 +13,23 @@ import "../Products/Products.css";
 const PAGE_SIZE = 8;
 
 function SearchResults() {
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const keyword = searchParams.get("search")?.trim() ?? "";
-    const [page, setPage] = useState(1);
+
+    const requestedPage = Number(searchParams.get("page") ?? "1");
+    const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+    function setPage(value: number) {
+        const params = new URLSearchParams(searchParams);
+
+        if (value === 1) {
+            params.delete("page");
+        } else {
+            params.set("page", String(value));
+        }
+
+        setSearchParams(params);
+    }
     const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
 
     const searchTerm = keyword.toLowerCase();
