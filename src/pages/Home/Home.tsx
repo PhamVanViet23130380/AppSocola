@@ -7,11 +7,10 @@ import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent } from "../../utils/productPrice";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
 import { websiteImages } from "../../data/websiteImages";
+import { API_BASE_URL } from "../../api/apiConfig";
+import type { Order } from "../../data/orders";
 
 const bannerHome = websiteImages.homeBanner;
-
-const bestSellerIds = [4, 1, 7, 10, 12];
-
 
 function Home() {
     const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
@@ -19,11 +18,44 @@ function Home() {
     const {data: categories, loading: categoriesLoading, error: categoriesError,} = useAPI<Category[]>(CATEGORIES_API);
 
     const products = data || [];
+
+    const { data: deliveredOrders, loading: ordersLoading, error: ordersError } =
+        useAPI<Order[]>(`${API_BASE_URL}/orders?status=${encodeURIComponent("Đã giao")}`);
+
+    const soldByProduct = new Map<number, number>();
+
+    for (const order of deliveredOrders ?? []) {
+        for (const item of order.items ?? []) {
+            const sold = soldByProduct.get(item.productId) ?? 0;
+            soldByProduct.set(item.productId, sold + item.quantity);
+        }
+    }
+
+    const bestSellerProducts = products
+        .filter((product) => soldByProduct.has(Number(product.id)))
+        .sort((a, b) =>
+            (soldByProduct.get(Number(b.id)) ?? 0) -
+            (soldByProduct.get(Number(a.id)) ?? 0)
+        )
+        .slice(0, 5);
+
+    console.log("Bán chạy", {
+        api: API_BASE_URL,
+        orders: deliveredOrders?.map((order) => ({
+            id: order.id,
+            items: order.items?.map(({ productId, quantity }) => ({ productId, quantity })),
+        })),
+        sales: Array.from(soldByProduct.entries()),
+        product1: products.find((product) => Number(product.id) === 1)?.name,
+        result: bestSellerProducts.length,
+    });
+
     const flashSaleProducts = products.filter((product) => getDiscountPercent(product) > 0).slice(0, 5);
-    const newProducts = products.slice(5, 10);
-    const bestSellerProducts = bestSellerIds
-        .map((id) => products.find((product) => product.id === id))
-        .filter((product) => product !== undefined);
+    const newProducts = products.map((product) => ({product, createdTime: Date.parse(product.createdAt ?? ""),}))
+        .filter(({ createdTime }) => Number.isFinite(createdTime))
+        .sort((a, b) => b.createdTime - a.createdTime)
+        .slice(0, 6)
+        .map(({ product }) => product);
 
     return (
         <main className="home-page">
@@ -152,10 +184,12 @@ function Home() {
                     <p>Những hương vị được yêu thích và lựa chọn nhiều nhất tại ChocoLuxe.</p>
                 </div>
 
-                {loading ? (
-                    <p>Đang tải sản phẩm...</p>
-                ) : error ? (
-                    <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                {loading || ordersLoading ? (
+                    <p>Đang tải sản phẩm bán chạy...</p>
+                ) : error || ordersError ? (
+                    <p role="alert">
+                        Không thể tải sản phẩm bán chạy. {ordersError || error}
+                    </p>
                 ) : bestSellerProducts.length === 0 ? (
                     <p>Chưa có sản phẩm bán chạy.</p>
                 ) : (
