@@ -44,8 +44,8 @@ async function shipOnline() {
     const { data: order, error } = await supabase.from("orders")
         .select("id,status,paymentMethod,stockDeducted,items")
         .eq("id", id).single();
-    if (error || !order) throw new Error("Không đọc được đơn hàng trên Supabase. Kiểm tra ID và cấu hình.");
-    checkOrder(order);
+    if (error) throw new Error(`${error.code || ""}: ${error.message}`);
+    if (!order) throw new Error("Không tìm thấy đơn hàng.");    checkOrder(order);
     const { data: updated, error: updateError } = await supabase.from("orders")
         .update({ status: "Đang giao" })
         .eq("id", id)
