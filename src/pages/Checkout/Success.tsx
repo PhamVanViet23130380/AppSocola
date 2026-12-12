@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation, useSearchParams } from "react-router"
-import { getMyOrder, type Order } from "../../data/orders"
-import { formatPrice } from "../../data/checkout"
+import { getMyOrder, type Order } from "../../api/orderApi"
+import { formatPrice } from "../../api/checkoutApi"
 import "./Success.css"
 
 function OrderSuccess() {

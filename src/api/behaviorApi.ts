@@ -1,5 +1,5 @@
-import { getSupabase, useSupabase } from "../api/supabase";
-import { layCurrentUser } from "./users";
+import { getSupabase, useSupabase } from "./supabase";
+import { layCurrentUser } from "./authApi";
 import { historyDays, historyLimit, validHistory, type Behavior, type BehaviorAction, type Category } from "../ai/personalization";
 
 type State = { scope: string; enabled: boolean; events: Behavior[]; busy: boolean; error: string };

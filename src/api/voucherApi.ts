@@ -1,13 +1,6 @@
-import { apiRequest } from "../api/apiConfig"
-
-export type Voucher = {
-    id: number
-    code: string
-    type: "percent" | "shipping"
-    value: number
-    minSubtotal: number
-    active: boolean
-}
+import type { Voucher } from "../types/voucher";
+export type { Voucher } from "../types/voucher";
+import { apiRequest } from "./apiConfig"
 
 export function calculateVoucher(voucher: Voucher, subtotal: number, shippingFee: number) {
     if (!voucher.active) throw new Error("Mã giảm giá không còn hiệu lực.")

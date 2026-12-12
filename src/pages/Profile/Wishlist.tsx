@@ -1,11 +1,11 @@
 import { PRODUCTS_API } from "../../api/productApi";
 import { Link } from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import useAPI from "../../hooks/useAPI";
 import useWishlist from "../../hooks/useWishlist";
 import "../Products/Products.css";
-import { logout } from "../../data/users";
+import { logout } from "../../api/authApi";
 
 function Wishlist() {
     const { favoriteIds, wishlistLoading, wishlistError } = useWishlist();

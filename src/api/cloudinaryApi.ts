@@ -1,5 +1,5 @@
-import type { Product } from "./products";
-import { updateProduct } from "../api/productApi";
+import type { Product } from "../types/product";
+import { updateProduct } from "./productApi";
 
 const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;

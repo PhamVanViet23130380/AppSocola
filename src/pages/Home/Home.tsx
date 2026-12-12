@@ -1,14 +1,13 @@
+import useBestSellers from "../../hooks/useBestSellers";
 import PersonalizedProducts from "../../components/PersonalizedProducts/PersonalizedProducts";
 import { CATEGORIES_API, PRODUCTS_API, type Category } from "../../api/productApi";
 import {Link} from "react-router";
 import "./Home.css";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent } from "../../utils/productPrice";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
-import { websiteImages } from "../../data/websiteImages";
-import { API_BASE_URL } from "../../api/apiConfig";
-import type { Order } from "../../data/orders";
+import { websiteImages } from "../../constants/websiteImages";
 
 const bannerHome = websiteImages.homeBanner;
 
@@ -19,36 +18,12 @@ function Home() {
 
     const products = data || [];
 
-    const { data: deliveredOrders, loading: ordersLoading, error: ordersError } =
-        useAPI<Order[]>(`${API_BASE_URL}/orders?status=${encodeURIComponent("Đã giao")}`);
-
-    const soldByProduct = new Map<number, number>();
-
-    for (const order of deliveredOrders ?? []) {
-        for (const item of order.items ?? []) {
-            const sold = soldByProduct.get(item.productId) ?? 0;
-            soldByProduct.set(item.productId, sold + item.quantity);
-        }
-    }
-
+    const { data: bestSellerStats, loading: ordersLoading, error: ordersError } = useBestSellers();
+    const soldByProduct = new Map(bestSellerStats.map(item => [Number(item.product_id), Number(item.sold_quantity)]));
     const bestSellerProducts = products
-        .filter((product) => soldByProduct.has(Number(product.id)))
-        .sort((a, b) =>
-            (soldByProduct.get(Number(b.id)) ?? 0) -
-            (soldByProduct.get(Number(a.id)) ?? 0)
-        )
+        .filter(product => (soldByProduct.get(Number(product.id)) ?? 0) > 0)
+        .sort((a, b) => (soldByProduct.get(Number(b.id)) ?? 0) - (soldByProduct.get(Number(a.id)) ?? 0) || Number(a.id) - Number(b.id))
         .slice(0, 5);
-
-    console.log("Bán chạy", {
-        api: API_BASE_URL,
-        orders: deliveredOrders?.map((order) => ({
-            id: order.id,
-            items: order.items?.map(({ productId, quantity }) => ({ productId, quantity })),
-        })),
-        sales: Array.from(soldByProduct.entries()),
-        product1: products.find((product) => Number(product.id) === 1)?.name,
-        result: bestSellerProducts.length,
-    });
 
     const flashSaleProducts = products.filter((product) => getDiscountPercent(product) > 0).slice(0, 5);
     const newProducts = products.map((product) => ({product, createdTime: Date.parse(product.createdAt ?? ""),}))
@@ -135,7 +110,7 @@ function Home() {
                     </div>
 
                     <div className="flashsale-time">
-                        <span>Kêt thúc sau</span>
+                        <span>Kết thúc sau</span>
                         <strong>02 : 15 : 30</strong>
                     </div>
                 </div>
@@ -144,7 +119,7 @@ function Home() {
                     {loading ? (
                         <p>Đang tải sản phẩm...</p>
                     ) : error ? (
-                        <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                        <p>Không thể tải sản phẩm. Vui lòng thử lại.</p>
                     ) : flashSaleProducts.length === 0 ? (
                         <p>Chưa có sản phẩm.</p>
                     ) : (
@@ -167,7 +142,7 @@ function Home() {
                 {loading ? (
                     <p>Đang tải sản phẩm...</p>
                 ) : error ? (
-                    <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                    <p>Không thể tải sản phẩm. Vui lòng thử lại.</p>
                 ) : newProducts.length === 0 ? (
                     <p>Chưa có sản phẩm mới.</p>
                 ) : (
@@ -188,12 +163,12 @@ function Home() {
                     <p>Đang tải sản phẩm bán chạy...</p>
                 ) : error || ordersError ? (
                     <p role="alert">
-                        Không thể tải sản phẩm bán chạy. {ordersError || error}
+                        Không thể tải sản phẩm bán chạy. Vui lòng thử lại.
                     </p>
                 ) : bestSellerProducts.length === 0 ? (
                     <p>Chưa có sản phẩm bán chạy.</p>
                 ) : (
-                    <ProductCarousel products={bestSellerProducts} variant="hot" />
+                    <ProductCarousel key={bestSellerProducts.map(product => product.id).join("-")} products={bestSellerProducts} variant="hot" />
                 )}
             </section>
 

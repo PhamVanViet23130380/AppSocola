@@ -1,7 +1,8 @@
 import { NEWS_API } from "../../api/newsApi";
 import { useState } from "react";
 import { Link } from "react-router";
-import { newsCategories, getNewsCategoryName, type NewsArticle } from "../../data/news";
+import { newsCategories, getNewsCategoryName } from "../../constants/newsCategories";
+import type { NewsArticle } from "../../types/news";
 import useAPI from "../../hooks/useAPI";
 import "./News.css";
 
@@ -45,7 +46,7 @@ function News() {
                     {loading ? "Đang tải bài viết..." : error ? "Không thể tải bài viết" : `Có ${filteredNews.length} bài viết`}
                 </p>
 
-                {error && <p className="news-count">{error}. Hãy kiểm tra JSON Server.</p>}
+                {error && <p className="news-count">{error}. Vui lòng thử lại.</p>}
 
                 {!loading && !error && (
                     <div className="news-grid">

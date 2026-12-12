@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import "../Login/Login.css";
 import { Link, useNavigate } from "react-router";
-import { register } from "../../data/users";
+import { register } from "../../api/authApi";
 
 function Register() {
     const [showPassword, setShowPassword] = useState(false);

@@ -1,12 +1,12 @@
 import { searchCategory } from "../../ai/personalization";
-import { recordSearch } from "../../data/behavior";
+import { recordSearch } from "../../api/behaviorApi";
 import useBehavior from "../../hooks/useBehavior";
 import { PRODUCTS_API } from "../../api/productApi";
 import { useEffect } from "react";
 import {Link, useSearchParams} from "react-router";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import Pagination from "../../components/common/Pagination";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import useAPI from "../../hooks/useAPI";
 import "../Products/Products.css";
 

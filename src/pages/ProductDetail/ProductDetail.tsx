@@ -1,12 +1,12 @@
-import { recordProduct } from "../../data/behavior";
+import { recordProduct } from "../../api/behaviorApi";
 import useBehavior from "../../hooks/useBehavior";
 import { rankProducts } from "../../ai/personalization";
 import { PRODUCTS_API, getProductBySlugUrl } from "../../api/productApi";
 import {Link, useParams} from "react-router";
 import { useEffect, useState } from "react";
-import { MAX_CART_QUANTITY } from "../../data/cart";
-import { getStockText, getStockClass } from "../../data/stock";
-import type { Product } from "../../data/products";
+import { MAX_CART_QUANTITY } from "../../api/cartApi";
+import { getStockText, getStockClass } from "../../utils/stock";
+import type { Product } from "../../types/product";
 import useAddToCart from "../../hooks/useAddToCart";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
@@ -59,7 +59,7 @@ function ProductDetailContent({ slug }: { slug: string }) {
         return (
             <main className="product-detail product-detail-empty">
                 <h1>Không thể tải sản phẩm</h1>
-                <p>{error}. Hãy kiểm tra JSON Server.</p>
+                <p>{error}. Vui lòng thử lại.</p>
                 <Link to="/san-pham">Quay lại Sản phẩm</Link>
             </main>
         );

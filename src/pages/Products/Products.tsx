@@ -1,6 +1,7 @@
 import { PRODUCTS_API } from "../../api/productApi";
 import { Link, useSearchParams } from "react-router";
-import { productCategories, type Product } from "../../data/products";
+import type { Product } from "../../types/product";
+import { productCategories } from "../../constants/productCategories";
 import useAPI from "../../hooks/useAPI";
 import { getProductPrice } from "../../utils/productPrice";
 import ProductCard from "../../components/ProductCard/ProductCard";
@@ -132,7 +133,7 @@ function Products() {
           {loading ? (
             <p className="products-empty">Đang tải sản phẩm...</p>
           ) : error ? (
-            <p className="products-empty">{error}. Hãy kiểm tra JSON Server.</p>
+            <p className="products-empty">{error}. Vui lòng thử lại.</p>
           ) : visibleProducts.length > 0 ? (
             <div className="products-grid">
               {visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}

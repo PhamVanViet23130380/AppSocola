@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import { buildProfile, rankProducts } from "../../ai/personalization";
-import { clearBehavior, getBehavior, refreshBehavior, setPersonalization } from "../../data/behavior";
+import { clearBehavior, getBehavior, refreshBehavior, setPersonalization } from "../../api/behaviorApi";
 import useBehavior from "../../hooks/useBehavior";
 import ProductCarousel from "../ProductCarousel/ProductCarousel";
 import ConfirmModal from "../common/ConfirmModal";

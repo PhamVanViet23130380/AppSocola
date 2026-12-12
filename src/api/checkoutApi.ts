@@ -1,8 +1,8 @@
-import { getCartItems, type CartItem } from "./cart"
-import { checkOrderStock } from "./stock"
-import { getProducts } from "../api/productApi"
+import { getCartItems, type CartItem } from "./cartApi"
+import { checkOrderStock } from "../utils/stock"
+import { getProducts } from "./productApi"
 import { getProductPrice } from "../utils/productPrice"
-import type { AddressEntry } from "./account"
+import type { AddressEntry } from "./accountApi"
 
 export function formatPrice(price: number) {
     return price.toLocaleString("vi-VN") + " đ"

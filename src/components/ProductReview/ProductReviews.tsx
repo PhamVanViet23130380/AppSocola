@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { useSearchParams } from "react-router";
-import { createProductReview, checkReviewPermission, type Review } from "../../data/reviews";
+import { createProductReview, checkReviewPermission, type Review } from "../../api/reviewApi";
 import { API_BASE_URL } from "../../api/apiConfig";
-import { layCurrentUser } from "../../data/users";
+import { layCurrentUser } from "../../api/authApi";
 import useAPI from "../../hooks/useAPI";
 import "./ProductReviews.css";
 

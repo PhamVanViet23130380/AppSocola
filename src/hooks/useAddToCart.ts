@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router";
-import type { Product } from "../data/products";
-import { layCurrentUser } from "../data/users";
+import type { Product } from "../types/product";
+import { layCurrentUser } from "../api/authApi";
 import { addToCart } from "../store/cartSlice";
 import type { AppDispatch, RootState } from "../store/store";
 

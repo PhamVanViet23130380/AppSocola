@@ -1,6 +1,7 @@
 import { NEWS_API, getNewsBySlugUrl } from "../../api/newsApi";
 import { Link, useParams } from "react-router";
-import { getNewsCategoryName, type NewsArticle } from "../../data/news";
+import { getNewsCategoryName } from "../../constants/newsCategories";
+import type { NewsArticle } from "../../types/news";
 import useAPI from "../../hooks/useAPI";
 import "./NewsDetail.css";
 
@@ -31,7 +32,7 @@ function NewsDetailContent({ slug }: { slug: string }) {
             <main className="news-detail-page">
                 <div className="news-detail-container">
                     <h1>Không thể tải bài viết</h1>
-                    <p>{error}. Hãy kiểm tra JSON Server.</p>
+                    <p>{error}. Vui lòng thử lại.</p>
                     <Link to="/tin-tuc">Quay lại Tin tức</Link>
                 </div>
             </main>

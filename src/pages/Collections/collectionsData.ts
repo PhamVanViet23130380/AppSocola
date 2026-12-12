@@ -1,4 +1,4 @@
-import { websiteImages } from "../../data/websiteImages";
+import { websiteImages } from "../../constants/websiteImages";
 export const collectionCategories = [
   { id: "all", label: "Tất cả bộ sưu tập" },
   { id: "valentine", label: "Valentine" },

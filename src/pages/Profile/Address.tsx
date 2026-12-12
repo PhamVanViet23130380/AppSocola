@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import {
     AddressDefaultError, deleteAddress, formatAddress, getAddresses, saveAddress, setDefaultAddress,
     type AddressEntry, type AddressInput,
-} from "../../data/account"
+} from "../../api/accountApi"
 import addressAreas from "../../assets/address/addressAreas.json"
-import { logout } from "../../data/users"
+import { logout } from "../../api/authApi"
 
 const emptyAddress: AddressInput = {
     receiverName: "",

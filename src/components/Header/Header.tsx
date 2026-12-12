@@ -4,8 +4,8 @@ import "./Header.css"
 import { useEffect, useState } from "react"
 import {Link, useNavigate} from "react-router"
 import { useSelector } from "react-redux"
-import type { Product } from "../../data/products"
-import { layCurrentUser, logout } from "../../data/users"
+import type { Product } from "../../types/product"
+import { layCurrentUser, logout } from "../../api/authApi"
 import useAPI from "../../hooks/useAPI"
 import { getProductPrice } from "../../utils/productPrice"
 import type { RootState } from "../../store/store"
@@ -186,7 +186,7 @@ function Header() {
                     {loading ? (
                         <p className="searchEmpty">Đang tải sản phẩm...</p>
                     ) : error ? (
-                        <p className="searchEmpty">Không thể kết nối API. Hãy kiểm tra JSON Server.</p>
+                        <p className="searchEmpty">Không thể kết nối API. Vui lòng thử lại.</p>
                     ) : searchText.trim() ? (
                         <p className="searchEmpty" aria-live="polite">Không tìm thấy sản phẩm</p>
                     ) : (

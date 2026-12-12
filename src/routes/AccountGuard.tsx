@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
-import { layCurrentUser } from "../data/users";
+import { layCurrentUser } from "../api/authApi";
 
 function AccountGuard() {
     const [currentUser, setCurrentUser] = useState(layCurrentUser);

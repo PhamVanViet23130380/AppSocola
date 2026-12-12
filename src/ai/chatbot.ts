@@ -1,8 +1,8 @@
 import { getProducts } from "../api/productApi";
 import { apiRequest } from "../api/apiConfig";
-import { layCurrentUser } from "../data/users";
-import type { Product } from "../data/products";
-import type { Voucher } from "../data/vouchers";
+import { layCurrentUser } from "../api/authApi";
+import type { Product } from "../types/product";
+import type { Voucher } from "../api/voucherApi";
 import { getProductPrice } from "../utils/productPrice";
 import { normalizeText, predictIntent, type Intent } from "./chatbotModel";
 

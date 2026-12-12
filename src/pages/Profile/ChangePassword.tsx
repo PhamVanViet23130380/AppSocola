@@ -1,9 +1,9 @@
 import { Link } from "react-router"
 import "./Profile.css"
 import "./ChangePassword.css"
-import { changePassword } from "../../data/account"
+import { changePassword } from "../../api/accountApi"
 import {FormEvent, useState} from "react";
-import { logout } from "../../data/users";
+import { logout } from "../../api/authApi";
 
 function ChangePassword() {
 

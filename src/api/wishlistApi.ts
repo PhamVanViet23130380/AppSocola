@@ -1,10 +1,6 @@
-import { apiRequest } from "../api/apiConfig";
-
-export type WishlistItem = {
-    id: number;
-    userId: number | string;
-    productId: number;
-};
+import type { WishlistItem } from "../types/wishlist";
+export type { WishlistItem } from "../types/wishlist";
+import { apiRequest } from "./apiConfig";
 
 export function getWishlist(userId: number | string) {
     return apiRequest<WishlistItem[]>(`/wishlist?userId=${userId}`);

@@ -1,4 +1,4 @@
-import { websiteImages } from "../../data/websiteImages";
+import { websiteImages } from "../../constants/websiteImages";
 import "./About.css";
 const pictures = [
   websiteImages.about1,

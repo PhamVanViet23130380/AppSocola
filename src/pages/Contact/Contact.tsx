@@ -1,5 +1,5 @@
 import { API_BASE_URL, apiFetch } from "../../api/apiConfig";
-import { websiteImages } from "../../data/websiteImages";
+import { websiteImages } from "../../constants/websiteImages";
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import "./Contact.css";
 

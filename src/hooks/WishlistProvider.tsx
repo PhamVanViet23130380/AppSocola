@@ -1,13 +1,13 @@
-import { recordProduct } from "../data/behavior";
+import { recordProduct } from "../api/behaviorApi";
 import {useEffect, useRef, useState, useSyncExternalStore, type ReactNode,} from "react";
 import { useLocation, useNavigate } from "react-router";
-import { layCurrentUser } from "../data/users";
+import { layCurrentUser } from "../api/authApi";
 import {
     getWishlist,
     addWishlistItem,
     removeWishlistItem,
     type WishlistItem,
-} from "../data/wishlist";
+} from "../api/wishlistApi";
 import { WishlistContext } from "./useWishlist";
 import NoticeModal from "../components/common/NoticeModal";
 

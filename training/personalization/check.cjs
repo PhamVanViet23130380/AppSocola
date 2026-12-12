@@ -56,7 +56,7 @@ console.log(`Ranking, all 4 categories, search, decay, cold start, stock and exc
 let user = null;
 const storage = new Map();
 global.localStorage = { getItem: k => storage.get(k) ?? null, setItem: (k,v) => storage.set(k,v) };
-const behavior = load('src/data/behavior.ts', { '../api/supabase': {useSupabase:false, getSupabase(){throw Error('Unexpected cloud call');}}, './users': {layCurrentUser: () => user}, '../ai/personalization':ai });
+const behavior = load('src/api/behaviorApi.ts', { './supabase': {useSupabase:false, getSupabase(){throw Error('Unexpected cloud call');}}, './authApi': {layCurrentUser: () => user}, '../ai/personalization':ai });
 const flush = () => new Promise(resolve => setTimeout(resolve, 10));
 (async () => {
     await behavior.refreshBehavior();

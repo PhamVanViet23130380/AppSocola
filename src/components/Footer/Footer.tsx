@@ -1,4 +1,4 @@
-import { websiteImages } from "../../data/websiteImages";
+import { websiteImages } from "../../constants/websiteImages";
 import "./Footer.css"
 import { Link, useMatch } from "react-router";
 import { CATEGORIES_API, type Category } from "../../api/productApi";

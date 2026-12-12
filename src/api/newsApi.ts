@@ -1,4 +1,4 @@
-import type { NewsArticle } from "../data/news";
+import type { NewsArticle } from "../types/news";
 import { API_BASE_URL, apiRequest } from "./apiConfig";
 
 export const NEWS_API = `${API_BASE_URL}/news`;
