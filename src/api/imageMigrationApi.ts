@@ -1,8 +1,8 @@
-import { apiRequest } from "../api/apiConfig";
-import { getProducts } from "../api/productApi";
-import { isCloudinaryImage, uploadImage } from "./cloudinary";
-import { websiteImages } from "./websiteImages";
-import type { WebsiteImageTarget } from "./websiteImageTargets";
+import { apiRequest } from "./apiConfig";
+import { getProducts } from "./productApi";
+import { isCloudinaryImage, uploadImage } from "./cloudinaryApi";
+import { websiteImages } from "../constants/websiteImages";
+import type { WebsiteImageTarget } from "../constants/websiteImageTargets";
 
 type ImageRecord = { id: number | string; image?: string; productImage?: string };
 

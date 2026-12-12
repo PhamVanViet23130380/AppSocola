@@ -1,4 +1,4 @@
-import type { Product } from "../data/products";
+import type { Product } from "../types/product";
 
 export function getDiscountPercent(product: Product): number {
   const value = product.discountPercent ?? 0;

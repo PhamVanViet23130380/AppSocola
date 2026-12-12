@@ -1,17 +1,9 @@
-import { getSupabase, useSupabase } from "../api/supabase";
-import { apiRequest } from "../api/apiConfig"
-import { getMyOrders } from "./orders"
-import { layCurrentUser } from "./users"
-
-export type Review = {
-    id: number
-    productId: number
-    userId: number | string
-    userName: string
-    rating: number
-    content: string
-    createdAt: string
-}
+import type { Review } from "../types/review";
+export type { Review } from "../types/review";
+import { getSupabase, useSupabase } from "./supabase";
+import { apiRequest } from "./apiConfig"
+import { getMyOrders } from "./orderApi"
+import { layCurrentUser } from "./authApi"
 
 export async function checkReviewPermission(productId: number) {
     const user = layCurrentUser()

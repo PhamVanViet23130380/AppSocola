@@ -1,9 +1,9 @@
-import { startBehavior } from "./data/behavior";
+import { startBehavior } from "./api/behaviorApi";
 import "./App.css";
 import { useEffect } from "react";
 import AppRoutes from "./routes/AppRoutes";
 import WishlistProvider from "./hooks/WishlistProvider";
-import { layCurrentUser } from "./data/users";
+import { layCurrentUser } from "./api/authApi";
 import { loadCart, resetCart } from "./store/cartSlice";
 import { store } from "./store/store";
 

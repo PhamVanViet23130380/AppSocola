@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { isCloudinaryImage } from "../../data/cloudinary";
-import { syncProductImages, migrateImage } from "../../data/websiteImageMigration";
-import { websiteImages } from "../../data/websiteImages";
-import { websiteImageTargets, type WebsiteImageKey, type WebsiteImageTarget } from "../../data/websiteImageTargets";
+import { isCloudinaryImage } from "../../api/cloudinaryApi";
+import { syncProductImages, migrateImage } from "../../api/imageMigrationApi";
+import { websiteImages } from "../../constants/websiteImages";
+import { websiteImageTargets, type WebsiteImageKey, type WebsiteImageTarget } from "../../constants/websiteImageTargets";
 import "./CloudinaryMigration.css";
 
 type ImageResults = Partial<Record<WebsiteImageKey, string>>;

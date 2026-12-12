@@ -1,4 +1,4 @@
-import { initializeAuth } from "./data/users";
+import { initializeAuth } from "./api/authApi";
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router'

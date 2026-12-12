@@ -1,24 +1,13 @@
-import { getProductById } from "../api/productApi";
-import { checkProductStock } from "./stock";
-import { apiRequest } from "../api/apiConfig";
+import type { CartItem } from "../types/cart";
+export type { CartItem } from "../types/cart";
+import { getProductById } from "./productApi";
+import { checkProductStock } from "../utils/stock";
+import { apiRequest } from "./apiConfig";
 import { getProductPrice } from "../utils/productPrice";
-import type { Product } from "./products";
-import { layCurrentUser } from "./users";
+import type { Product } from "../types/product";
+import { layCurrentUser } from "./authApi";
 
 export const MAX_CART_QUANTITY = 99;
-
-export type CartItem = {
-    id: number;
-    userId: number | string;
-    productId: number;
-    name: string;
-    slug: string;
-    image: string;
-    price: number;
-    originalPrice: number;
-    weightGrams: number;
-    quantity: number;
-};
 
 function currentCartUserId() {
     const user = layCurrentUser();

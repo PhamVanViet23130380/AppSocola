@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import { buildProfile, rankProducts } from "../../ai/personalization";
-import { clearBehavior, getBehavior, refreshBehavior, setPersonalization } from "../../data/behavior";
+import { clearBehavior, getBehavior, refreshBehavior, setPersonalization } from "../../api/behaviorApi";
 import useBehavior from "../../hooks/useBehavior";
 import ProductCarousel from "../ProductCarousel/ProductCarousel";
 import ConfirmModal from "../common/ConfirmModal";
@@ -52,7 +52,6 @@ export default function PersonalizedProducts({ products, loading, error }: Props
                     <button type="button" disabled={behavior.busy || deleting} onClick={() => setConfirmScope(behavior.scope)}>Xóa lịch sử gợi ý</button>
                     {behavior.error && <button type="button" onClick={() => void refreshBehavior()}>Thử lại</button>}
                 </div>
-                <p className="personalized-note">Khi bật, website lưu lượt xem, nhóm tìm kiếm, yêu thích, thêm giỏ và đơn đã nhận. Bạn có thể tắt hoặc xóa lịch sử bất cứ lúc nào.</p>
                 {behavior.error && <p role="alert">{behavior.error}</p>}
             </div>
             {loading ? <p>Đang tải sản phẩm...</p> : error ? <p>Không thể tải sản phẩm.</p> : recommended.length ? <ProductCarousel key={recommended.map(p => p.id).join("-")} products={recommended} variant="recommend" /> : <p>Hiện chưa có sản phẩm còn hàng.</p>}

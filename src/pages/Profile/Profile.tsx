@@ -2,8 +2,8 @@ import { useSupabase } from "../../api/supabase";
 import "./Profile.css"
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react"
 import { Link } from "react-router"
-import { formatAddress, getAddresses, getProfile, saveProfile, type ProfileData } from "../../data/account"
-import { logout } from "../../data/users"
+import { formatAddress, getAddresses, getProfile, saveProfile, type ProfileData } from "../../api/accountApi"
+import { logout } from "../../api/authApi"
 
 function kiemTraThongTin(profile: ProfileData) {
     const fullName = profile.fullName.trim()

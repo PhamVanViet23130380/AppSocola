@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import "./ProductCard.css";
-import type {Product} from "../../data/products";
+import type {Product} from "../../types/product";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
-import { getStockText, getStockClass } from "../../data/stock";
+import { getStockText, getStockClass } from "../../utils/stock";
 import useAddToCart from "../../hooks/useAddToCart";
 import useWishlist from "../../hooks/useWishlist";
 

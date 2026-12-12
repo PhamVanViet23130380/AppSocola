@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { getSupabase, useSupabase } from "../../api/supabase";
-import { isPasswordRecovery, logout } from "../../data/users";
+import { isPasswordRecovery, logout } from "../../api/authApi";
 
 function ResetPassword() {
     const [error, setError] = useState("");

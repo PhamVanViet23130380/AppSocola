@@ -1,8 +1,8 @@
-import { recordProduct } from "../data/behavior";
+import { recordProduct } from "../api/behaviorApi";
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { addCartItem, deleteCartItem, getCartItems, updateCartQuantity, type CartItem } from "../data/cart";
-import type { Product } from "../data/products";
-import { layCurrentUser } from "../data/users";
+import { addCartItem, deleteCartItem, getCartItems, updateCartQuantity, type CartItem } from "../api/cartApi";
+import type { Product } from "../types/product";
+import { layCurrentUser } from "../api/authApi";
 
 type CartState = {
     items: CartItem[];

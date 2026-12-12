@@ -1,17 +1,15 @@
+import useBestSellers from "../../hooks/useBestSellers";
 import PersonalizedProducts from "../../components/PersonalizedProducts/PersonalizedProducts";
 import { CATEGORIES_API, PRODUCTS_API, type Category } from "../../api/productApi";
 import {Link} from "react-router";
 import "./Home.css";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent } from "../../utils/productPrice";
 import ProductCarousel from "../../components/ProductCarousel/ProductCarousel";
-import { websiteImages } from "../../data/websiteImages";
+import { websiteImages } from "../../constants/websiteImages";
 
 const bannerHome = websiteImages.homeBanner;
-
-const bestSellerIds = [4, 1, 7, 10, 12];
-
 
 function Home() {
     const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
@@ -19,11 +17,20 @@ function Home() {
     const {data: categories, loading: categoriesLoading, error: categoriesError,} = useAPI<Category[]>(CATEGORIES_API);
 
     const products = data || [];
+
+    const { data: bestSellerStats, loading: ordersLoading, error: ordersError } = useBestSellers();
+    const soldByProduct = new Map(bestSellerStats.map(item => [Number(item.product_id), Number(item.sold_quantity)]));
+    const bestSellerProducts = products
+        .filter(product => (soldByProduct.get(Number(product.id)) ?? 0) > 0)
+        .sort((a, b) => (soldByProduct.get(Number(b.id)) ?? 0) - (soldByProduct.get(Number(a.id)) ?? 0) || Number(a.id) - Number(b.id))
+        .slice(0, 5);
+
     const flashSaleProducts = products.filter((product) => getDiscountPercent(product) > 0).slice(0, 5);
-    const newProducts = products.slice(5, 10);
-    const bestSellerProducts = bestSellerIds
-        .map((id) => products.find((product) => product.id === id))
-        .filter((product) => product !== undefined);
+    const newProducts = products.map((product) => ({product, createdTime: Date.parse(product.createdAt ?? ""),}))
+        .filter(({ createdTime }) => Number.isFinite(createdTime))
+        .sort((a, b) => b.createdTime - a.createdTime)
+        .slice(0, 6)
+        .map(({ product }) => product);
 
     return (
         <main className="home-page">
@@ -103,7 +110,7 @@ function Home() {
                     </div>
 
                     <div className="flashsale-time">
-                        <span>Kêt thúc sau</span>
+                        <span>Kết thúc sau</span>
                         <strong>02 : 15 : 30</strong>
                     </div>
                 </div>
@@ -112,7 +119,7 @@ function Home() {
                     {loading ? (
                         <p>Đang tải sản phẩm...</p>
                     ) : error ? (
-                        <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                        <p>Không thể tải sản phẩm. Vui lòng thử lại.</p>
                     ) : flashSaleProducts.length === 0 ? (
                         <p>Chưa có sản phẩm.</p>
                     ) : (
@@ -135,7 +142,7 @@ function Home() {
                 {loading ? (
                     <p>Đang tải sản phẩm...</p>
                 ) : error ? (
-                    <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                    <p>Không thể tải sản phẩm. Vui lòng thử lại.</p>
                 ) : newProducts.length === 0 ? (
                     <p>Chưa có sản phẩm mới.</p>
                 ) : (
@@ -152,14 +159,16 @@ function Home() {
                     <p>Những hương vị được yêu thích và lựa chọn nhiều nhất tại ChocoLuxe.</p>
                 </div>
 
-                {loading ? (
-                    <p>Đang tải sản phẩm...</p>
-                ) : error ? (
-                    <p>Không thể tải sản phẩm. Hãy kiểm tra JSON Server.</p>
+                {loading || ordersLoading ? (
+                    <p>Đang tải sản phẩm bán chạy...</p>
+                ) : error || ordersError ? (
+                    <p role="alert">
+                        Không thể tải sản phẩm bán chạy. Vui lòng thử lại.
+                    </p>
                 ) : bestSellerProducts.length === 0 ? (
                     <p>Chưa có sản phẩm bán chạy.</p>
                 ) : (
-                    <ProductCarousel products={bestSellerProducts} variant="hot" />
+                    <ProductCarousel key={bestSellerProducts.map(product => product.id).join("-")} products={bestSellerProducts} variant="hot" />
                 )}
             </section>
 

@@ -1,11 +1,15 @@
-import { websiteImages } from "../../data/websiteImages";
-import { useMatch } from "react-router"
+import { websiteImages } from "../../constants/websiteImages";
 import "./Footer.css"
+import { Link, useMatch } from "react-router";
+import { CATEGORIES_API, type Category } from "../../api/productApi";
+import useAPI from "../../hooks/useAPI";
 
 function Footer() {
     const isOrderPage = useMatch("/order") !== null
     const isSuccessPage = useMatch("/order/success") !== null
     const footerClass = (isOrderPage || isSuccessPage) ? "footer footerOrder" : "footer"
+
+    const { data: categories } = useAPI<Category[]>(CATEGORIES_API);
 
     return (
         <footer className={footerClass} id="contact">
@@ -20,12 +24,15 @@ function Footer() {
 
                 <div className="footerColumn">
                     <h2>SẢN PHẨM</h2>
-                    <a href="/#products">Sô cô la tươi Truffle</a>
-                    <a href="/#products">Sô cô la Single Origin</a>
-                    <a href="/#products">Sô cô la bọc hạt</a>
-                    <a href="/#products">Thanh trái cây và hạt</a>
-                    <a href="/#products">Bộ quà tặng</a>
-                    <a href="/#products">Bộ quà du lịch</a>
+                    {(categories ?? []).map((category) => (
+                        <Link
+                            key={category.id}
+                            to={`/san-pham?category=${encodeURIComponent(category.slug)}`}
+                        >
+                            {category.name}
+                        </Link>
+                    ))}
+                    <Link to="/san-pham">Xem tất cả sản phẩm</Link>
                 </div>
 
                 <div className="footerColumn">

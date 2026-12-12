@@ -1,7 +1,8 @@
 import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
 import { Link } from "react-router";
-import { productCategories, type Product } from "../../data/products";
+import type { Product } from "../../types/product";
+import { productCategories } from "../../constants/productCategories";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
@@ -86,7 +87,7 @@ function Offers() {
           {loading ? (
             <p className="offers-message">Đang tải sản phẩm ưu đãi...</p>
           ) : error ? (
-            <p className="offers-message">Không thể kết nối API. Hãy kiểm tra JSON Server.</p>
+            <p className="offers-message">Không thể kết nối API. Vui lòng thử lại.</p>
           ) : (
             <>
               <p className="offers-count">Có {sortedProducts.length} sản phẩm ưu đãi phù hợp</p>

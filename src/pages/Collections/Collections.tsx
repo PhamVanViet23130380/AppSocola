@@ -3,9 +3,9 @@ import { PRODUCTS_API } from "../../api/productApi";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { collectionCategories } from "./collectionsData";
-import type { Product } from "../../data/products";
+import type { Product } from "../../types/product";
 import useAPI from "../../hooks/useAPI";
-import { getStockText, getStockClass } from "../../data/stock";
+import { getStockText, getStockClass } from "../../utils/stock";
 import useAddToCart from "../../hooks/useAddToCart";
 import { getProductPrice } from "../../utils/productPrice";
 import "./Collections.css";
@@ -108,7 +108,7 @@ function Collections() {
             {loading
               ? "Đang tải bộ sưu tập..."
               : error || productsError
-                ? "Không thể kết nối API. Hãy kiểm tra JSON Server."
+                ? "Không thể kết nối API. Vui lòng thử lại."
                 : `Đang hiển thị ${filteredCollections.length} bộ sưu tập`}
           </p>
           <div className="collections-list">

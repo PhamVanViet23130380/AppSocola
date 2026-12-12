@@ -1,7 +1,7 @@
 import "./ProductCarousel.css";
 import { useState } from "react";
 import ProductCard, { type ProductCardVariant } from "../ProductCard/ProductCard";
-import type {Product} from "../../data/products";
+import type {Product} from "../../types/product";
 
 type ProductCarouselProps = {
     products: Product[];

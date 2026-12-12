@@ -1,4 +1,4 @@
-import { websiteImages } from "../data/websiteImages";
+import { websiteImages } from "../constants/websiteImages";
 import { Outlet, useMatch } from "react-router";
 import "../pages/Login/Login.css";
 import "./AuthLayout.css";

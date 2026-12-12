@@ -32,7 +32,7 @@ async function main() {
     const bot = load('src/ai/chatbot.ts', {
         '../api/productApi': { getProducts: async () => { if (offline) throw Error('offline'); return data.products; } },
         '../api/apiConfig': { apiRequest: async path => { assert.equal(path, '/vouchers'); return data.vouchers; } },
-        '../data/users': { layCurrentUser: () => signedIn ? { id: 1 } : null },
+        '../api/authApi': { layCurrentUser: () => signedIn ? { id: 1 } : null },
         '../utils/productPrice': price, './chatbotModel': model
     });
     const product = data.products.find(p => p.name === 'Socola đen 70%');

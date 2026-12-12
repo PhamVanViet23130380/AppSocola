@@ -1,4 +1,4 @@
-import type { Product } from "../data/products";
+import type { Product } from "../types/product";
 import { getProductPrice } from "../utils/productPrice";
 import tree from "../models/behaviorTree.json";
 

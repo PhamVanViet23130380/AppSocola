@@ -34,7 +34,7 @@ function from(table) {
     const q = {select(){return q;}, update(v){method='update';row=v;return q;},insert(v){method='insert';row=v;return q;}, delete(){method='delete';return q;},eq(_,v){filter=v;return q;},gte(_,v){cutoff=v;return q;},order(){return q;},limit(v){limit=v;return q;},maybeSingle(){return Promise.resolve(result());},single(){return Promise.resolve(result());},then(resolve,reject){return Promise.resolve(result()).then(resolve,reject);}};
     return q;
 }
-function newClient() { return load('src/data/behavior.ts', {'../api/supabase':{useSupabase:true,getSupabase:()=>({from})},'./users':{layCurrentUser:()=>user},'../ai/personalization':ai}); }
+function newClient() { return load('src/api/behaviorApi.ts', {'./supabase':{useSupabase:true,getSupabase:()=>({from})},'./authApi':{layCurrentUser:()=>user},'../ai/personalization':ai}); }
 const a = newClient();
 const flush = () => new Promise(r => setTimeout(r, 15));
 (async()=>{
