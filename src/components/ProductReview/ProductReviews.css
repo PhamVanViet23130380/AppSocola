@@ -269,21 +269,44 @@
 }
 
 
-@media (max-width: 768px){
-    .product-reviews {
-        margin-top: 32px;
-    }
+.review-photo-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
 
-    .product-reviews-heading{
-        padding: 10px 20px;
-        font-size: 18px;
-    }
+.review-photo-preview {
+    position: relative;
+    flex: 0 0 90px;
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+}
 
-    .product-reviews-panel{
-        padding: 20px;
-    }
+.review-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
 
-    .product-review-form{
-        padding: 20px 16px;
-    }
+.review-photo-preview .delete-image-btn {
+    position: absolute;
+    top: 1px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    color: black;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.review-photo-add {
+    width: 120px;
 }

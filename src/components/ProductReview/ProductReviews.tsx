@@ -30,9 +30,11 @@ function ProductReviews({productId, productName, onSummaryChange,}: ProductRevie
     const [checking, setChecking] = useState(fromOrder);
     const [rating, setRating] = useState(0);
     const [content, setContent] = useState("");
+    const [imageFiles, setImageFiles] = useState<File[]>([]);
     const [error, setError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [newReviews, setNewReviews] = useState<Review[]>([]);
+    const imageInputRef = useRef<HTMLInputElement>(null);
 
     const { data, loading, error: loadError } = useAPI<Review[]>(
         `${REVIEWS_URL}?productId=${productId}&_sort=id&_order=desc`
@@ -115,10 +117,11 @@ function ProductReviews({productId, productName, onSummaryChange,}: ProductRevie
         setIsSubmitting(true);
 
         try {
-            const savedReview = await createProductReview(productId, rating, reviewContent);
+            const savedReview = await createProductReview(productId, rating, reviewContent, imageFiles);
             setNewReviews((previous) => [savedReview, ...previous]);
             setRating(0);
             setContent("");
+            setImageFiles([]);
             setShowForm(false);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Chưa lưu được đánh giá. Bạn thử lại nhé.");
@@ -197,20 +200,71 @@ function ProductReviews({productId, productName, onSummaryChange,}: ProductRevie
                                 Nội dung đánh giá
                             </label>
 
-                            <textarea
-                                id="review-content"
-                                name="content"
-                                rows={5}
-                                placeholder="Chia sẻ cảm nhận của bạn về sản phẩm..."
-                                value={content}
-                                onChange={(event) => setContent(event.target.value)}
-                                maxLength={1000}
-                                required
-                                aria-describedby="review-content-count"/>
+                            <textarea id="review-content" name="content" rows={5} placeholder="Chia sẻ cảm nhận của bạn về sản phẩm..."
+                                value={content} onChange={(event) =>
+                                setContent(event.target.value)} maxLength={1000} required aria-describedby="review-content-count"/>
 
                             <p className="product-review-character-count">
                                 {content.length}/1000 ký tự
                             </p>
+                        </div>
+
+
+                        <div className="product-review-field">
+                            <p className="review-photo-heading">
+                                <strong>Ảnh đính kèm</strong>
+                                <span> {imageFiles.length}/5 ảnh</span>
+                            </p>
+
+                            <input ref={imageInputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden disabled={isSubmitting}
+                                onChange={(event) => {
+                                    const selectedFiles = Array.from(event.currentTarget.files ?? []);
+                                    event.currentTarget.value = "";
+
+                                    if (imageFiles.length + selectedFiles.length > 5) {
+                                        setError("Bạn chỉ được đính kèm tối đa 5 ảnh.");
+                                        return;
+                                    }
+
+                                    setError("");
+                                    setImageFiles([...imageFiles, ...selectedFiles]);
+                                }}
+                            />
+
+                            <div className="review-photo-list">
+                                {imageFiles.map((file, index) => (
+                                    <div className="review-photo-preview" key={`${file.name}-${index}`}>
+                                        <img alt={file.name} style={{width: 75, height: 75, objectFit: "cover", borderRadius: 6,}}
+                                             ref={(element) => {
+                                                 if (!element) return;
+                                                 const previewUrl = URL.createObjectURL(file);
+                                                 element.src = previewUrl;
+                                                 return () => URL.revokeObjectURL(previewUrl);
+                                             }}
+                                        />
+
+                                        <button type="button" className="delete-image-btn" aria-label={`Bỏ ảnh ${index + 1}`} disabled={isSubmitting}
+                                                onClick={() => {
+                                                    setImageFiles(previous =>
+                                                        previous.filter((_, fileIndex) => fileIndex !== index)
+                                                    );
+                                                    setError("");
+                                                }}
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {imageFiles.length < 5 && (
+                                <button type="button" className="review-photo-add" disabled={isSubmitting} onClick={() => imageInputRef.current?.click()}>
+                                    <span aria-hidden="true">+ </span>
+                                    Thêm ảnh
+                                </button>
+                            )}
+
+
                         </div>
 
                         <div className="product-review-form-actions">
@@ -250,6 +304,10 @@ function ProductReviews({productId, productName, onSummaryChange,}: ProductRevie
                                 <p className="product-review-item-content">
                                     {review.content}
                                 </p>
+
+                                {(review.images ?? []).map((url) => (
+                                    <img key={url} src={url} width={75} height={75} style={{ marginRight: "10px", objectFit: "cover" }} loading="lazy"/>
+                                ))}
                             </article>
                         ))}
                     </div>
