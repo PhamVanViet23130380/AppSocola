@@ -67,7 +67,7 @@
       "weightGrams": 80,
       "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-vanilla.jpg",
       "description": "GIỚI THIỆU\nSocola sữa vanilla kết hợp vị socola sữa ngọt dịu với hương vanilla nhẹ nhàng. Đây là lựa chọn dành cho người thích hương vị mềm mại và muốn một chút khác biệt so với socola sữa truyền thống.\n\nHƯƠNG VỊ\nVị sữa hòa quyện cùng cacao nhẹ, điểm thêm hương vanilla dịu. Tổng thể thiên về sự ngọt ngào, dễ thưởng thức và không quá đậm vị cacao.\n\nGỢI Ý THƯỞNG THỨC\nThưởng thức trực tiếp hoặc dùng cùng bánh quy, trà và các món tráng miệng tùy sở thích. Bẻ từng miếng nhỏ để cảm nhận rõ hương vanilla.\n\nBẢO QUẢN\nGiữ nơi khô ráo, thoáng mát, tránh ánh nắng và nguồn nhiệt. Bọc kín sau khi mở để hạn chế tiếp xúc với độ ẩm và mùi từ thực phẩm khác. Tham khảo hướng dẫn cụ thể trên bao bì.",
-      "stock": 25,
+      "stock": 24,
       "createdAt": "2026-12-06T08:00:00+07:00"
     },
     {
@@ -2887,6 +2887,34 @@
       "note": "",
       "stockDeducted": true,
       "id": 9
+    },
+    {
+      "userId": 4,
+      "date": "13/12/2026",
+      "status": "Đã giao",
+      "items": [
+        {
+          "productId": 5,
+          "productName": "Socola sữa vanilla",
+          "productImage": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739114/chocoluxe/products/socola-sua-vanilla.jpg",
+          "unitPrice": 108000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 108000,
+      "shippingFee": 30000,
+      "discount": 0,
+      "voucherCode": "",
+      "total": 138000,
+      "recipient": "Huy Hoàng",
+      "phone": "0329742945",
+      "address": "11, Xã Vĩnh Thành, Huyện Chợ Lách, Bến Tre",
+      "deliveryDate": "Dự kiến 1–2 ngày làm việc",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "paymentStatus": "Đã thanh toán",
+      "note": "",
+      "stockDeducted": true,
+      "id": 10
     }
   ],
   "users": [
@@ -2948,6 +2976,20 @@
       "content": "Ăn ngon!",
       "createdAt": "2026-12-05T16:20:03.933Z",
       "id": 1
+    },
+    {
+      "productId": 5,
+      "userId": 4,
+      "userName": "Hoàng v2",
+      "rating": 5,
+      "content": "Ăn ngon!",
+      "createdAt": "2026-12-13T09:39:52.695Z",
+      "images": [
+        "https://res.cloudinary.com/oudlwfka/image/upload/v1797154790/chocoluxe/products/3images.jpg",
+        "https://res.cloudinary.com/oudlwfka/image/upload/v1797154791/chocoluxe/products/2images.jpg",
+        "https://res.cloudinary.com/oudlwfka/image/upload/v1797154711/chocoluxe/products/1images.jpg"
+      ],
+      "id": 2
     }
   ],
   "addresses": [
@@ -2962,6 +3004,18 @@
       "isDefault": true,
       "createdAt": "2026-12-08T11:42:18.870Z",
       "id": 1
+    },
+    {
+      "receiverName": "Huy Hoàng",
+      "receiverPhone": "0329742945",
+      "province": "Bến Tre",
+      "district": "Huyện Chợ Lách",
+      "ward": "Xã Vĩnh Thành",
+      "detailAddress": "11",
+      "userId": 4,
+      "isDefault": true,
+      "createdAt": "2026-12-13T09:01:46.603Z",
+      "id": 2
     }
   ],
   "wishlist": [
