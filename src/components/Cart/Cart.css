@@ -1,5 +1,6 @@
 html:has(.cartOverlay) {
     overflow-y: scroll;
+    background-color: #ffffff;
 }
 
 .cartOverlay {
