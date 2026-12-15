@@ -3026,29 +3026,11 @@
     },
     {
       "userId": 1,
-      "productId": 1,
-      "id": 3
-    },
-    {
-      "userId": 1,
       "productId": 9,
       "id": 4
     }
   ],
-  "cartItems": [
-    {
-      "userId": 1,
-      "productId": 9,
-      "name": "Socola hạt phỉ",
-      "slug": "socola-hat-phu-de",
-      "image": "https://res.cloudinary.com/oudlwfka/image/upload/v1796739118/chocoluxe/products/socola-hat-phu-de.jpg",
-      "price": 185000,
-      "originalPrice": 185000,
-      "weightGrams": 100,
-      "quantity": 1,
-      "id": 1
-    }
-  ],
+  "cartItems": [],
   "vouchers": [
     {
       "id": 1,

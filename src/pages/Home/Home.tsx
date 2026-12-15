@@ -108,11 +108,6 @@ function Home() {
                         <h2>Flash Sale</h2>
                         <p>Ngọt ngào trong từng hương vị, nhẹ nhàng trong từng mức giá.</p>
                     </div>
-
-                    <div className="flashsale-time">
-                        <span>Kết thúc sau</span>
-                        <strong>02 : 15 : 30</strong>
-                    </div>
                 </div>
 
                 <div className="flashsale-products">
