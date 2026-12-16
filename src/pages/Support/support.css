@@ -1,0 +1,38 @@
+.support-page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 30px 20px 55px;
+    line-height: 1.5;
+}
+
+.support-faq > h1 {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.support-faq h2 {
+    margin: 0 0 8px;
+    color: #623a2b;
+    font-size: 1.25rem;
+}
+
+.support-faq details {
+    border-bottom: 1px solid #dccdc3;
+}
+
+
+.support-faq summary {
+    padding: 14px 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.support-faq details p {
+    margin: 0 0 14px;
+}
+
+.support-faq h2 {
+    margin-top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+}

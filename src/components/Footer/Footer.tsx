@@ -49,11 +49,10 @@ function Footer() {
 
                 <div className="footerColumn">
                     <h2>HỖ TRỢ KHÁCH HÀNG</h2>
-                    <a href="/#buyingGuide">Hướng dẫn mua hàng</a>
-                    <a href="/#shippingPolicy">Chính sách giao hàng</a>
-                    <a href="/#returnPolicy">Chính sách đổi trả</a>
-                    <a href="/#faq">Câu hỏi thường gặp</a>
-                    <a href="/lien-he">Liên hệ</a>
+                    <Link to="/huong-dan-mua-hang">Hướng dẫn mua hàng</Link>
+                    <Link to="/chinh-sach-giao-hang">Chính sách giao hàng</Link>
+                    <Link to="/cau-hoi-thuong-gap">Câu hỏi thường gặp</Link>
+                    <Link to="/lien-he">Liên hệ</Link>
                 </div>
             </div>
 
