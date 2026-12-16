@@ -1,5 +1,5 @@
 import { PRODUCTS_API } from "../../api/productApi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import type { Product } from "../../types/product";
 import { productCategories } from "../../constants/productCategories";
@@ -7,6 +7,70 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import useAPI from "../../hooks/useAPI";
 import { getDiscountPercent, getProductPrice } from "../../utils/productPrice";
 import "./Offers.css";
+
+import { apiRequest } from "../../api/apiConfig";
+import { layCurrentUser } from "../../api/authApi";
+import type { Voucher } from "../../types/voucher";
+
+function VoucherList() {
+  const [vouchers, setVouchers] = useState<Voucher[]>([]);
+  const [status, setStatus] = useState("Đang tải mã giảm giá…");
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    let current = true;
+    async function load() {
+      try {
+        const data = await apiRequest<Voucher[]>("/vouchers");
+        if (!current) return;
+        const active = data.filter(v => v.active && v.code.trim() &&
+          (v.type === "shipping" || (v.type === "percent" && v.value > 0 && v.value <= 100)));
+        setVouchers(active);
+        setStatus(active.length ? "" : "Chưa có mã giảm giá khả dụng.");
+      } catch {
+        if (current) setStatus("Không tải được mã giảm giá. Vui lòng tải lại trang.");
+      }
+    }
+    void load();
+    return () => { current = false; };
+  }, []);
+
+  async function copyCode(code: string) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setMessage("Đã sao chép mã " + code + ". Bạn có thể dán mã khi thanh toán.");
+    } catch {
+      setMessage("Hãy nhấn vào ô mã " + code + " để chọn, rồi sao chép thủ công.");
+    }
+  }
+
+  return (
+    <section className="offers-vouchers" aria-labelledby="voucher-title">
+      <h2 id="voucher-title">Mã giảm giá</h2>
+      {status ? <p role="status">{status} {!layCurrentUser() && !status.startsWith("Đang") &&
+        <Link to="/login">Đăng nhập để kiểm tra mã</Link>}</p> : (
+        <>
+          <div className="offers-voucher-grid">
+            {vouchers.map(v => (
+              <article className="offers-ticket" key={v.id}>
+                <div>
+                  <h3>{v.type === "shipping" ? "Miễn phí vận chuyển" : "Giảm " + v.value + "%"}</h3>
+                  <span>{v.minSubtotal > 0 ? "Đơn từ " + v.minSubtotal.toLocaleString("vi-VN") + " đ" : "Không yêu cầu giá trị đơn tối thiểu"}</span>
+                </div>
+                <div className="offers-ticket-code">
+                  <input readOnly value={v.code} aria-label={"Mã " + v.code}
+                    onClick={event => event.currentTarget.select()} onFocus={event => event.currentTarget.select()} />
+                  <button type="button" onClick={() => void copyCode(v.code)}>Sao chép mã</button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p role="status">{message}</p>
+        </>
+      )}
+    </section>
+  );
+}
 
 function Offers() {
   const { data, loading, error } = useAPI<Product[]>(PRODUCTS_API);
@@ -54,6 +118,8 @@ function Offers() {
             <span className="offers-image-label">CHOCOLUXE SPECIAL</span>
           </div>
         </section>
+
+        <VoucherList />
 
         <section className="offers-main" id="danh-sach-uu-dai">
           <div className="offers-heading">
@@ -109,3 +175,4 @@ function Offers() {
 }
 
 export default Offers;
+

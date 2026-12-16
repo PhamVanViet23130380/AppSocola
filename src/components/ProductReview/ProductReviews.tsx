@@ -37,9 +37,11 @@ function ProductReviews({productId, productName, onSummaryChange,}: ProductRevie
     const imageInputRef = useRef<HTMLInputElement>(null);
 
     const { data, loading, error: loadError } = useAPI<Review[]>(
-        `${REVIEWS_URL}?productId=${productId}&_sort=id&_order=desc`
+        `${REVIEWS_URL}?productId=${productId}`
     );
-    const reviews = [...newReviews, ...(data ?? []).filter(review => !newReviews.some(saved => saved.id === review.id))];
+    const reviews = [...newReviews, ...(data ?? []).filter(review => !newReviews.some(saved => saved.id === review.id))]
+        .filter(review => Number(review.productId) === productId)
+        .sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0) || Number(b.id) - Number(a.id));
 
     useEffect(() => {
         if (!fromOrder) return;
