@@ -69,7 +69,7 @@ function Header() {
 
             if (Math.abs(currentY - lastY) < 6) return
 
-            setIsHeaderHidden(currentY < lastY)
+            setIsHeaderHidden(currentY > lastY)
             lastY = currentY
         }
 

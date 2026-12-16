@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import "./Support.css";
+import "./support.css";
 
 function BuyingGuide() {
     return (

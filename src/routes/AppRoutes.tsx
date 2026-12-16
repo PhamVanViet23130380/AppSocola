@@ -27,6 +27,7 @@ import AccountGuard from "./AccountGuard";
 import CloudinaryMigration from "../pages/CloudinaryMigration/CloudinaryMigration";
 import BuyingGuide from "../pages/Support/BuyingGuide";
 import ShippingPolicy from "../pages/Support/ShippingPolicy";
+import FAQ from "../pages/Support/FAQ";
 
 
 function AppRoutes() {
@@ -39,7 +40,7 @@ function AppRoutes() {
                 <Route path="/lien-he" element={<Contact />} />
                 <Route path="/huong-dan-mua-hang" element={<BuyingGuide />} />
                 <Route path="/chinh-sach-giao-hang" element={<ShippingPolicy />} />
-
+                <Route path="/cau-hoi-thuong-gap" element={<FAQ />} />
                 <Route path="/bo-suu-tap" element={<Collections />} />
                 <Route path="/uu-dai" element={<Offers />} />
                 <Route element={<AccountGuard />}>

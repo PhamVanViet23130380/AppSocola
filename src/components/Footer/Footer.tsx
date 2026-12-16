@@ -51,8 +51,7 @@ function Footer() {
                     <h2>HỖ TRỢ KHÁCH HÀNG</h2>
                     <Link to="/huong-dan-mua-hang">Hướng dẫn mua hàng</Link>
                     <Link to="/chinh-sach-giao-hang">Chính sách giao hàng</Link>
-                    <a href="/#returnPolicy">Chính sách đổi trả</a>
-                    <a href="/#faq">Câu hỏi thường gặp</a>
+                    <Link to="/cau-hoi-thuong-gap">Câu hỏi thường gặp</Link>
                     <Link to="/lien-he">Liên hệ</Link>
                 </div>
             </div>
