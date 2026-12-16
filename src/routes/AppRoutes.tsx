@@ -25,6 +25,9 @@ import SearchResults from "../pages/SearchResults/SearchResults";
 import Wishlist from "../pages/Profile/Wishlist";
 import AccountGuard from "./AccountGuard";
 import CloudinaryMigration from "../pages/CloudinaryMigration/CloudinaryMigration";
+import BuyingGuide from "../pages/Support/BuyingGuide";
+import ShippingPolicy from "../pages/Support/ShippingPolicy";
+
 
 function AppRoutes() {
     return (
@@ -34,6 +37,9 @@ function AppRoutes() {
                 <Route path="/" element={<Home />} />
                 <Route path="/gioi-thieu" element={<About />} />
                 <Route path="/lien-he" element={<Contact />} />
+                <Route path="/huong-dan-mua-hang" element={<BuyingGuide />} />
+                <Route path="/chinh-sach-giao-hang" element={<ShippingPolicy />} />
+
                 <Route path="/bo-suu-tap" element={<Collections />} />
                 <Route path="/uu-dai" element={<Offers />} />
                 <Route element={<AccountGuard />}>
